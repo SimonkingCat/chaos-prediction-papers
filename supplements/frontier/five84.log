@@ -1,0 +1,17 @@
+PASS all axes, pair bounds and triple centroid
+PASS P6, R7 and pair (4,5) at grade 8 impossible even now
+7 P in 22267349 22267372 / 10^10; positive and negative slack at least 26251 20985 x 10^-15
+7 Q in 13089493 13089526 / 10^10; positive and negative slack at least 29214 25946 x 10^-15
+8 P in 39002420 39002436 / 10^10; positive and negative slack at least 19529 26256 x 10^-15
+8 Q in 30968746 30968768 / 10^10; positive and negative slack at least 19669 26078 x 10^-15
+8 R in 17842105 17842143 / 10^10; positive and negative slack at least 27346 30045 x 10^-15
+8 fixed switch in 4341638 4341687 / 10^10
+8 prefix switch in 5604681 5604726 / 10^10
+8 strict-gain cutoff in 18286713 18286747 / 10^10
+PASS gain at h=0 between 44.433 and 44.435 percent
+patch depth 1 positive slack at least 49640196 x 10^-12
+patch depth 2 positive slack at least 79088346 x 10^-12
+PASS prefix 0, 10, 11 on five patches; fixed length impossible
+8 caps, prefix in 56322903 56322910 / 20000000000
+8 caps, fixed in 38342789 38342806 / 20000000000
+PASS optimal gain on continuous patches between 46.8930 and 46.8931 percent

@@ -1,0 +1,4 @@
+upper: weighted facet inequalities and degree coefficients PASS
+optimal cosine strictly between 0.92260219454398946 and 0.92260219454398948
+PASS weighted equal and unequal faces, checked rectangles 98282
+PASS no triangulated disk; boundary words 18 admissible cases 12 cached states 3237

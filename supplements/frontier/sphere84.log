@@ -1,0 +1,25 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+e8cb9b0f5491ad4be26023b967a3e4121965ea92a44fd649085ca9b4abf3dfd2 Sphere84.lean
+'Sphere84.total_cons' does not depend on any axioms
+'Sphere84.total_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.total_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.total_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.marked_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.total_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.total_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.degree_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.degree_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.angle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.contradiction_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.tangent_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.bounded_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.tangent_unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.negative_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.reassign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.face_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.exclude_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.normal_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.normal_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sphere84.candidate_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Sphere84, 22 theorem reports including auxiliary lemmas.
