@@ -45,6 +45,20 @@ def search(query):
     return {n: papers[n] for n in ids}
 
 
+def supplements(query=None):
+    """Use explicit round keys for JSON. Ordinary paper queries retain their schema."""
+    items = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["supplements"]
+    q = str(query or "").strip().casefold()
+    keys = sorted(items, key=lambda k: int(k[1:]), reverse=True)
+    if q == "latest":
+        q = keys[0]
+    if re.fullmatch("r[0-9]+", q):
+        return {q: items[q]} if q in items else {}
+    return {k: items[k] for k in keys if not q or q in items[k]["topics"]
+            or (not q.isdecimal() and
+                any(q in word.casefold() for word in [items[k]["label"], *items[k]["tags"]]))}
+
+
 def verify(number):
     """Run one original checker from its own directory, preserving the published log."""
     n = str(number).zfill(2)
@@ -55,6 +69,7 @@ def verify(number):
 def guides(topics, papers):
     tick = chr(96)
     home = ["# 按编号查论文", "", "[返回主线](../README.md) · [复核与计算](../MODELS.md) · [研究边界](../REVIEW.md)", "",
+            "最新补篇　" + " · ".join(f"[{r['label']}](../{r['path']})" for r in supplements().values()), "",
             "编号固定。页码对应所在合订本。点击研究分支可查看相关论文、模型限制和待核问题。", "",
             "| 编号 | 研究稿 | 分支 | 册 / 页 |", "|---|---|---|---|"]
     for i, p in papers.items():
@@ -71,7 +86,9 @@ def guides(topics, papers):
             f = "../" + p["folder"]
             lines.append(f"| [{i} · {p['title']}]({f}/paper.pdf) | {p['summary']} | "
                          f"[说明]({f}/README.md) · [源码]({f}/paper.tex) · [程序]({f}/{p['check']}) · [记录]({f}/verification.log) |")
-        if key in {"risk", "memory", "action"}:
+        for r in supplements(key).values():
+            lines.extend(["", f"[{r['label']}](../{r['path']}) · [复算记录](../{r['log']})"])
+        if key in {"observe", "risk", "memory", "action"}:
             lines.extend(["", "[可直接运行的模型与示例](../MODELS.md)"])
         related = " · ".join(f"[{topics[k]['name']}]({k}.md)" for k in t["related"])
         lines.extend(["", "## 使用边界", "", t["limits"], "", "## 可以接着问", "", t["continuation"],
@@ -103,45 +120,14 @@ def maintain(build=False):
         names.update(p["folder"] + "/" + x for x in p.get("attachments", ()))
         names.update(p["folder"] + "/" + x for x in
                      ("paper.pdf", "paper.tex", "README.md", p["check"], "verification.log"))
-    names.update((
-        "supplements/README.md",
-        "supplements/analytic/Intervention.md",
-        "supplements/analytic/Local.md",
-        "supplements/analytic/README.md",
-        "supplements/analytic/checks.py",
-        "supplements/analytic/disk.log",
-        "supplements/analytic/disk.py",
-        "supplements/analytic/impulse.log",
-        "supplements/analytic/impulse.py",
-        "supplements/analytic/series.py",
-        "supplements/analytic/verification.log",
-        "supplements/decision/ActiveFrontier.md",
-        "supplements/decision/Core81.lean",
-        "supplements/decision/Core81.md",
-        "supplements/decision/Networks.md",
-        "supplements/decision/PrefixBenchmark.md",
-        "supplements/decision/README.md",
-        "supplements/decision/active_frontier.py",
-        "supplements/decision/cuts.py",
-        "supplements/decision/guard.log",
-        "supplements/decision/guard.py",
-        "supplements/decision/lean.log",
-        "supplements/decision/ordered.log",
-        "supplements/decision/ordered.py",
-        "supplements/decision/portfolio.log",
-        "supplements/decision/portfolio.py",
-        "supplements/decision/prefix.log",
-        "supplements/decision/prefix_benchmark.py",
-        "supplements/decision/reverse.py",
-        "supplements/decision/run.py",
-        "supplements/decision/snap.log",
-        "supplements/decision/snapshot.py",
-        "supplements/decision/transfer.log",
-        "supplements/decision/transfer.py",
-        "supplements/decision/verification.log",
-        "supplements/decision/verify_lean.py",
-        "supplements/replay.log",
-    ))
+    for key, record in supplements().items():
+        files = set(record["files"])
+        expected = {record[k] for k in ("verify", "path", "log")} | set(record.get("related", []))
+        if (not expected <= files or set(record["topics"]) - topics.keys()
+                or any(not name.startswith("supplements/") for name in files)
+                or names & files or len(files) != len(record["files"])):
+            raise ValueError("Invalid supplement inventory " + key)
+        names.update(files)
     for f in names:
         path = ROOT / f
         if not path.resolve().is_relative_to(ROOT) or path.is_symlink() or not path.is_file():
@@ -157,7 +143,7 @@ def maintain(build=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("query", nargs="?", help="分支名、论文编号或检索词")
+    parser.add_argument("query", nargs="?", help="分支、论文编号、关键词或补篇 r81、r82、latest")
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--json", action="store_true", help="输出 JSON")
     actions.add_argument("--verify", action="store_true", help="按论文编号运行原复核脚本")
@@ -180,12 +166,17 @@ def main():
             for key, t in topics.items():
                 print(f"{key:9}  {t['question']}  {' '.join(t['papers'])}")
     else:
-        rows = search(args.query)
-        if not rows:
+        explicit = re.fullmatch(r"latest|r[0-9]+", args.query.strip().casefold())
+        recent = supplements(args.query) if explicit or not args.json else {}
+        rows = {} if explicit else search(args.query)
+        if not rows and not recent:
             parser.error("没有匹配项")
         if args.json:
-            print(json.dumps(rows, ensure_ascii=False, indent=2))
+            print(json.dumps(recent if explicit else rows, ensure_ascii=False, indent=2))
         else:
+            for r in recent.values():
+                print(r['label'], r['path'], *r.get('related', []), sep="\n")
+                print(f"python3 -B {r['verify']}  ·  {r['log']}")
             for i, p in rows.items():
                 print(f"{i}  {p['title']}  ·  {p['folder']}/paper.pdf\n    {p['summary']}")
                 if len(rows) == 1:

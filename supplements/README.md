@@ -1,25 +1,22 @@
-# 研究补篇 · 从预报到最后行动日
+# 从预测到最后行动时间
 
-**SimonkingCat · 2027-01-01 · AI 辅助研究，待独立审查**
+[首页](../README.md) · [45 篇原稿](../guide/README.md) · [直接计算](../MODELS.md#three-body) · [复核方法](../USAGE.md)
 
-[论文总目录](../README.md) · [统一判据](decision/README.md) · [三体解析解](analytic/README.md) · [三体干预证书](analytic/Intervention.md) · [复算记录](replay.log)
+**从当前问题进入**　数据带误差时看[第 82 轮](uncertainty/README.md)。要对比精确初值或回查一般定理，见下面两项第 81 轮补篇。原始论文编号和两册内容不变。
 
-两份补篇衔接既有手稿，未改动 01–45 的原始编号、正文或合订本。命题依赖各自的输入精度、时钟、动作和费用规则。
+| 问题 | 结论与证明 | 核验 |
+|---|---|---|
+| 82 · 三体初态有误差，还能等多久 | [全范围保证](uncertainty/Robust.md) · [最少读数](uncertainty/Sensing.md) · [方向比特](uncertainty/Orientation.md) | [分段级数](uncertainty/Segments.md) · [Lean 范围](uncertainty/Formal.md) · [复算](uncertainty/replay.log) |
+| 81 · 由有限观测恢复三体互距 | [解析解](analytic/README.md) · [导数与首次越线](analytic/Local.md) · [精确初态干预](analytic/Intervention.md) | [解析复算](analytic/verification.log) · [干预复算](analytic/impulse.log) |
+| 81 · 预测和干预怎样共用策略 | [统一判据](decision/README.md) · [五篇模型](decision/Networks.md) · [读数时延](decision/ActiveFrontier.md) · [编码下界](decision/PrefixBenchmark.md) | [固定测点](decision/portfolio.py) · [Lean 范围](decision/Core81.md) · [复算](replay.log) |
 
-| 想核对的结论 | 证明与数据 |
-|---|---|
-| 增加的最低费用与损失的行动窗口如何相等 | [一般判据](decision/README.md)、[Lean 证据边界](decision/Core81.md) |
-| 为什么预测报价更准，救援反而可能更贵 | [五篇模型的对照和推导](decision/Networks.md)、[固定测点接口](decision/portfolio.py) |
-| 每读一次要等一步时，什么还来得及问 | [有时延读数和真实分支计费](decision/ActiveFrontier.md)、[任意二元问题下界](decision/PrefixBenchmark.md) |
-| 同一时刻的导数怎样支持三体解析重建 | [需要的导数、误差和首次越线](analytic/Local.md)、[重标时间及潮汐读数](analytic/README.md) |
-| 三体越过距离阈值前，最晚何时还能改变结果 | [一次限幅脉冲模型的证明](analytic/Intervention.md)、[整数证书](analytic/impulse.log) |
-
-## 从仓库根目录重跑
+从仓库根目录运行。第一条查看最近的补篇，第二条重放第 82 轮的 Python 检查，第三条包含第 81 轮、五篇干预原稿及两轮 Lean 核验，需 Lean 4.33.1。最后一条筛选七群体传感器。
 
 ~~~sh
-python3 -B supplements/decision/run.py --python-only
-python3 -B supplements/decision/run.py --originals
+python3 -B papers.py latest
+python3 -B supplements/uncertainty/run.py --python-only
+python3 -B supplements/uncertainty/run.py --originals
 python3 -B supplements/decision/portfolio.py --sites 3 --budget 18 --protection 2 --rate 8
 ~~~
 
-第一条只需 Python 3.10 或以上版本标准库。第二条还重跑第 15、16、43、44、45 篇的原始检查，并使用 Lean 4.33.1，可设置环境变量 LEAN。第三条查询一组固定传感器能否同时满足两种不同任务。具体数字依赖程序枚举或数值包络，一般分析依赖书面证明，Lean 检查的是明确列出的抽象命题。
+SimonkingCat · AI 辅助研究，待独立审查。各项依赖指定的初值、动作、时间和信息条件。

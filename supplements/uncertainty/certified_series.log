@@ -1,0 +1,32 @@
+Self-contained inertial Taylor check. Degree 52 fraction bits 160
+Uniform distance tail <= 54086425609737787797192670096043/1461501637330902918203684832716283019655932542976 on [0,1/64]
+low first contact [0.01204904406222, 0.01204904406314] exact endpoints 6624032025/549755813888 13248064051/1099511627776
+low d12(T) [0.74475074894408, 0.74475074894409]
+low immediate cost 5 d12(T) [0.74597215553451, 0.74597215553452]
+low immediate cost 6 d12(T) [0.74621643665859, 0.74621643665860]
+low safe immediate costs [6, 7, 8]
+center first contact [0.01361475058729, 0.01361475058821] exact endpoints 3742394145/274877906944 14969576581/1099511627776
+center d12(T) [0.74530778861287, 0.74530778861288]
+center immediate cost 2 d12(T) [0.74579635093073, 0.74579635093074]
+center immediate cost 3 d12(T) [0.74604063199276, 0.74604063199277]
+center safe immediate costs [3, 4, 5, 6, 7, 8]
+high first contact [0.01522682234644, 0.01522682234736] exact endpoints 4087419/268435456 16742068225/1099511627776
+high d12(T) [0.74586482691821, 0.74586482691822]
+high immediate cost 0 d12(T) [0.74586482691821, 0.74586482691822]
+high immediate cost 1 d12(T) [0.74610910785378, 0.74610910785379]
+high safe immediate costs [1, 2, 3, 4, 5, 6, 7, 8]
+low position / high velocity first contact [0.01280202337056, 0.01280202337148] exact endpoints 14075973555/1099511627776 3518993389/274877906944
+low position / high velocity d12(T) [0.74506342918539, 0.74506342918540]
+low position / high velocity immediate cost 3 d12(T) [0.74579627308518, 0.74579627308519]
+low position / high velocity immediate cost 4 d12(T) [0.74604055425576, 0.74604055425577]
+low position / high velocity safe immediate costs [4, 5, 6, 7, 8]
+high position / low velocity first contact [0.01436954443488, 0.01436954443580] exact endpoints 1974935149/137438953472 15799481193/1099511627776
+high position / low velocity d12(T) [0.74555214722655, 0.74555214722656]
+high position / low velocity immediate cost 1 d12(T) [0.74579642824470, 0.74579642824471]
+high position / low velocity immediate cost 2 d12(T) [0.74604070919832, 0.74604070919833]
+high position / low velocity safe immediate costs [2, 3, 4, 5, 6, 7, 8]
+First-contact midpoint [0.01363793320433, 0.01363793320525]
+First-contact half-spread [0.00158888914165, 0.00158888914257]
+Endpoint half-spread reaches 1/2000 in [0.00996927708820, 0.00996927708912] exact endpoints 10961336079/1099511627776 685083505/68719476736
+Endpoint half-spread at T [0.00055703898706, 0.00055703898707]
+PASS 45 immediate-pulse trajectories and six strict root brackets.

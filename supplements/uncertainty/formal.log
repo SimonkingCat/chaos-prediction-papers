@@ -1,0 +1,21 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+f1c5b67c9156e29c900efd21c0179cc67f036124a4b564f4621861bb34ce4f1b Core82.lean
+'Core82.cap_iff' does not depend on any axioms
+'Core82.information_invariance' does not depend on any axioms
+'Core82.endpoint_iff' does not depend on any axioms
+'Core82.window_iff' does not depend on any axioms
+'Core82.price_iff' depends on axioms: [propext, Quot.sound]
+'Core82.least_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core82.regret_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core82.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core82.forecast_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core82.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core82.band_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core82.band_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core82.noise_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core82.refine_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core82.bit_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core82.greedy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core82.empty_menu' does not depend on any axioms
+'Core82.interval_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Core82, 18 theorem reports including auxiliary lemmas.

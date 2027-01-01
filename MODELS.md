@@ -1,12 +1,27 @@
-# 三个可直接计算的模型
+# 四个可直接计算的模型
 
-在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。三个结果分别计量平均错判概率、最坏情形的预报位数、网络恢复的费用与时步。
+在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
 
 ```sh
 python3 models.py --help
 python3 models.py recovery --help
 python3 -B -m unittest -v test_models
 ```
+
+<a id="three-body"></a>
+
+## R82 · 初态有误差，最晚什么时候行动？
+
+[模型与误差证明](supplements/uncertainty/README.md) · [读数的价值](supplements/uncertainty/Sensing.md) · [时间边界](supplements/uncertainty/Segments.md)
+
+~~~sh
+python3 -B models.py three-body --budget 8
+python3 -B models.py three-body --position 0 --velocity 0 --wait 1/128
+~~~
+
+函数 `three_body(budget=8, position=None, velocity=None, wait=0)` 固定第 82 轮的初值族和执行器，按已知朝向、时零采样、单次正向干预计算。位置和径向速度输入为相对中心的偏差读数，误差分别为 ±0.00002 和 ±0.001。省略表示不读。预算为非负整数，等待时间在 0 到 1/64 之间。函数参数用整数、分数或十进制字符串，命令行负分数如 `--velocity=-1/1000`。
+
+输出给出相容范围、在所选时刻的最低档位 `min_cost` 和预算是否足够 `feasible_at_wait`。即使预算不足也列出设备能实现的最低费。`deadline_interval` 以时零为原点，给出该预算下最晚日期的分数包围，左端可行、右端失败。若时零已经失败或未决，参照 `feasible_at_zero`。时间不落在步进网格时，两侧分别验证。`cost_status` 为 `exact`、`infeasible` 或 `unresolved`，后两者分别表示无解和精度不足。未决不判为失败。
 
 ## 17 · 再多测一位能降低错判率吗？
 

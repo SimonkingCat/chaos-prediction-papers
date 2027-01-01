@@ -1,0 +1,5 @@
+PASS axial deceleration strictly between 6.35 and 8, transverse norm < 6
+PASS any nonpositive axial impulse fails, including oblique impulses
+PASS all directions up to grade 5 fail at the adverse corner, axial 6 works now
+Uniform lower bound on grade 6 initial-action clearance: 33/1280000
+Signed reading requires closed noise radius strictly below 937/1250
