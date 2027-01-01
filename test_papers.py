@@ -19,10 +19,11 @@ class CatalogTests(unittest.TestCase):
             self.assertTrue((papers.ROOT / entry["folder"] / entry["check"]).is_file())
 
     def test_supplements(self):
-        self.assertEqual(papers.supplements("r84"),papers.supplements("latest"))
-        self.assertEqual(list(papers.supplements("三体")), ["r84","r83","r82","r81"])
+        self.assertEqual(papers.supplements("r85"),papers.supplements("latest"))
+        self.assertEqual(list(papers.supplements("三体")), ["r85","r84","r83","r82","r81"])
+        self.assertEqual(list(papers.supplements("ATC")), ["r85","r81"])
         self.assertFalse(papers.supplements("16"))
-        for key in ("三体","r84","r83","r82","latest","r81"):
+        for key in ("三体","r85","r84","r83","r82","latest","r81"):
             data = subprocess.check_output([sys.executable,"-B",str(papers.ROOT / "papers.py"),key,"--json"])
             self.assertEqual(json.loads(data),papers.search(key) if key=="三体" else papers.supplements(key))
 

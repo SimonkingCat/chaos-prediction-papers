@@ -143,7 +143,7 @@ def maintain(build=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("query", nargs="?", help="分支、论文编号、关键词或补篇 r81、r82、r83、r84、latest")
+    parser.add_argument("query", nargs="?", help="分支、论文编号、关键词或补篇 r81、r82、r83、r84、r85、latest")
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--json", action="store_true", help="输出 JSON")
     actions.add_argument("--verify", action="store_true", help="按论文编号运行原复核脚本")

@@ -4,6 +4,12 @@
 
 [45 篇论文索引](guide/README.md) · [第一册 01–16](Chaos-Papers-v1.pdf) · [第二册 17–45](Chaos-Papers-v2.pdf) · [研究补篇](supplements/README.md)
 
+## 覆盖整球，变长码能超过五位定长吗？
+
+[第 85 轮 · 整球变长编码与共边约束](supplements/mixed/README.md)　剩下的 11 种长度组合中，已排除四位码有 2、3、11、12 条的全部情况。4 至 10 条仍未定。即使有优势，每位允许耗时的提升也小于 **0.285%**。
+
+[ATC、ATG 与 SAC](supplements/mixed/ATC.md) · [11 套可执行码表](supplements/mixed/Witnesses.md) · [最接近的方案为何仍会失败](supplements/mixed/Ten.md) · [Lean 范围](supplements/mixed/Formal85.md)
+
 ## 先把紧急消息发完，能多争取多少时间？
 
 [第 84 轮 · 变长消息、计算时延与不可逆成本](supplements/frontier/README.md)　七群体网络要准确报价并以 18 以内完成救援，变长消息可把每位用时的上确界从 1/4 步提高到 1/2 步。三体初始方向分布在五个小球帽时，8 档允许的每位耗时提高约 46.893%。整球能否提高仍待判定。
