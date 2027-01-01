@@ -16,6 +16,8 @@
 | [08 · 相同局部统计下的群体预测](../08-scaling/paper.pdf) | 任意 512 人的一步联合分布相同，仍可能相差 513 次初态读取。 | [说明](../08-scaling/README.md) · [源码](../08-scaling/paper.tex) · [程序](../08-scaling/check.py) · [记录](../08-scaling/verification.log) |
 | [39 · 非线性反馈下等待多久才能免读](../39-critical/paper.pdf) | 条件独立更新下，三次、五次、七次反馈在临界带内的免读等待指数分别为 1/2、2/3、3/4。 | [说明](../39-critical/README.md) · [源码](../39-critical/paper.tex) · [程序](../39-critical/check.py) · [记录](../39-critical/verification.log) |
 
+[第 81 轮 · 预测精度、不可逆与最低干预费，三体解析应用](../supplements/decision/README.md) · [复算记录](../supplements/replay.log)
+
 ## 使用边界
 
 概率估计误差和事件命中率分开使用。条件独立与允许相关的结果也要分开。

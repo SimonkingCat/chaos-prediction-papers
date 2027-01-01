@@ -1,51 +1,31 @@
 # 混沌、预测与干预
 
-**SimonkingCat** · Chaos, prediction and intervention · 45 篇研究稿 · 2027 年 1 月 1 日
+**观测有限，能预测多远？再等一步，是否还来得及干预，要多花多少？**
 
-[按编号找论文](guide/README.md)　·　[第一册 01–16](Chaos-Papers-v1.pdf)　·　[第二册 17–45](Chaos-Papers-v2.pdf)　·　[计算接口](MODELS.md)　·　[范围与勘误](REVIEW.md)
+[45 篇论文索引](guide/README.md) · [第一册 01–16](Chaos-Papers-v1.pdf) · [第二册 17–45](Chaos-Papers-v2.pdf) · [研究补篇](supplements/README.md)
 
-**给定能观测的信息，未来能预测到哪一步？如果再等一步，是否还来得及干预，要多花多少？**
+## 从一个三体算例开始
 
-第一次读，建议从 [多测一位有没有用](17-split/paper.pdf) 开始，再看 [知道总数还要观察谁](14-identities/paper.pdf)，最后看 [一边预报一边干预](16-active/paper.pdf)。
+[初态有误差，最晚何时干预](supplements/uncertainty/README.md)　同一套单次脉冲规则下，已知中心初态时，立即行动的最低费用是 **3**。要保证规定范围内所有初态都安全，最低费用升至 **6**。这两个数只适用于文中的模型。
 
-[最新研究补篇](supplements/README.md)　·　[报价精度与救援费用](supplements/decision/README.md)　·　[三体解析重建](supplements/analytic/README.md)　·　[最晚干预时刻](supplements/analytic/Intervention.md)
+[三体互距的解析重建](supplements/analytic/README.md) · [精确初态的干预期限](supplements/analytic/Intervention.md) · [预测精度、预算和行动窗口的关系](supplements/decision/README.md)
 
-## 一条主线，七个分支
+## 按问题找结论
 
-```mermaid
-flowchart TD
-    A["看清初态"] --> B["预报未来"] --> C["判断风险"] --> D["选择行动"]
-    A --- A1["观测与三体"]
-    A --- A2["双出口与噪声"]
-    B --- B1["群体与名单"]
-    B --- B2["码表与环"]
-    B --- B3["通信与计算"]
-    C --- C1["扰动与临界点"]
-    D --- D1["不可逆与干预"]
-```
-
-| 我想知道 | 进入分支 | 从哪篇开始 |
+| 问题 | 分支导读与复算记录 | 首篇全文 |
 |---|---|---|
-| 要测什么，至少测几次？ | [观测与三体](guide/observe.md) | [第 01 篇](01-three-body/paper.pdf) |
-| 多读一位，能少错多少？ | [双出口与噪声](guide/risk.md) | [第 17 篇](17-split/paper.pdf) |
-| 只看哪些群体，能预测多远？ | [群体与观测名单](guide/groups.md) | [第 14 篇](14-identities/paper.pdf) |
-| 同一条消息能覆盖多少未来？ | [码表与环形系统](guide/coding.md) | [第 09 篇](09-coding/paper.pdf) |
-| 传得少，是否也能少算、少记？ | [通信、记忆与计算](guide/memory.md) | [第 24 篇](24-rotation/paper.pdf) |
-| 预报误差何时会越过容许范围？ | [扰动、反馈与临界点](guide/dynamics.md) | [第 06 篇](06-cascade/paper.pdf) |
-| 何时失去恢复能力，最晚何时出手，先保谁？ | [不可逆与干预](guide/action.md) | [第 15 篇](15-intervention/paper.pdf) |
+| 至少测几次，才能预测三体互距？ | [观测与三体](guide/observe.md) | [01](01-three-body/paper.pdf) |
+| 多读一位，能少错多少？ | [双出口与噪声](guide/risk.md) | [17](17-split/paper.pdf) |
+| 已知总数，还要观察谁？ | [群体与观测名单](guide/groups.md) | [14](14-identities/paper.pdf) |
+| 一条消息能覆盖多少种未来？ | [码表与环形系统](guide/coding.md) | [09](09-coding/paper.pdf) |
+| 多发一位能省多少记忆？ | [通信、记忆与计算](guide/memory.md) | [24](24-rotation/paper.pdf) |
+| 预报误差何时超标？ | [扰动、反馈与临界点](guide/dynamics.md) | [06](06-cascade/paper.pdf) |
+| 何时失去恢复机会，先保谁？ | [不可逆与干预](guide/action.md) | [15](15-intervention/paper.pdf) |
 
-每篇只归一个主分支，相关方向在分支页互相链接。读数次数、消息位数、运行记忆和干预费用分别计量。各篇使用不同的模型与时间单位。
+首次阅读可按 [17 · 观测收益](17-split/paper.pdf) → [14 · 选择测点](14-identities/paper.pdf) → [16 · 边预测边干预](16-active/paper.pdf) 了解主线。
 
-## 直接使用
+[运行复核](USAGE.md) · [计算接口](MODELS.md) · [适用范围与勘误](REVIEW.md) · [结构化目录](catalog.json) · [文件校验](SHA256SUMS)
 
-```sh
-python3 papers.py action            # 找到干预相关的五篇
-python3 papers.py 19 --verify       # 复核三体附加观测的算例
-python3 models.py exit 6            # 无噪声对齐测量，最小错判率 1/16
-```
+**SimonkingCat** · 2027 年 1 月 1 日 · AI 辅助研究稿，未经独立同行评审。连续偏移下八步预测能否只用 12 位[仍待判定](31-continuous/README.md)。
 
-[检索、复核与新增论文](USAGE.md) · [结构化目录](catalog.json) · [文件校验清单](SHA256SUMS)
-
-英文正文均为 AI 辅助研究稿，未经独立同行评审。程序只核对各篇写明的计算与有限命题。连续偏移下八步预报能否用 12 位完成，仍然未定。
-
-English readers can [browse the paper index](guide/README.md), [run the checks](USAGE.md) or download the two volumes above. These manuscripts make no priority claim.
+Chaos, prediction and intervention · [English titles and PDFs](guide/README.md) · [Reproduction](USAGE.md#reproduction) · No priority claim.

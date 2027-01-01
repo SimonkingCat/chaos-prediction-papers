@@ -1,0 +1,19 @@
+mode | common-reading witness (low, other) prices | regret | safe prefix radius bound
+none (6, 1) 5 89801/160000000
+X (6, 4) 2 142269/800000000
+V (6, 2) 4 134197/320000000
+XV (6, 5) 1 57513/1600000000
+H (6, 5) 1 terminal radius <= 6501/160000000
+max overpayment 0 : ideal labels 6 fixed bits 3
+max overpayment 1 : ideal labels 3 fixed bits 2
+max overpayment 2 : ideal labels 2 fixed bits 1
+max overpayment 3 : ideal labels 2 fixed bits 1
+max overpayment 4 : ideal labels 2 fixed bits 1
+max overpayment 5 : ideal labels 1 fixed bits 0
+PASS zero readings XV identify the cheapest action throughout their cell
+delay 0 budget 3 critical scale in 72942 72944 / 1000000
+delay 0 budget 4 critical scale in 511477 511479 / 1000000
+delay 0 budget 5 critical scale in 950012 950014 / 1000000
+delay 262144 budget 6 critical scale in 72363 72365 / 1000000
+delay 262144 budget 7 critical scale in 291534 291536 / 1000000
+delay 262144 budget 8 critical scale in 510705 510707 / 1000000

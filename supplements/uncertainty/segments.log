@@ -1,0 +1,14 @@
+Two-segment inertial check, degrees 44 68 time denominator 1152921504606846976
+Uniform Taylor tail <= 4 x 10^-35
+Uniform Taylor tail <= 32073 x 10^-35
+Uniform Taylor tail <= 1321969520 x 10^-35
+j = 6 ticks 2657709802379838 2657709802379839 time [0.0023051957932609928, 0.0023051957932609937]
+  lower tick surplus > 55768 x 10^-24
+  upper tick deficit > 25647 x 10^-24
+j = 7 ticks 4850032810084268 4850032810084269 time [0.0042067328874554714, 0.0042067328874554724]
+  lower tick surplus > 52655 x 10^-24
+  upper tick deficit > 42298 x 10^-24
+j = 8 ticks 6494730910575780 6494730910575781 time [0.0056332810903640152, 0.0056332810903640162]
+  lower tick surplus > 84749 x 10^-24
+  upper tick deficit > 23745 x 10^-24
+PASS all coarse signs and adjacent fine signs. Every endpoint width < 10^-23.

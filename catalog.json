@@ -812,5 +812,123 @@
       ],
       "requires": []
     }
+  },
+  "supplements": {
+    "r81": {
+      "label": "第 81 轮 · 预测精度、不可逆与最低干预费，三体解析应用",
+      "tags": [
+        "三体",
+        "误差",
+        "预算",
+        "成本",
+        "干预",
+        "最晚",
+        "ATG",
+        "SAC",
+        "ATC"
+      ],
+      "topics": [
+        "observe",
+        "action",
+        "groups"
+      ],
+      "path": "supplements/decision/README.md",
+      "verify": "supplements/decision/run.py",
+      "log": "supplements/replay.log",
+      "related": [
+        "supplements/analytic/README.md",
+        "supplements/analytic/Intervention.md"
+      ],
+      "files": [
+        "supplements/README.md",
+        "supplements/analytic/Intervention.md",
+        "supplements/analytic/Local.md",
+        "supplements/analytic/README.md",
+        "supplements/analytic/checks.py",
+        "supplements/analytic/disk.log",
+        "supplements/analytic/disk.py",
+        "supplements/analytic/impulse.log",
+        "supplements/analytic/impulse.py",
+        "supplements/analytic/series.py",
+        "supplements/analytic/verification.log",
+        "supplements/decision/ActiveFrontier.md",
+        "supplements/decision/Core81.lean",
+        "supplements/decision/Core81.md",
+        "supplements/decision/Networks.md",
+        "supplements/decision/PrefixBenchmark.md",
+        "supplements/decision/README.md",
+        "supplements/decision/active_frontier.py",
+        "supplements/decision/cuts.py",
+        "supplements/decision/guard.log",
+        "supplements/decision/guard.py",
+        "supplements/decision/lean.log",
+        "supplements/decision/ordered.log",
+        "supplements/decision/ordered.py",
+        "supplements/decision/portfolio.log",
+        "supplements/decision/portfolio.py",
+        "supplements/decision/prefix.log",
+        "supplements/decision/prefix_benchmark.py",
+        "supplements/decision/reverse.py",
+        "supplements/decision/run.py",
+        "supplements/decision/snap.log",
+        "supplements/decision/snapshot.py",
+        "supplements/decision/transfer.log",
+        "supplements/decision/transfer.py",
+        "supplements/decision/verification.log",
+        "supplements/decision/verify_lean.py",
+        "supplements/replay.log"
+      ]
+    },
+    "r82": {
+      "label": "第 82 轮 · 初态有误差，最晚何时干预",
+      "tags": [
+        "三体",
+        "初态",
+        "误差",
+        "干预",
+        "最晚",
+        "观测",
+        "成本",
+        "方向",
+        "预算",
+        "预测",
+        "牛顿",
+        "期限",
+        "读数",
+        "不可逆"
+      ],
+      "topics": [
+        "observe",
+        "action",
+        "risk"
+      ],
+      "path": "supplements/uncertainty/README.md",
+      "verify": "supplements/uncertainty/run.py",
+      "log": "supplements/uncertainty/replay.log",
+      "files": [
+        "supplements/uncertainty/CertifiedSeries.md",
+        "supplements/uncertainty/Core82.lean",
+        "supplements/uncertainty/Formal.md",
+        "supplements/uncertainty/Orientation.md",
+        "supplements/uncertainty/README.md",
+        "supplements/uncertainty/Robust.md",
+        "supplements/uncertainty/Segments.md",
+        "supplements/uncertainty/Sensing.md",
+        "supplements/uncertainty/certified_series.log",
+        "supplements/uncertainty/certified_series.py",
+        "supplements/uncertainty/formal.log",
+        "supplements/uncertainty/orientation.log",
+        "supplements/uncertainty/orientation.py",
+        "supplements/uncertainty/replay.log",
+        "supplements/uncertainty/run.py",
+        "supplements/uncertainty/segments.log",
+        "supplements/uncertainty/segments.py",
+        "supplements/uncertainty/sensing.log",
+        "supplements/uncertainty/sensing.py",
+        "supplements/uncertainty/verify.log",
+        "supplements/uncertainty/verify.py",
+        "supplements/uncertainty/verify82.py"
+      ]
+    }
   }
 }

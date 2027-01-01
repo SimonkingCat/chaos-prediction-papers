@@ -1,5 +1,6 @@
 """Run with python3 -B -m unittest -v test_models. Python 3.10+."""
 import contextlib
+from fractions import Fraction as Q
 import io
 from pathlib import Path
 import runpy
@@ -69,6 +70,30 @@ class ModelsTest(unittest.TestCase):
                     self.assertEqual(out["latest_waits"], latest)
                     if latest is not None:
                         self.assertEqual(out["plan_after_wait"]["cost"], costs[latest])
+
+
+class ThreeBodyChecks(unittest.TestCase):
+    def test_box(self):
+        from models import three_body
+        r = three_body()
+        self.assertEqual(r["min_cost"],6)
+        self.assertEqual([Q(v)*2**25 for v in r["deadline_interval"]],[189021,189022])
+        self.assertTrue(r["feasible_at_wait"])
+        r = three_body(wait="1/128")
+        self.assertEqual(r["cost_status"],"infeasible")
+        self.assertFalse(r["feasible_at_wait"])
+        self.assertTrue(r["feasible_at_zero"])
+
+    def test_cells(self):
+        from models import three_body
+        self.assertEqual(three_body(3,"0","0")["min_cost"],3)
+        self.assertEqual(three_body(position=0,wait="1/128")["min_cost"],8)
+        self.assertIsNone(three_body(budget=4, velocity=0)["deadline_interval"])
+        self.assertEqual(three_body(20,"-0.00042","-0.011")["cap"],8)
+        for bad in [dict(position="0.000421"),dict(velocity="-1/5"),dict(wait="1/60"),
+                    dict(position=0.0), dict(budget=-1)]:
+            with self.assertRaises(ValueError):
+                three_body(**bad)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""论文 17、28、15 的可复用精确计算。示例和假设见 MODELS.md。"""
+"""论文 17、28、15 及第 82 轮三体计算。示例和假设见 MODELS.md。"""
 import argparse
 from fractions import Fraction
 import json
@@ -144,6 +144,63 @@ def threshold_recovery(base, extra, active_extra, loss, cap, budget, observe=1):
                 note="可先等待 latest_waits 个完整时步，再在下一次自然更新后启动保护。")
 
 
+def three_body(budget=8, position=None, velocity=None, wait=0):
+    """R82. Optional time-zero readings are signed deviations from the center."""
+    from supplements.uncertainty.verify import X, V, EX, EV, DT, GRID, T, S, E, D, distance
+    _integer(budget, "budget")
+    when = _rational(wait)
+    if not 0 <= when <= DT:
+        raise ValueError("等待时间必须位于 0 至 1/64")
+    def band(value, radius, noise):
+        if value is None:
+            return -radius, radius
+        x = _rational(value)
+        lo, hi = max(-radius, x-noise), min(radius, x+noise)
+        if lo > hi:
+            raise ValueError("读数和先验范围没有交集")
+        return lo, hi
+    x, v = band(position, X, EX), band(velocity, V, EV)
+    worst = (x[0], v[0])
+    cap = min(budget,8)
+    i, k = int(when*GRID), -((-when*GRID)//1)
+    # Increasing delay hurts. Bound an off-grid query using both neighbors.
+    def result(j, early, late):
+        if distance(*worst,j,late)-E >= D:
+            return True
+        if distance(*worst,j,early)+E < D:
+            return False
+        return None
+    checks = [result(j,i,k) for j in range(9)]
+    lo = next((j for j,r in enumerate(checks) if r is not False), None)
+    hi = next((j for j,r in enumerate(checks) if r is True), None)
+    def deadline():
+        left, right = 0,T
+        if result(cap,0,0) is not True:
+            return None
+        while right-left>1:
+            mid=(left+right)//2
+            r=result(cap,mid,mid)
+            if r is True:
+                left=mid
+            elif r is False:
+                right=mid
+            else:
+                left,right=mid-1,mid+1
+                while left>0 and result(cap,left,left) is not True:
+                    left-=1
+                while right<T and result(cap,right,right) is not False:
+                    right+=1
+                break
+        return [str(Fraction(n,GRID)) for n in (left,right)]
+    return dict(round=82, wait=str(when), budget=budget, cap=cap,
+                position_interval=list(map(str,x)), velocity_interval=list(map(str,v)),
+                min_cost=hi if lo==hi else None,
+                cost_status="infeasible" if lo is None else ("exact" if lo==hi else "unresolved"),
+                feasible_at_wait=checks[cap], deadline_interval=deadline(),
+                feasible_at_zero=result(cap,0,0),
+                note="固定方向单次脉冲。最晚期限区间左端可行，右端失败。边界未决时请勿把空值当作无解。")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
@@ -162,10 +219,17 @@ def main():
                             ("budget", "总预算")):
         net_cmd.add_argument("--" + flag, type=int, required=True, help=help_text)
     net_cmd.add_argument("--observe", type=int, default=1, help="独立被动观测的时步数，默认 1")
+    body = commands.add_parser("three-body", help="R82 · 有界初态误差下的最晚干预时间")
+    body.add_argument("--budget", type=int, default=8)
+    body.add_argument("--position", help="时零位置偏差读数，误差 ±0.00002")
+    body.add_argument("--velocity", help="时零径向速度偏差读数，误差 ±0.001")
+    body.add_argument("--wait", default="0", help="模型时间，支持分数，如 1/128")
     args = vars(parser.parse_args())
     model = args.pop("model")
     try:
-        if model == "exit":
+        if model == "three-body":
+            output = three_body(**args)
+        elif model == "exit":
             output = aligned_exit(**args)
         elif model == "coupled":
             output = coupled_bits(channels=[s.split(",") for s in args.pop("channel")], **args)
