@@ -1,0 +1,9 @@
+ell 0.00095824 profiles 1776
+cosines (0.6839735507,0.6839737893) (0.7315204143,0.7315206528) (0.7861524820,0.7861527205) (0.8495638370,0.8495640755) (0.9239823222,0.9239824415)
+best counts (0, 0, 0, 7, 18) degrees [((4, 6), 1), ((4, 7), 6), ((5, 5), 18)]
+best excess 0.0014231057 0.0014434457 runner upper -0.0002354125
+surviving (n4,n5) [(7, 18)]
+best mixed (0, 0, 0, 7, 18) excess 0.0014231057 0.0014434457 degrees [((4, 6), 1), ((4, 7), 6), ((5, 5), 18)]
+PASS only degree profile B6 + 6 B7 + 18 S5
+PASS enlarged excess < 0.0015, six distinct sector deficits > 0.00162
+PASS no feasible binary prefix code at per-bit latency 0.00095824

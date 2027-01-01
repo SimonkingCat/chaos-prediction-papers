@@ -1001,6 +1001,82 @@
         "supplements/direction/upper32.py",
         "supplements/direction/verify83.py"
       ]
+    },
+    "r84": {
+      "label": "第 84 轮 · 变长消息、计算时延与不可逆成本",
+      "tags": [
+        "三体",
+        "方向",
+        "干预",
+        "期限",
+        "观测",
+        "计算",
+        "成本",
+        "预算",
+        "预测",
+        "不可逆",
+        "球面",
+        "球帽",
+        "覆盖",
+        "消息",
+        "比特",
+        "时延",
+        "前缀",
+        "变长",
+        "定长",
+        "七群体",
+        "救援",
+        "报价",
+        "ATG",
+        "SAC"
+      ],
+      "topics": [
+        "observe",
+        "action",
+        "risk",
+        "memory"
+      ],
+      "path": "supplements/frontier/README.md",
+      "verify": "supplements/frontier/run.py",
+      "log": "supplements/frontier/replay.log",
+      "related": [
+        "supplements/frontier/Theorem.md",
+        "supplements/frontier/Network.md",
+        "supplements/frontier/Five.md",
+        "supplements/frontier/Edge.md",
+        "supplements/frontier/OneShort.md"
+      ],
+      "files": [
+        "supplements/frontier/Area.md",
+        "supplements/frontier/Audit32.md",
+        "supplements/frontier/Edge.md",
+        "supplements/frontier/Five.md",
+        "supplements/frontier/FormalSphere.md",
+        "supplements/frontier/Network.md",
+        "supplements/frontier/OneShort.md",
+        "supplements/frontier/README.md",
+        "supplements/frontier/Sphere84.lean",
+        "supplements/frontier/Theorem.md",
+        "supplements/frontier/area84.log",
+        "supplements/frontier/area84.py",
+        "supplements/frontier/audit32.log",
+        "supplements/frontier/audit32.py",
+        "supplements/frontier/edge84.log",
+        "supplements/frontier/edge84.py",
+        "supplements/frontier/five84.log",
+        "supplements/frontier/five84.py",
+        "supplements/frontier/joint.log",
+        "supplements/frontier/joint.py",
+        "supplements/frontier/one_short.log",
+        "supplements/frontier/one_short.py",
+        "supplements/frontier/replay.log",
+        "supplements/frontier/run.py",
+        "supplements/frontier/sphere84.log",
+        "supplements/frontier/tri_disk.py",
+        "supplements/frontier/two_short.log",
+        "supplements/frontier/two_short.py",
+        "supplements/frontier/verify_sphere84.py"
+      ]
     }
   }
 }

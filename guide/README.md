@@ -2,7 +2,7 @@
 
 [返回主线](../README.md) · [复核与计算](../MODELS.md) · [研究边界](../REVIEW.md)
 
-最新补篇　[第 83 轮 · 三体方向误差、最少消息与行动期限](../supplements/direction/README.md) · [第 82 轮 · 初态有误差，最晚何时干预](../supplements/uncertainty/README.md) · [第 81 轮 · 预测精度、不可逆与最低干预费，三体解析应用](../supplements/decision/README.md)
+最新补篇　[第 84 轮 · 变长消息、计算时延与不可逆成本](../supplements/frontier/README.md) · [第 83 轮 · 三体方向误差、最少消息与行动期限](../supplements/direction/README.md) · [第 82 轮 · 初态有误差，最晚何时干预](../supplements/uncertainty/README.md) · [第 81 轮 · 预测精度、不可逆与最低干预费，三体解析应用](../supplements/decision/README.md)
 
 编号固定。页码对应所在合订本。点击研究分支可查看相关论文、模型限制和待核问题。
 

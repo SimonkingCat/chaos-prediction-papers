@@ -73,6 +73,23 @@ class ModelsTest(unittest.TestCase):
 
 
 class ThreeBodyChecks(unittest.TestCase):
+    def test_serial(self):
+        from models import serial_rescue
+        for mode, k, cost in (("fixed", 4, 24), ("prefix", 2, 18), ("probe", 3, 20)):
+            self.assertEqual(serial_rescue(mode, "1/3")["cost"], cost)
+            self.assertEqual(serial_rescue(mode, Q(1, 2*k)-Q(1, 10000), "1/2")["cost"], 18)
+            self.assertGreater(serial_rescue(mode, Q(1, 2*k), "1/2")["cost"], 18)
+        self.assertEqual(serial_rescue("prefix", 1)["cost"], 42)
+        self.assertEqual(serial_rescue("prefix", "5/4")["cost"], 47)
+        for mode, threshold in (("fixed","3/4"), ("probe","3/4"), ("prefix","4/3")):
+            self.assertIsNone(serial_rescue(mode, threshold)["cost"])
+            self.assertIsNone(serial_rescue(mode, 0, 3)["cost"])
+        for bad in (-1, 0.5, True, "1/0"):
+            with self.assertRaises(ValueError):
+                serial_rescue("prefix", bad)
+        with self.assertRaises(ValueError):
+            serial_rescue("other", 0)
+
     def test_direction(self):
         from models import three_direction
         pair=[(1,0,0,"-1/2500","-1/100"),(0,1,0,0,0)]

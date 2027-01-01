@@ -1,4 +1,4 @@
-"""论文 17、28、15 及第 82、83 轮三体计算。示例和假设见 MODELS.md。"""
+"""论文 17、28、15 及第 82–84 轮三体和七群体计算。示例和假设见 MODELS.md。"""
 import argparse
 from fractions import Fraction
 import json
@@ -209,6 +209,12 @@ def three_direction(rows, budget=8, wait=0, window=False):
     return solve(rows,budget,wait,window)
 
 
+def serial_rescue(mode, latency, start=0):
+    """R84. Exact initial quote and open-loop rescue after serial transmission."""
+    from supplements.frontier.joint import solve
+    return solve(mode, latency, start)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
@@ -237,10 +243,16 @@ def main():
     dir_cmd.add_argument("--budget",type=int,default=8)
     dir_cmd.add_argument("--wait",default="0")
     dir_cmd.add_argument("--window",action="store_true",help="二分本预算的最晚行动时刻")
+    serial = commands.add_parser("serial", help="R84 · 七群体的报价、通信耗时与最小救援费")
+    serial.add_argument("--mode", required=True, choices=("fixed", "prefix", "probe"))
+    serial.add_argument("--latency", required=True, help="每位用时，支持分数")
+    serial.add_argument("--start", default="0", help="发送前的固定处理时间")
     args = vars(parser.parse_args())
     model = args.pop("model")
     try:
-        if model == "direction":
+        if model == "serial":
+            output = serial_rescue(**args)
+        elif model == "direction":
             output = three_direction([row.split(",") for row in args.pop("state")], **args)
         elif model == "three-body":
             output = three_body(**args)

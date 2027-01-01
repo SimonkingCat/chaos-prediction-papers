@@ -4,11 +4,11 @@
 
 [45 篇论文索引](guide/README.md) · [第一册 01–16](Chaos-Papers-v1.pdf) · [第二册 17–45](Chaos-Papers-v2.pdf) · [研究补篇](supplements/README.md)
 
-## 三体干预要知道多少方向信息？
+## 先把紧急消息发完，能多争取多少时间？
 
-[第 83 轮 · 方向、误差和行动期限](supplements/direction/README.md)　在一组位置、速度和方向相关的初态中，6 档必须在约 0.000108 前行动。一比特的带噪读数能把期限延长到约 0.002305。换成方向遍及整球、误差独立的模型，6 档立即行动至少需要 18 种方向消息。
+[第 84 轮 · 变长消息、计算时延与不可逆成本](supplements/frontier/README.md)　七群体网络要准确报价并以 18 以内完成救援，变长消息可把每位用时的上确界从 1/4 步提高到 1/2 步。三体初始方向分布在五个小球帽时，8 档允许的每位耗时提高约 46.893%。整球能否提高仍待判定。
 
-[共同方向计算](MODELS.md#direction) · [一比特容噪上限](supplements/direction/Noise.md) · [球面覆盖](supplements/direction/Upper32.md) · [传输时延](supplements/direction/Latency.md)
+[直接计算救援费](MODELS.md#serial) · [一般判据](supplements/frontier/Theorem.md) · [连续球帽](supplements/frontier/Five.md) · [整球上界](supplements/frontier/Edge.md) · [上一轮方向与误差](supplements/direction/README.md)
 
 ## 从一个三体算例开始
 

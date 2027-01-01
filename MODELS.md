@@ -1,4 +1,4 @@
-# 五个可直接计算的模型
+# 六个可直接计算的模型
 
 在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
 
@@ -7,6 +7,22 @@ python3 models.py --help
 python3 models.py recovery --help
 python3 -B -m unittest -v test_models
 ```
+
+<a id="serial"></a>
+
+## R84 · 报准初始费用后还救得回来吗？
+
+[七群体模型与费用阶梯](supplements/frontier/Network.md) · [共同策略判据](supplements/frontier/Theorem.md) · [复算](supplements/frontier/replay.log)
+
+~~~sh
+python3 -B models.py serial --mode prefix --latency 1/3
+python3 -B models.py serial --mode fixed --latency 1/3 --start 1/2
+python3 -B models.py serial --mode probe --latency 1/3
+~~~
+
+函数 `serial_rescue(mode, latency, start=0)`。初始至多两组失活，时零存档。先等 `start` 步再传输，每位用时 `latency`，均接受非负整数、分数或十进制字符串。收齐时若恰逢整数，先更新。可选定长 `fixed`、变长前缀 `prefix` 和自适应读取时零存档的物理位 `probe`。不使用第 15 篇接口的共同输入简化。
+
+返回 `cost` 为最小最坏救援费，无解时为 `null`。每个叶列出码字、探测位顺序、已过整步数、必须准确报告的初态全知最低费、各情形的失活群体编号、实际救援费和动作序列。失活组号连写，减号表示无失活。动作 0 表示空等，1 至 7 分别保护对应群体。在每位用时 1/3、额外时间为零时，三种模式按定长、前缀、探测顺序分别给出 24、18、20。
 
 <a id="direction"></a>
 

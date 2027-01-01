@@ -1,0 +1,13 @@
+exact squared height: both radical identities PASS
+planes: 4900 mixed, 60 strict facets, degrees 12x5 + 20x6
+cosine [9226021945439894676232, 9226021945439894676233] / 10^22
+lambda [534704312668397163910, 534704312668397163911] / 10^22
+degree 6 gap at least 30035371 x 10^-9
+degree 5 gap at least 30964628 x 10^-9
+area with negative parameter gap at least 52229570 x 10^-9
+k=0 gap at least 6063903 x 10^-9
+k=3 gap at least 2456134 x 10^-9
+k=1 nonnegative gap at least 1464142 x 10^-9
+k=1 with negative parameter gap at least 38065451 x 10^-9
+k=2 with negative parameter gap at least 17493990 x 10^-9
+PASS independent 32-direction audit
