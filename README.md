@@ -4,6 +4,12 @@
 
 [45 篇论文索引](guide/README.md) · [第一册 01–16](Chaos-Papers-v1.pdf) · [第二册 17–45](Chaos-Papers-v2.pdf) · [研究补篇](supplements/README.md)
 
+## 同一份信息，能否既报得准又来得及行动？
+
+[第 86 轮 · 预测、计算与干预的统一框架](supplements/unified/README.md)　给出有限情景的联合可行性判据、任意规模分块模型的精确解和七群体的 61 套资源方案。整球方向组还可用至多三条轴检出冲突。
+
+[联合定理](supplements/unified/Theorem.md) · [任意规模](supplements/unified/Blocks.md) · [直接计算](MODELS.md#joint) · [三轴检验](supplements/unified/Sphere.md) · [形式化范围](supplements/unified/Formal.md)
+
 ## 覆盖整球，变长码能超过五位定长吗？
 
 [第 85 轮 · 整球变长编码与共边约束](supplements/mixed/README.md)　剩下的 11 种长度组合中，已排除四位码有 2、3、11、12 条的全部情况。4 至 10 条仍未定。即使有优势，每位允许耗时的提升也小于 **0.285%**。

@@ -1,4 +1,4 @@
-# 六个可直接计算的模型
+# 七个可直接计算的模型
 
 在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
 
@@ -7,6 +7,21 @@ python3 models.py --help
 python3 models.py recovery --help
 python3 -B -m unittest -v test_models
 ```
+
+<a id="joint"></a>
+
+## R86 · 有限测点下，算完再发还是直接传？
+
+[统一定理](supplements/unified/Theorem.md) · [七群体规则与电路编码](supplements/unified/Network.md) · [全部 61 个资源点](supplements/unified/frontier.json)
+
+~~~sh
+python3 -B models.py joint --q 3 --g 1 --b 2 --m 4 --error 6 --gate 1/4 --bit 1/3
+python3 -B models.py joint --q 3 --g 1 --b 2 --m 4 --error 6 --gate 1/3 --bit 1/3
+~~~
+
+两次的最低最坏保证费分别为 18 和 22。Python 接口为 models.joint_rescue，参数同命令行。q 是时零固定测点上限，g 是发送端二输入门上限，b 是定长码宽上限，m 是非空消息组上限。依次默认 3、3、3、7，均可降至 0。q、b 至多 3。error 是原始最低费报价的绝对容差，默认 6。start、read、gate、bit 分别为基础、每处读取、每门计算、每位传输耗时，非负，默认为零。串行计时，网络一直演化，整步时刻先更新，不能利用沉默。接收后允许等待和指定开环救援。此任务与下一个精确报价接口的观测条件不同。
+
+返回最优方案，内含实际资源、报价、动作和保底费用。elapsed 为收信耗时，extra_wait 为需再等的整步数。门的查表顺序和关闭位编码见上文链接。无方案时返回 None，命令行输出 null。其他独立模型可用[通用有限求解器](supplements/unified/finite86.py)或[分块模型接口](supplements/unified/blocks86.py)。
 
 <a id="serial"></a>
 

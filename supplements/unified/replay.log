@@ -1,0 +1,36 @@
+PASS finite solver, 3-way conflict and 64 minimal lower witnesses
+PASS block theorem on 11520 full-cube cases
+gate budget 1 {'fee': 19, 'date': 0, 'sensors': 3, 'gates': 1, 'bits': 2, 'known': (0,)}
+gate budget 2 {'fee': 14, 'date': 1, 'sensors': 5, 'gates': 2, 'bits': 3, 'known': (0, 1)}
+gate budget 3 {'fee': 7, 'date': 0, 'sensors': 5, 'gates': 3, 'bits': 2, 'known': (0, 1)}
+gate budget 4 {'fee': 0, 'date': 1, 'sensors': 7, 'gates': 4, 'bits': 3, 'known': (0, 1, 2)}
+gate budget 5 {'fee': 0, 'date': 1, 'sensors': 7, 'gates': 4, 'bits': 3, 'known': (0, 1, 2)}
+PASS (84805, 52029, 10052) radius 1/1000 48 pairs, 12 triple obstructions, exactly 14 caps
+matching [(0, 1), (2, 4), (3, 5), (6, 7), (8, 10), (9, 11), (12, 13), (14, 16), (15, 24), (17, 27), (18, 19), (20, 22), (21, 25), (23, 26)]
+PASS (84796500, 52048138, 10027208) radius 31/25000 48 pairs, 12 triple obstructions, exactly 14 caps
+matching [(0, 1), (2, 4), (3, 5), (6, 7), (8, 10), (9, 11), (12, 13), (14, 16), (15, 24), (17, 27), (18, 19), (20, 22), (21, 25), (23, 26)]
+PASS exhaustive three vertices, one root, cases 13824
+PASS parallel, multiple roots, deadlock, terminal cut and cancellation
+PASS 334 group 1 deadline 3
+PASS 444036 group 6 deadline 6
+PASS 4640304 group 16 deadline 7
+PASS 6444030 group 6 deadline 7
+PASS budget 17 fails at step 3 on 34, passive 3 enters a 2-cycle
+All partitions by q: [1, 2, 15, 877]
+Bounded (partition, wire count) pairs: [1, 2, 15, 898]
+Pareto rows 61 ignoring gate cost 44
+Optimal projections: 2 gates if entry cap absent, 3 in general
+PASS 1769 initial-state replays and 224 marked graph certificates
+PASS reverse catalogue cross-check 1155 caps (including E=infinity)
+capacity 1 uniform gates 0
+capacity 2 uniform gates 2
+capacity 3 uniform gates 3
+capacity 4 uniform gates 2
+capacity 5 uniform gates 2
+capacity 6 uniform gates 1
+capacity 7 uniform gates 0
+PASS two fixed-layout regressions
+PASS serial delay boundaries, 780 grid points and edge cases
+PASS Unified86, 30 theorem reports including auxiliary lemmas.
+PASS Blocks86, 19 theorem reports including auxiliary lemmas.
+PASS requested R86 checks

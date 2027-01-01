@@ -1179,6 +1179,78 @@
         "supplements/mixed/witnesses85.log",
         "supplements/mixed/witnesses85.py"
       ]
+    },
+    "r86": {
+      "label": "第 86 轮 · 预测、计算与干预的统一框架",
+      "tags": [
+        "统一",
+        "大一统",
+        "预测",
+        "观测",
+        "预算",
+        "七群体",
+        "干预",
+        "电路",
+        "门数",
+        "存储",
+        "通信",
+        "期限",
+        "ATC",
+        "算术张量曲线",
+        "ATG",
+        "SAC",
+        "闭轨",
+        "行列式",
+        "最小冲突",
+        "极小冲突",
+        "三体",
+        "整球",
+        "三轴",
+        "形式化"
+      ],
+      "topics": [
+        "observe",
+        "action",
+        "memory",
+        "coding",
+        "groups"
+      ],
+      "path": "supplements/unified/README.md",
+      "verify": "supplements/unified/run.py",
+      "log": "supplements/unified/replay.log",
+      "related": [
+        "supplements/unified/Theorem.md",
+        "supplements/unified/Blocks.md",
+        "supplements/unified/Network.md",
+        "supplements/unified/Sphere.md",
+        "supplements/unified/Cycles.md",
+        "supplements/unified/Formal.md"
+      ],
+      "files": [
+        "supplements/unified/Blocks.md",
+        "supplements/unified/Blocks86.lean",
+        "supplements/unified/Cycles.md",
+        "supplements/unified/Formal.md",
+        "supplements/unified/Network.md",
+        "supplements/unified/README.md",
+        "supplements/unified/Sphere.md",
+        "supplements/unified/Theorem.md",
+        "supplements/unified/Unified86.lean",
+        "supplements/unified/audit86.py",
+        "supplements/unified/blocks86.py",
+        "supplements/unified/blocks_lean.log",
+        "supplements/unified/check86.py",
+        "supplements/unified/cycles86.py",
+        "supplements/unified/finite86.py",
+        "supplements/unified/frontier.json",
+        "supplements/unified/lean.log",
+        "supplements/unified/replay.log",
+        "supplements/unified/run.py",
+        "supplements/unified/triple86.py",
+        "supplements/unified/unified86.py",
+        "supplements/unified/verify_blocks86.py",
+        "supplements/unified/verify_lean86.py"
+      ]
     }
   }
 }

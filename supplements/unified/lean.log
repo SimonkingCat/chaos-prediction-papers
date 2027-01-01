@@ -1,0 +1,33 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+51b32da3b70790a7db742c108bfe1ebd9cd402ab9d7939c779bf0cc74f2b213f Unified86.lean
+'Unified86.common_mono' does not depend on any axioms
+'Unified86.split_mono' does not depend on any axioms
+'Unified86.works_iff_cells' depends on axioms: [Classical.choice]
+'Unified86.works_iff_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.least_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.minimal_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.works_iff_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.design_iff_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.refine_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.resource_mono' does not depend on any axioms
+'Unified86.capped_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.cutoff_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.peak_le' depends on axioms: [propext, Quot.sound]
+'Unified86.valley_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.cell_price_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.design_price_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.frontier_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.blocked_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.exact_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.no_design_through_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.product_iff' does not depend on any axioms
+'Unified86.two_tasks_different_readers' does not depend on any axioms
+'Unified86.goal_no_sink' does not depend on any axioms
+'Unified86.goal_not_live' does not depend on any axioms
+'Unified86.within_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.path_decoder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.sum_zero' depends on axioms: [propext, Quot.sound]
+'Unified86.walks_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.deadline_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified86.joint_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Unified86, 30 theorem reports including auxiliary lemmas.

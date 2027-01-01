@@ -10,6 +10,20 @@ from models import aligned_exit, coupled_bits, threshold_recovery
 
 
 class ModelsTest(unittest.TestCase):
+    def test_joint(self):
+        from models import joint_rescue
+        ans = joint_rescue(g=1,b=2,gate="1/4",bit="1/3")
+        self.assertEqual((ans["elapsed"],ans["fee"],ans["sites"]),("11/12",18,[3,4,5]))
+        self.assertEqual(sum(p["count"] for p in ans["plans"].values()),29)
+        self.assertEqual(joint_rescue(g=1,b=2,gate="1/3",bit="1/3")["fee"],22)
+        self.assertEqual(joint_rescue(g=2,b=2,m=3,error=9,start=1)["fee"],26)
+        self.assertEqual(joint_rescue(g=3,b=2,m=3,error=9,start=1)["fee"],24)
+        self.assertIsNone(joint_rescue(error=4))
+        self.assertIsNone(joint_rescue(start=3))
+        for args in (dict(q=4),dict(b=4),dict(read=-1),dict(bit=0.5),dict(bit="1/0")):
+            with self.assertRaises(ValueError):
+                joint_rescue(**args)
+
     def test_exit(self):
         expected = ["1/2", "1/4", "1/4", "1/8", "1/8", "1/16", "1/16"]
         self.assertEqual([aligned_exit(k)["min_error"] for k in range(7)], expected)

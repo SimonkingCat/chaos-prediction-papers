@@ -1,4 +1,4 @@
-"""论文 17、28、15 及第 82–84 轮三体和七群体计算。示例和假设见 MODELS.md。"""
+"""论文 17、28、15 及第 82–84、86 轮三体和七群体计算。示例和假设见 MODELS.md。"""
 import argparse
 from fractions import Fraction
 import json
@@ -215,6 +215,13 @@ def serial_rescue(mode, latency, start=0):
     return solve(mode, latency, start)
 
 
+def joint_rescue(q=3, g=3, b=3, m=7, error=6, start=0, read=0, gate=0, bit=0):
+    """R86. Return a joint quote and recovery policy, or None if infeasible."""
+    from supplements.unified.unified86 import solve
+    return solve(q=q, g=g, b=b, m=m, error=_rational(error), start=_rational(start),
+                 read=_rational(read), gate=_rational(gate), bit=_rational(bit))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
@@ -247,10 +254,18 @@ def main():
     serial.add_argument("--mode", required=True, choices=("fixed", "prefix", "probe"))
     serial.add_argument("--latency", required=True, help="每位用时，支持分数")
     serial.add_argument("--start", default="0", help="发送前的固定处理时间")
+    joint = commands.add_parser("joint", help="R86 · 预测、计算、存储与救援的联合预算")
+    for name, cap, what in (("q",3,"固定测点"),("g",3,"二输入门"),("b",3,"定长位数"),("m",7,"有效码字")):
+        joint.add_argument("--"+name, type=int, default=cap, help=what+"上限")
+    for name, what in (("error","报价容差"), ("start","固定耗时"), ("read","每处读取耗时"),
+                       ("gate","每门耗时"), ("bit","每位耗时")):
+        joint.add_argument("--"+name, default="6" if name=="error" else "0", help=what)
     args = vars(parser.parse_args())
     model = args.pop("model")
     try:
-        if model == "serial":
+        if model == "joint":
+            output = joint_rescue(**args)
+        elif model == "serial":
             output = serial_rescue(**args)
         elif model == "direction":
             output = three_direction([row.split(",") for row in args.pop("state")], **args)

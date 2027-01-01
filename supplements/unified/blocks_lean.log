@@ -1,0 +1,22 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+84d4394360ca5231571bc1a4d0e24cba817fc6e2e5fd3fe067300d6fabe40f46 Blocks86.lean
+'Blocks86.rate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.largest_cell_bits' depends on axioms: [propext]
+'Blocks86.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.edge_bound' depends on axioms: [propext, Quot.sound]
+'Blocks86.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.interval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.static_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.chosen_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.ticks_mono' does not depend on any axioms
+'Blocks86.delay_balance' depends on axioms: [propext, Quot.sound]
+'Blocks86.endpoint_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.clock_price' depends on axioms: [propext]
+'Blocks86.equal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.equal_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.equal_min_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.segment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks86.segment_fill' depends on axioms: [propext, Quot.sound]
+'Blocks86.chosen_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Blocks86, 19 theorem reports including auxiliary lemmas.
