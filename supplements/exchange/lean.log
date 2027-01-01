@@ -1,0 +1,80 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+5d88fd2cf0c35e89041ab729abb78aa9d62ec37cf56339f99d60821329207556 Online87.lean
+'Online87.can_tree' depends on axioms: [propext, Classical.choice]
+'Online87.tree_can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.can_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.can_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.hard_impossible' depends on axioms: [propext]
+'Online87.hard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.hard_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.hard_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.advised_iff_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.advised_more' does not depend on any axioms
+'Online87.ignore_message' depends on axioms: [propext, Classical.choice]
+'Online87.advised_iff_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.refine_advice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.arbitrary_iff_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.least_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.minimal_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.advised_iff_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.advised_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.advised_best_iff' does not depend on any axioms
+'Online87.advice_le_base' depends on axioms: [propext, Classical.choice]
+'Online87.saving_le_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.saving_iff_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.saving_iff_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.one_probe_saves_at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.recode' does not depend on any axioms
+'Online87.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Online87.optimal_preprocess' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Online87, 28 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+c8ea6c1718e7b45298dab3e127b8e230fed196906482c033a157c645a767f210 Cache87.lean
+'Cache87.free_more' does not depend on any axioms
+'Cache87.add_more' does not depend on any axioms
+'Cache87.join_more' does not depend on any axioms
+'Cache87.build_more_wires' does not depend on any axioms
+'Cache87.build_more_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.solve_more_wires' does not depend on any axioms
+'Cache87.solve_more_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.ignore_cache' does not depend on any axioms
+'Cache87.inline_build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.inline_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.best_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.best_after_cache' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.cache_le_base' does not depend on any axioms
+'Cache87.saving_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.saving_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.factored_iff' does not depend on any axioms
+'Cache87.saving_eq_iff_factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.reuse_profitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.ledger_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.ledger_profitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.ledger_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.free_unary' depends on axioms: [Quot.sound]
+'Cache87.map_outputs' does not depend on any axioms
+'Cache87.one_iff_build' depends on axioms: [Quot.sound]
+'Cache87.fold_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.free_pair' does not depend on any axioms
+'Cache87.free_send_two' does not depend on any axioms
+'Cache87.last_gate' does not depend on any axioms
+'Cache87.strip_gate' depends on axioms: [propext]
+'Cache87.two_bits_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.free_pull' does not depend on any axioms
+'Cache87.build_pull' does not depend on any axioms
+'Cache87.pull_code' depends on axioms: [propext, Quot.sound]
+'Cache87.recode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cache87.exact_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Cache87, 35 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+af07ddc11089043c1746f48b5f4fdaa828bab0beb8e2c489722d82efb2e28f42 Rigidity87.lean
+'Rigidity87.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity87.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity87.connected_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity87.bonus_step' depends on axioms: [propext]
+'Rigidity87.bonus_cons' depends on axioms: [propext, Quot.sound]
+'Rigidity87.prefix_optimal' depends on axioms: [propext, Quot.sound]
+'Rigidity87.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity87.star_jump' depends on axioms: [propext, Quot.sound]
+PASS Rigidity87, 8 theorem reports including auxiliary lemmas.

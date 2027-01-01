@@ -1,4 +1,4 @@
-"""论文 17、28、15 及第 82–84、86 轮三体和七群体计算。示例和假设见 MODELS.md。"""
+"""论文 17、28、15 及第 82–84、86、87 轮的预测与计算接口。示例和假设见 MODELS.md。"""
 import argparse
 from fractions import Fraction
 import json
@@ -222,6 +222,48 @@ def joint_rescue(q=3, g=3, b=3, m=7, error=6, start=0, read=0, gate=0, bit=0):
                  read=_rational(read), gate=_rational(gate), bit=_rational(bit))
 
 
+def reuse(core, counts, bits, prep):
+    """Independent online jobs sharing one AND, with paid cache setup."""
+    from supplements.exchange.exchange87 import shared
+    if not isinstance(counts,(tuple,list)):
+        raise ValueError("counts 必须是正整数列表")
+    return shared(core,counts,bits,prep)
+
+
+def exchange(ranks, inputs, bits, labels=None, reads=None):
+    """Minimum gates to transmit all graph differences with free decoding."""
+    from supplements.exchange.exchange87 import graph
+    if not isinstance(ranks,(tuple,list)):
+        raise ValueError("ranks 必须是正整数列表")
+    return graph(ranks,inputs,bits,labels=labels,reads=reads)
+
+
+def forecast7(before=3, bits=1, closed=None):
+    """Exact adaptive probe budget and certified trees for one future update."""
+    from pathlib import Path
+    _integer(before,"before")
+    _integer(bits,"bits")
+    data = json.loads((Path(__file__).parent/"supplements/exchange/network.json").read_text(encoding="utf8"))
+    ans = data["adaptive"][f"{min(before,5)},{min(bits,5)}"]
+    if closed is not None:
+        if (not isinstance(closed,(tuple,list)) or len(closed)>2 or
+                any(type(j) is not int or not 1<=j<=7 for j in closed)
+                or len(set(closed))!=len(closed)):
+            raise ValueError("至多两个不同的关闭位置，范围 1 到 7")
+        def walk(tree):
+            path = []
+            while isinstance(tree,list):
+                j = tree[0]
+                path.append(j)
+                tree = tree[2 if j in closed else 1]
+            return tree,path
+        msg,early = walk(ans["generate"])
+        outcome,late = walk(ans["predict"][msg])
+        ans.update(message=msg,paths=[early,late],
+                   next_open=[j+1 for j in range(7) if outcome>>j&1])
+    return ans
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
@@ -260,10 +302,32 @@ def main():
     for name, what in (("error","报价容差"), ("start","固定耗时"), ("read","每处读取耗时"),
                        ("gate","每门耗时"), ("bit","每位耗时")):
         joint.add_argument("--"+name, default="6" if name=="error" else "0", help=what)
+    cache = commands.add_parser("reuse", help="R87 · 共享中间结果的净节省")
+    for name in ("core","bits","prep"):
+        cache.add_argument("--"+name,type=int,required=True)
+    cache.add_argument("--counts",required=True,help="各请求次数，逗号分隔")
+    graph = commands.add_parser("exchange", help="R87 · 重叠比较的发送门数")
+    graph.add_argument("--ranks",required=True,help="各分量顶点数减一，逗号分隔")
+    for name in ("inputs","bits","labels","reads"):
+        graph.add_argument("--"+name,type=int,required=name in ("inputs","bits"))
+    future = commands.add_parser("forecast7", help="R87 · 七群体预测的最少后续读取")
+    future.add_argument("--before",type=int,default=3)
+    future.add_argument("--bits",type=int,default=1)
+    future.add_argument("--closed",help="初始关闭位置，逗号分隔。0 表示全开")
     args = vars(parser.parse_args())
     model = args.pop("model")
     try:
-        if model == "joint":
+        if model == "reuse":
+            args["counts"] = [int(x) for x in args["counts"].split(",")]
+            output = reuse(**args)
+        elif model == "exchange":
+            args["ranks"] = [int(x) for x in args["ranks"].split(",")]
+            output = exchange(**args)
+        elif model == "forecast7":
+            if args["closed"] is not None:
+                args["closed"] = [] if args["closed"]=="0" else [int(x) for x in args["closed"].split(",")]
+            output = forecast7(**args)
+        elif model == "joint":
             output = joint_rescue(**args)
         elif model == "serial":
             output = serial_rescue(**args)

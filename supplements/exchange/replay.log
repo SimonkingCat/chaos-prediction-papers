@@ -1,0 +1,35 @@
+full 256 counts indexed by cost starting at zero
+g1 8 30 114 80 24
+g2 38 114 80 24
+g3 256
+d0 2 6 54 194
+dRaw 8 54 194
+all 6560 counts indexed by cost starting at zero
+g1 1760 2510 1978 272 40
+g2 4270 1978 272 40
+g3 6560
+d0 510 1250 3398 1402
+dRaw 1760 3398 1402
+PASS independent extension audit of all 6560 partial Boolean tables
+PASS full cubes: 14 fixtures, 42212 partitions, 27780 width/label settings
+PASS correlated AND: 2 fixtures, 99 legal rows, 158 unordered cuts with legal splices
+PASS marked bivariate determinants and two polynomial bases: 1537
+PASS mux depth 0 minimal edges 16 binary encoders 2
+PASS mux depth 1 minimal edges 12 binary encoders 36
+PASS mux depth 2 minimal edges 0 binary encoders 256
+PASS unknown depth 0 minimal edges 24 binary encoders 0
+PASS unknown depth 1 minimal edges 48 binary encoders 2
+PASS unknown depth 2 minimal edges 0 binary encoders 256
+PASS affine: all 128 probe subsets, 262144 request/bit cases, 16256 nonempty families across those subsets
+PASS nonlinear: 16 common functions on 32 histories, three future requests
+PASS 6560 partial scalar tasks, 3 sender costs + 2 adaptive depths each
+PASS 48 decoder replays and joint-action/read/label constraints
+PASS 2680 cached sets with exact residual programs, 108 weighted comparisons
+PASS large formulas and boundary cases
+PASS 29 starts, 16 representatives, 13 targets, 32768 binary partitions
+PASS 696 optimal partitions, 117 generated in 3 probes, 18 by 3 gates, disjoint
+PASS 12685 earlier triples, 36 adaptive budgets and 6 gate plans on 29 states
+PASS Online87, 28 theorem reports including auxiliary lemmas.
+PASS Cache87, 35 theorem reports including auxiliary lemmas.
+PASS Rigidity87, 8 theorem reports including auxiliary lemmas.
+PASS requested R87 checks

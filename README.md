@@ -4,6 +4,12 @@
 
 [45 篇论文索引](guide/README.md) · [第一册 01–16](Chaos-Papers-v1.pdf) · [第二册 17–45](Chaos-Papers-v2.pdf) · [研究补篇](supplements/README.md)
 
+## 存一位，未来能少算多少？
+
+[第 87 轮 · 信息与计算的交换关系](supplements/exchange/README.md)　单次在线节省不超过生成摘要的最少门数。允许多次独立调用时，一个共用中间结果可以反复省门。七群体准确预测下一步，最佳一位将最坏在线读取从五次降至三次。
+
+[缓存净值](supplements/exchange/Future.md) · [图上精确交换律](supplements/exchange/Structure.md) · [相关输入](supplements/exchange/Limits.md) · [七群体](supplements/exchange/Network.md) · [直接计算](MODELS.md#exchange)
+
 ## 同一份信息，能否既报得准又来得及行动？
 
 [第 86 轮 · 预测、计算与干预的统一框架](supplements/unified/README.md)　给出有限情景的联合可行性判据、任意规模分块模型的精确解和七群体的 61 套资源方案。整球方向组还可用至多三条轴检出冲突。

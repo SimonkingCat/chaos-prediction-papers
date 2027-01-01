@@ -10,6 +10,35 @@ from models import aligned_exit, coupled_bits, threshold_recovery
 
 
 class ModelsTest(unittest.TestCase):
+    def test_exchange(self):
+        from models import exchange, reuse
+        self.assertEqual([exchange([8,4,2],85,b)["gates"] for b in range(14,19)], [82,74,70,68,67])
+        self.assertEqual(exchange([8],45,9,labels=300)["gates"],44)
+        self.assertEqual(exchange([8],45,9)["gates"],36)
+        self.assertIsNone(exchange([8],45,7))
+        self.assertIsNone(exchange([8],45,9,reads=44))
+        self.assertEqual(reuse(60,[1]*8,1,59)["net_saved"],413)
+        self.assertEqual(reuse(60,[100,1],1,60)["min_paid"]["total"],62)
+        self.assertEqual(reuse(60,[1]*8,0,60)["net_saved"],0)
+        for inputs in (([0],4,1),([2],2,7),([],20,5),([2],5,1.0)):
+            with self.assertRaises(ValueError):
+                exchange(*inputs)
+
+    def test_forecast7(self):
+        from models import forecast7
+        from supplements.decision.snapshot import F, START
+        self.assertEqual([forecast7(p,1)["after"] for p in range(6)], [5,4,4,3,3,3])
+        for p in range(6):
+            for b in range(6):
+                for x in START:
+                    y = forecast7(p,b,[i+1 for i in range(7) if not (x>>i&1)])
+                    self.assertEqual(y["next_open"],[i+1 for i in range(7) if F[x]>>i&1])
+                    self.assertLessEqual(len(y["paths"][0]), p)
+                    self.assertLessEqual(len(y["paths"][1]), y["after"])
+        for closed in ([1,1],[0],[1,2,3],[False]):
+            with self.assertRaises(ValueError):
+                forecast7(closed=closed)
+
     def test_joint(self):
         from models import joint_rescue
         ans = joint_rescue(g=1,b=2,gate="1/4",bit="1/3")

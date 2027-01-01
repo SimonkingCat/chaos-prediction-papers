@@ -1251,6 +1251,81 @@
         "supplements/unified/verify_blocks86.py",
         "supplements/unified/verify_lean86.py"
       ]
+    },
+    "r87": {
+      "label": "第 87 轮 · 信息与计算的交换关系",
+      "tags": [
+        "统一",
+        "预测",
+        "信息",
+        "预算",
+        "七群体",
+        "读取",
+        "交换",
+        "电路",
+        "门数",
+        "生成",
+        "共享",
+        "存储",
+        "通信",
+        "重叠",
+        "相关",
+        "仿射",
+        "非线性",
+        "极小冲突",
+        "预处理",
+        "净值",
+        "缓存",
+        "ATC",
+        "算术张量曲线",
+        "ATG",
+        "SAC",
+        "行列式",
+        "形式化"
+      ],
+      "topics": [
+        "memory",
+        "coding",
+        "groups",
+        "observe"
+      ],
+      "path": "supplements/exchange/README.md",
+      "verify": "supplements/exchange/run.py",
+      "log": "supplements/exchange/replay.log",
+      "related": [
+        "supplements/exchange/Future.md",
+        "supplements/exchange/Structure.md",
+        "supplements/exchange/Limits.md",
+        "supplements/exchange/Transfers.md",
+        "supplements/exchange/Network.md",
+        "supplements/exchange/Formal.md",
+        "supplements/exchange/Interface.md"
+      ],
+      "files": [
+        "supplements/exchange/Cache87.lean",
+        "supplements/exchange/Circuits.py",
+        "supplements/exchange/Formal.md",
+        "supplements/exchange/Future.md",
+        "supplements/exchange/GraphAudit.py",
+        "supplements/exchange/Independent87.py",
+        "supplements/exchange/Interface.md",
+        "supplements/exchange/Limits.md",
+        "supplements/exchange/Network.md",
+        "supplements/exchange/Network87.py",
+        "supplements/exchange/Online87.lean",
+        "supplements/exchange/README.md",
+        "supplements/exchange/Rigidity87.lean",
+        "supplements/exchange/Structure.md",
+        "supplements/exchange/Transfers.md",
+        "supplements/exchange/Transfers.py",
+        "supplements/exchange/audit87.py",
+        "supplements/exchange/exchange87.py",
+        "supplements/exchange/lean.log",
+        "supplements/exchange/network.json",
+        "supplements/exchange/replay.log",
+        "supplements/exchange/run.py",
+        "supplements/exchange/verify87.py"
+      ]
     }
   }
 }
