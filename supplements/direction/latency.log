@@ -1,0 +1,19 @@
+j 6 time 0 cosine between 0.8546004 0.8546010
+j 7 time 0 cosine between 0.7333581 0.7333587
+j 8 time 0 cosine between 0.6422200 0.6422210
+PASS regular tetrahedron witness for the four-scenario bound
+j 8 time 159/100000 cosine between 0.714 0.715
+j 8 time 53/25000 cosine between 0.742 0.743
+j 7 time 53/25000 cosine between 0.847 0.848
+j 7 time 53/20000 cosine between 0.882 0.883
+j 8 time 28647/10000000 cosine between 0.785 0.790
+j 8 time 9549/2500000 cosine between 0.848 0.850
+j 8 time 9549/2000000 cosine between 0.92257 0.92259
+j 8 time 4791/1000000 cosine between 0.92396 0.92398
+lower: 32 directions fail at cosine 23099/25000
+upper: 12 vectors, 20 faces, support > 397/500
+upper: 32 vectors, 60 faces, support > 92259/100000
+PASS fixed-width bits for latency .00053: no solution / 5 / 4
+upper: weighted facet inequalities and degree coefficients PASS
+optimal cosine strictly between 0.92260219454398946 and 0.92260219454398948
+PASS best fixed width 5 at the upper limit; per-bit latency in (0.00095496179,0.00095496196)

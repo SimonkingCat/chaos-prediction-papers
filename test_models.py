@@ -73,6 +73,15 @@ class ModelsTest(unittest.TestCase):
 
 
 class ThreeBodyChecks(unittest.TestCase):
+    def test_direction(self):
+        from models import three_direction
+        pair=[(1,0,0,"-1/2500","-1/100"),(0,1,0,0,0)]
+        self.assertEqual(three_direction(pair)["min_cost"],6)
+        self.assertEqual(three_direction(pair,wait="1/64")["cost_status"],"infeasible")
+        self.assertFalse(three_direction(pair,5)["within_budget"])
+        with self.assertRaises(ValueError):
+            three_direction([(0,0,0,0,0)])
+
     def test_box(self):
         from models import three_body
         r = three_body()

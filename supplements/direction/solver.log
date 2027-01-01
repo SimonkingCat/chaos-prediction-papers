@@ -1,0 +1,8 @@
+PASS four-way failure, every triple succeeds
+PASS correlated input length 3 minimum 6
+PASS correlated input length 2 minimum 6
+PASS correlated input length 2 minimum 8
+PASS correlated input length 3 minimum None
+PASS correlated input length 4 minimum 6
+PASS correlated input length 1 minimum 6
+PASS budgets, delay, malformed data

@@ -929,6 +929,78 @@
         "supplements/uncertainty/verify.py",
         "supplements/uncertainty/verify82.py"
       ]
+    },
+    "r83": {
+      "label": "第 83 轮 · 三体方向误差、最少消息与行动期限",
+      "tags": [
+        "三体",
+        "方向",
+        "初态",
+        "误差",
+        "相关",
+        "干预",
+        "最晚",
+        "期限",
+        "观测",
+        "读数",
+        "噪声",
+        "成本",
+        "预算",
+        "预测",
+        "不可逆",
+        "球面",
+        "覆盖",
+        "消息",
+        "比特",
+        "时延",
+        "ATG",
+        "SAC"
+      ],
+      "topics": [
+        "observe",
+        "action",
+        "risk",
+        "memory"
+      ],
+      "path": "supplements/direction/README.md",
+      "verify": "supplements/direction/run.py",
+      "log": "supplements/direction/replay.log",
+      "related": [
+        "supplements/direction/Noise.md",
+        "supplements/direction/Upper32.md",
+        "supplements/direction/Latency.md"
+      ],
+      "files": [
+        "supplements/direction/Bits.md",
+        "supplements/direction/Certificate.md",
+        "supplements/direction/Core83.lean",
+        "supplements/direction/Correlation.md",
+        "supplements/direction/Dynamics.md",
+        "supplements/direction/Formal.md",
+        "supplements/direction/Latency.md",
+        "supplements/direction/Noise.md",
+        "supplements/direction/README.md",
+        "supplements/direction/Upper32.md",
+        "supplements/direction/bits.log",
+        "supplements/direction/bits.py",
+        "supplements/direction/cap.py",
+        "supplements/direction/checks.log",
+        "supplements/direction/checks.py",
+        "supplements/direction/correlation.log",
+        "supplements/direction/correlation.py",
+        "supplements/direction/formal.log",
+        "supplements/direction/latency.log",
+        "supplements/direction/latency.py",
+        "supplements/direction/noise.log",
+        "supplements/direction/noise.py",
+        "supplements/direction/replay.log",
+        "supplements/direction/run.py",
+        "supplements/direction/solver.log",
+        "supplements/direction/solver.py",
+        "supplements/direction/upper32.log",
+        "supplements/direction/upper32.py",
+        "supplements/direction/verify83.py"
+      ]
     }
   }
 }

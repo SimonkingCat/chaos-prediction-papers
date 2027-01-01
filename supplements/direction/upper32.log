@@ -1,0 +1,3 @@
+lower: 12 + 20 unit directions, 60 triangular facets, degrees 5 and 6
+upper: weighted facet inequalities and degree coefficients PASS
+optimal cosine strictly between 0.92260219454398946 and 0.92260219454398948

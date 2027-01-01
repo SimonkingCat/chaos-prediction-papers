@@ -2,20 +2,21 @@
 
 [首页](../README.md) · [45 篇原稿](../guide/README.md) · [直接计算](../MODELS.md#three-body) · [复核方法](../USAGE.md)
 
-**从当前问题进入**　数据带误差时看[第 82 轮](uncertainty/README.md)。要对比精确初值或回查一般定理，见下面两项第 81 轮补篇。原始论文编号和两册内容不变。
+**从当前问题进入**　方向未知看[第 83 轮](direction/README.md)，初态有界看[第 82 轮](uncertainty/README.md)。要对比精确初值或回查一般定理，见下面两项第 81 轮补篇。原始论文编号和两册内容不变。
 
 | 问题 | 结论与证明 | 核验 |
 |---|---|---|
+| 83 · 多少方向信息足以按期行动 | [共同方向](direction/Dynamics.md) · [精确容噪](direction/Noise.md) · [定长通信](direction/Latency.md) | [球面覆盖](direction/Upper32.md) · [Lean 范围](direction/Formal.md) · [复算](direction/replay.log) |
 | 82 · 三体初态有误差，还能等多久 | [全范围保证](uncertainty/Robust.md) · [最少读数](uncertainty/Sensing.md) · [方向比特](uncertainty/Orientation.md) | [分段级数](uncertainty/Segments.md) · [Lean 范围](uncertainty/Formal.md) · [复算](uncertainty/replay.log) |
 | 81 · 由有限观测恢复三体互距 | [解析解](analytic/README.md) · [导数与首次越线](analytic/Local.md) · [精确初态干预](analytic/Intervention.md) | [解析复算](analytic/verification.log) · [干预复算](analytic/impulse.log) |
 | 81 · 预测和干预怎样共用策略 | [统一判据](decision/README.md) · [五篇模型](decision/Networks.md) · [读数时延](decision/ActiveFrontier.md) · [编码下界](decision/PrefixBenchmark.md) | [固定测点](decision/portfolio.py) · [Lean 范围](decision/Core81.md) · [复算](replay.log) |
 
-从仓库根目录运行。第一条查看最近的补篇，第二条重放第 82 轮的 Python 检查，第三条包含第 81 轮、五篇干预原稿及两轮 Lean 核验，需 Lean 4.33.1。最后一条筛选七群体传感器。
+从仓库根目录运行。第一条查看最近的补篇，第二条重放第 83 轮的 Python 检查，第三条包含第 81–83 轮、五篇干预原稿及三轮 Lean 核验，需 Lean 4.33.1。最后一条筛选七群体传感器。
 
 ~~~sh
 python3 -B papers.py latest
-python3 -B supplements/uncertainty/run.py --python-only
-python3 -B supplements/uncertainty/run.py --originals
+python3 -B supplements/direction/run.py --python-only
+python3 -B supplements/direction/run.py --originals
 python3 -B supplements/decision/portfolio.py --sites 3 --budget 18 --protection 2 --rate 8
 ~~~
 

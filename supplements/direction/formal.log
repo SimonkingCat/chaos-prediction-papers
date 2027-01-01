@@ -1,0 +1,32 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+d8ffcd3a418f7e47ec4de1993b21577078aa6983f69087998108fb42000838ee Core83.lean
+'Core83.sq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.scale_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.scale_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.mix_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.mix_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.inverse_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.hull_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.nearest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.unit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.partition_iff' depends on axioms: [Classical.choice]
+'Core83.partition_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.cap_code_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.envelope_pt' does not depend on any axioms
+'Core83.envelope_iff' does not depend on any axioms
+'Core83.envelope_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.closed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.closed_code_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.arrival_iff' depends on axioms: [propext, Quot.sound]
+'Core83.split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core83.weighted_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Core83, 29 theorem reports including auxiliary lemmas.

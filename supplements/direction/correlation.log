@@ -1,0 +1,11 @@
+PASS analytic checks, price 6 on both correlated sets, outer arc 8, outer octant infeasible
+PASS one bit under noise 7/20 attains all three R82 axial deadlines
+PASS minimum messages on outer octant at time zero for 6, 7, 8: 3, 3, 2
+arc 6 deadline in 34419 34422 / 100000000 direction [873699, 873703]/1000000 [486462, 486464]/1000000
+arc 7 deadline in 252501 252504 / 100000000 direction [873695, 873698]/1000000 [486470, 486473]/1000000
+arc 8 deadline in 416128 416131 / 100000000 direction [873692, 873695]/1000000 [486476, 486478]/1000000
+octant 6 deadline in 10775 10778 / 100000000 direction [860490, 860493]/1000000 [479095, 479097]/1000000 [173267, 173269]/1000000
+octant 7 deadline in 232220 232223 / 100000000 direction [860483, 860486]/1000000 [479102, 479104]/1000000 [173283, 173284]/1000000
+octant 8 deadline in 398374 398377 / 100000000 direction [860478, 860482]/1000000 [479107, 479109]/1000000 [173293, 173294]/1000000
+outer arc 8 deadline in 144050 144053 / 100000000 direction [707105, 707108]/1000000 [707105, 707108]/1000000
+PASS all seven brackets certified by strict opposite signs

@@ -4,6 +4,12 @@
 
 [45 篇论文索引](guide/README.md) · [第一册 01–16](Chaos-Papers-v1.pdf) · [第二册 17–45](Chaos-Papers-v2.pdf) · [研究补篇](supplements/README.md)
 
+## 三体干预要知道多少方向信息？
+
+[第 83 轮 · 方向、误差和行动期限](supplements/direction/README.md)　在一组位置、速度和方向相关的初态中，6 档必须在约 0.000108 前行动。一比特的带噪读数能把期限延长到约 0.002305。换成方向遍及整球、误差独立的模型，6 档立即行动至少需要 18 种方向消息。
+
+[共同方向计算](MODELS.md#direction) · [一比特容噪上限](supplements/direction/Noise.md) · [球面覆盖](supplements/direction/Upper32.md) · [传输时延](supplements/direction/Latency.md)
+
 ## 从一个三体算例开始
 
 [初态有误差，最晚何时干预](supplements/uncertainty/README.md)　同一套单次脉冲规则下，已知中心初态时，立即行动的最低费用是 **3**。要保证规定范围内所有初态都安全，最低费用升至 **6**。这两个数只适用于文中的模型。
