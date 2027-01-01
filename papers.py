@@ -17,7 +17,8 @@ def load():
     if data["schema"] != 1 or sorted(ids) != sorted(papers):
         raise ValueError("Each paper must occur in exactly one primary topic")
     for key, topic in topics.items():
-        if not re.fullmatch("[a-z-]+", key) or set(topic["related"]) - topics.keys():
+        if (not re.fullmatch("[a-z-]+", key) or set(topic["related"]) - topics.keys()
+                or topic["example"] not in topic["papers"]):
             raise ValueError(key)
         for i in topic["papers"]:
             p = papers[i]
@@ -26,6 +27,14 @@ def load():
             p["topic"] = key
             p["check"] = "verify.py" if i == "01" else "check.py"
     return topics, papers
+
+
+def matches(q, words):
+    text = " ".join(words).casefold()
+    # Keep the project acronyms distinct from e.g. 'batch'.
+    if q in {"atc", "atg", "sac"}:
+        return re.search(rf"(?<![a-z]){q}(?![a-z])", text) is not None
+    return q in text
 
 
 def search(query):
@@ -38,9 +47,9 @@ def search(query):
         ids = topics[q]["papers"]
     else:
         ids = [n for n, p in papers.items()
-               if q in " ".join([p["title"], p["english"], p["folder"], p["summary"]]).casefold()]
+               if matches(q, [p["title"], p["english"], p["folder"], p["summary"]])]
         if not ids:
-            ids = [i for t in topics.values() if q in " ".join(t["tags"]).casefold()
+            ids = [i for t in topics.values() if matches(q, t["tags"])
                    for i in t["papers"]]
     return {n: papers[n] for n in ids}
 
@@ -69,10 +78,22 @@ def verify(number):
 def guides(topics, papers):
     recent=next(iter(supplements("latest").values()))
     tick = chr(96)
-    home = ["# 按编号查论文", "", "[返回主线](../README.md) · [复核与计算](../MODELS.md) · [研究边界](../REVIEW.md)", "",
-            f"[{recent['label']}](../{recent['path']}) · [历轮补篇](../supplements/README.md)", "",
-            "编号固定。页码对应所在合订本。点击研究分支可查看相关论文、模型限制和待核问题。", "",
-            "| 编号 | 研究稿 | 分支 | 册 / 页 |", "|---|---|---|---|"]
+    home = ['<a id="next"></a>', "", "# 七个研究分支", "",
+            "[首页](../README.md) · [按编号查论文](#papers) · [历轮补篇](../supplements/README.md) · "
+            "[计算](../MODELS.md) · [复核](../USAGE.md)", "",
+            f"最新补篇　[{recent['label']}](../{recent['path']})", "",
+            "点分支看输入、输出和适用条件，点编号看算例。右栏列出本项目尚未回答的问题。", "",
+            "| 分支 | 已知结果举例 | 可继续追问 |", "|---|---|---|"]
+    for k, t in topics.items():
+        i = t["example"]
+        p = papers[i]
+        home.append(f"| [{t['name']}]({k}.md) | [{i}](../{p['folder']}/README.md) "
+                    f"{p['summary']} | {t['continuation']} |")
+    home += ["", '<a id="papers"></a>', "", "## 按编号查论文", "",
+             "[第一册 01–16](../Chaos-Papers-v1.pdf) · [第二册 17–45](../Chaos-Papers-v2.pdf) · "
+             "[范围与勘误](../REVIEW.md)", "",
+             "中文标题打开 PDF，英文标题打开说明与程序。论文编号与研究轮次分开计数。", "",
+             "| 编号 | 研究稿 | 分支 | 册 / 页 |", "|---|---|---|---|"]
     for i, p in papers.items():
         f, t = p["folder"], p["topic"]
         pages = "{0} / {1}–{2}".format(p["volume"], *p["pages"]) if p["pages"] else "单篇"
@@ -80,20 +101,22 @@ def guides(topics, papers):
     yield "guide/README.md", "\n".join(home) + "\n"
     for key, t in topics.items():
         lines = [f"# {t['name']}", "", "[返回主线](../README.md) · [按编号查阅](README.md) · [复核说明](../USAGE.md)", "",
-                 f"**{t['question']}** {t['reading']}", "", f"输入包括{t['inputs']}", "", f"结果包括{t['outputs']}", "",
+                 f"**{t['question']}** {t['reading']}", "",
+                 f"**输入**　{t['inputs']}　**输出**　{t['outputs']}", "",
+                 f"**适用范围**　{t['limits']}", "", f"**可继续追问**　{t['continuation']}", "",
                  "| 论文 | 结论与适用条件 | 复核 |", "|---|---|---|"]
         for i in t["papers"]:
             p = papers[i]
             f = "../" + p["folder"]
             lines.append(f"| [{i} · {p['title']}]({f}/paper.pdf) | {p['summary']} | "
                          f"[说明]({f}/README.md) · [源码]({f}/paper.tex) · [程序]({f}/{p['check']}) · [记录]({f}/verification.log) |")
-        for r in supplements(key).values():
-            lines.extend(["", f"[{r['label']}](../{r['path']}) · [复算记录](../{r['log']})"])
-        if key in {"observe", "risk", "memory", "action"}:
-            lines.extend(["", "[可直接运行的模型与示例](../MODELS.md)"])
+        rounds = supplements(key)
+        if rounds:
+            links = " · ".join(f"[{n[1:]}](../{r['path']})" for n, r in rounds.items())
+            lines.extend(["", f"相关轮次　{links}　[摘要与复核记录](../supplements/README.md)"])
         related = " · ".join(f"[{topics[k]['name']}]({k}.md)" for k in t["related"])
-        lines.extend(["", "## 使用边界", "", t["limits"], "", "## 可以接着问", "", t["continuation"],
-                      "", f"相关分支　{related}", "", f"导出本分支　{tick}python3 papers.py {key} --json{tick}"])
+        lines.extend(["", f"相关分支　{related} · [计算接口](../MODELS.md)", "",
+                      f"导出本分支　{tick}python3 papers.py {key} --json{tick}"])
         yield f"guide/{key}.md", "\n".join(lines) + "\n"
 
 
@@ -119,8 +142,8 @@ def current(text):
     if text.count(start)!=1 or text.count(end)!=1 or text.index(start)>text.index(end):
         raise ValueError("Check the current section markers in README.md")
     r=next(iter(supplements("latest").values()))
-    card=(f"**[{r['label']}]({r['path']})**　{r['summary']} "
-          f"[复核记录]({r['log']})")
+    card = (f"**[{r['label'].split(' · ', 1)[0]}]({r['path']})**　{r['summary']} "
+            f"[复核记录]({r['log']})")
     return text.split(start)[0]+start+"\n"+card+"\n"+end+text.split(end)[1]
 
 
@@ -216,16 +239,19 @@ def main():
                 print(f"{key:9}  {t['question']}  {' '.join(t['papers'])}")
     else:
         explicit = re.fullmatch(r"latest|r[0-9]+", args.query.strip().casefold())
-        recent = supplements(args.query) if explicit or not args.json else {}
+        recent = supplements(args.query)
         rows = {} if explicit else search(args.query)
         if not rows and not recent:
             parser.error("没有匹配项")
         if args.json:
             print(json.dumps(recent if explicit else rows, ensure_ascii=False, indent=2))
         else:
-            for r in recent.values():
+            for key, r in recent.items():
+                if not explicit:
+                    print(f"{key}  {r['label'].split(' · ', 1)[-1]}  ·  {r['path']}")
+                    continue
                 print(r["label"],r["summary"],r["path"],sep="\n")
-                if explicit and r.get("related"):
+                if r.get("related"):
                     print(*r["related"],sep="\n")
                 print(f"python3 -B {r['verify']}  ·  {r['log']}")
             for i, p in rows.items():

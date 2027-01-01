@@ -4,9 +4,11 @@
 
 **只看哪些群体，能预测多远？** 知道总票数时选人看 14。只有历次多数方向时看 38。判断名单能否覆盖未来时刻看 40。
 
-输入包括已知宏观量、微观更新机制、可读成员与目标时间。
+**输入**　已知宏观量、微观更新机制、可读成员与目标时间。　**输出**　最低读取数、候选名单、所需历史长度或概率误差。
 
-结果包括最低读取数、候选名单、所需历史长度或概率误差。
+**适用范围**　概率估计误差和事件命中率分开使用。条件独立与允许相关的结果也要分开。
+
+**可继续追问**　如果读数有时间延迟，原本足够的名单何时会失效？
 
 | 论文 | 结论与适用条件 | 复核 |
 |---|---|---|
@@ -16,30 +18,8 @@
 | [08 · 相同局部统计下的群体预测](../08-scaling/paper.pdf) | 任意 512 人的一步联合分布相同，仍可能相差 513 次初态读取。 | [说明](../08-scaling/README.md) · [源码](../08-scaling/paper.tex) · [程序](../08-scaling/check.py) · [记录](../08-scaling/verification.log) |
 | [39 · 非线性反馈下等待多久才能免读](../39-critical/paper.pdf) | 条件独立更新下，三次、五次、七次反馈在临界带内的免读等待指数分别为 1/2、2/3、3/4。 | [说明](../39-critical/README.md) · [源码](../39-critical/paper.tex) · [程序](../39-critical/check.py) · [记录](../39-critical/verification.log) |
 
-[第 92 轮 · 十二项非线性判定、一般系统读写价格与时钟](../supplements/exchange92/README.md) · [复算记录](../supplements/exchange92/replay.log)
+相关轮次　[92](../supplements/exchange92/README.md) · [91](../supplements/pricing/README.md) · [90](../supplements/lifetime/README.md) · [89](../supplements/renewal/README.md) · [88](../supplements/frontiers/README.md) · [87](../supplements/exchange/README.md) · [86](../supplements/unified/README.md) · [81](../supplements/decision/README.md)　[摘要与复核记录](../supplements/README.md)
 
-[第 91 轮 · 同轨道读写价格、时钟与九位三读门槛](../supplements/pricing/README.md) · [复算记录](../supplements/pricing/replay.log)
-
-[第 90 轮 · 非线性摘要的读取门槛与全程改写预算](../supplements/lifetime/README.md) · [复算记录](../supplements/lifetime/replay.log)
-
-[第 89 轮 · 独立原始位的限制与相关冲击下的刷新](../supplements/renewal/README.md) · [复算记录](../supplements/renewal/replay.log)
-
-[第 88 轮 · 非线性摘要的最小宽度与信息寿命](../supplements/frontiers/README.md) · [复算记录](../supplements/frontiers/replay.log)
-
-[第 87 轮 · 信息与计算的交换关系](../supplements/exchange/README.md) · [复算记录](../supplements/exchange/replay.log)
-
-[第 86 轮 · 预测、计算与干预的统一框架](../supplements/unified/README.md) · [复算记录](../supplements/unified/replay.log)
-
-[第 81 轮 · 预测精度、不可逆与最低干预费，三体解析应用](../supplements/decision/README.md) · [复算记录](../supplements/replay.log)
-
-## 使用边界
-
-概率估计误差和事件命中率分开使用。条件独立与允许相关的结果也要分开。
-
-## 可以接着问
-
-如果读数有时间延迟，原本足够的名单何时会失效？
-
-相关分支　[不可逆与干预](action.md) · [通信、记忆与计算](memory.md)
+相关分支　[不可逆与干预](action.md) · [通信、记忆与计算](memory.md) · [计算接口](../MODELS.md)
 
 导出本分支　`python3 papers.py groups --json`

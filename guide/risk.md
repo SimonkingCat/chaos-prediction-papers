@@ -4,9 +4,11 @@
 
 **多读一位，能少错多少？** 先用 17 算平分刻度的收益，再看 02 和 03 中固定物理噪声时的极限。
 
-输入包括出口规则、初值分布、测量噪声、刻度与判决方式。
+**输入**　出口规则、初值分布、测量噪声、刻度与判决方式。　**输出**　最小错判率、细分收益或预测风险界。
 
-结果包括最小错判率、细分收益或预测风险界。
+**适用范围**　对齐与平移、固定噪声与随格宽缩放的噪声，适用的公式不同。
+
+**可继续追问**　换一个噪声分布后，能否仍用局部判据识别无效的刻度细分？
 
 | 论文 | 结论与适用条件 | 复核 |
 |---|---|---|
@@ -16,24 +18,8 @@
 | [04 · 用三项谱熵估计观测收益](../04-entropy/paper.pdf) | 比较一般概率表与双出口模型中，有限精度如何限制收益估计。 | [说明](../04-entropy/README.md) · [源码](../04-entropy/paper.tex) · [程序](../04-entropy/check.py) · [记录](../04-entropy/verification.log) |
 | [05 · 从相邻初态的分歧估计预测风险](../05-modulus/paper.pdf) | 给出单次带噪观测的双侧界，并计算多状态退出系统的对数修正。 | [说明](../05-modulus/README.md) · [源码](../05-modulus/paper.tex) · [程序](../05-modulus/check.py) · [记录](../05-modulus/verification.log) |
 
-[第 85 轮 · 整球变长编码与共边约束](../supplements/mixed/README.md) · [复算记录](../supplements/mixed/replay.log)
+相关轮次　[85](../supplements/mixed/README.md) · [84](../supplements/frontier/README.md) · [83](../supplements/direction/README.md) · [82](../supplements/uncertainty/README.md)　[摘要与复核记录](../supplements/README.md)
 
-[第 84 轮 · 变长消息、计算时延与不可逆成本](../supplements/frontier/README.md) · [复算记录](../supplements/frontier/replay.log)
-
-[第 83 轮 · 三体方向误差、最少消息与行动期限](../supplements/direction/README.md) · [复算记录](../supplements/direction/replay.log)
-
-[第 82 轮 · 初态有误差，最晚何时干预](../supplements/uncertainty/README.md) · [复算记录](../supplements/uncertainty/replay.log)
-
-[可直接运行的模型与示例](../MODELS.md)
-
-## 使用边界
-
-对齐与平移、固定噪声与随格宽缩放的噪声，适用的公式不同。
-
-## 可以接着问
-
-换一个噪声分布后，能否仍用局部判据识别无效的刻度细分？
-
-相关分支　[观测与三体](observe.md) · [群体与观测名单](groups.md)
+相关分支　[观测与三体](observe.md) · [群体与观测名单](groups.md) · [计算接口](../MODELS.md)
 
 导出本分支　`python3 papers.py risk --json`

@@ -6,7 +6,7 @@
 
 | 轮次与正文 | 结论或范围 | 复核 |
 |---|---|---|
-| [第 93 轮 · 从动力学方程推导预测期限、最晚行动与最低费用](horizon/README.md) | 同一预测期限可能对应不同费用。给出三体费用分界和混沌映射中等待一步的代价。 | [程序](horizon/run.py) · [记录](horizon/replay.log) |
+| [第 93 轮 · 从动力学方程推导预测期限、最晚行动与最低费用](horizon/README.md) | 三体全误差盒算例（固定方向，容差 0.0005，预算 8 档）中，最晚出手约在 0.00563328，预测有效至约 0.00996928（模型时间）。 | [程序](horizon/run.py) · [记录](horizon/replay.log) |
 | [第 92 轮 · 十二项非线性判定、一般系统读写价格与时钟](exchange92/README.md) | 给定十二项用两位任意摘要仍需四读，另有一般系统读写定价。 | [程序](exchange92/run.py) · [记录](exchange92/replay.log) |
 | [第 91 轮 · 同轨道读写价格、时钟与九位三读门槛](pricing/README.md) | 读写合价、模时钟、九位三读的十对保证门槛。 | [程序](pricing/run.py) · [记录](pricing/replay.log) |
 | [第 90 轮 · 非线性摘要的读取门槛与全程改写预算](lifetime/README.md) | 低读深线性化，区分全程改写与长期平均预算。 | [程序](lifetime/run.py) · [记录](lifetime/replay.log) |

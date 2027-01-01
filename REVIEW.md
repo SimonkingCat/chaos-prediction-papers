@@ -1,6 +1,6 @@
 # 第二册的收录范围与证据
 
-SimonkingCat · 2027 年 1 月 1 日 · [全部 45 篇](README.md) · [第二册合订本](Chaos-Papers-v2.pdf)
+SimonkingCat · 2027 年 1 月 1 日 · [全部 45 篇](guide/README.md#papers) · [后续补篇](supplements/README.md) · [第二册合订本](Chaos-Papers-v2.pdf)
 
 本册整理既有混沌与预测研究。英文研究稿由 AI 辅助推导、编写或核验，署名 SimonkingCat。公开版本供读者检验，未经独立同行评审，未进行首创性认定。两册编号只表示收录顺序。
 

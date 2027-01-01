@@ -4,9 +4,11 @@
 
 **同一条消息能覆盖多少未来？** 先对照 09 的十一格和 31 的连续偏移，再区分 10 的指定时刻与 34 的所有未来时刻。
 
-输入包括环规则或轨道、允许的偏移、报告时刻、误差及选址协议。
+**输入**　环规则或轨道、允许的偏移、报告时刻、误差及选址协议。　**输出**　消息行数、位数上下界、读数门槛或可分离轨道。
 
-结果包括消息行数、位数上下界、读数门槛或可分离轨道。
+**适用范围**　行数换成位数须取二进制对数再向上取整。固定十一格和长期速率都不能代替连续域的八步证明。
+
+**可继续追问**　连续偏移的八步预测在误差 1/2 时，4,096 行是否足够？
 
 | 论文 | 结论与适用条件 | 复核 |
 |---|---|---|
@@ -20,28 +22,8 @@
 | [12 · 从两端测量整段轨迹的读数门槛](../12-readout/paper.pdf) | 161 格算例中，限定两端读取，两类命中率各达 1% 恰需 23 读。 | [说明](../12-readout/README.md) · [源码](../12-readout/paper.tex) · [程序](../12-readout/check.py) · [记录](../12-readout/verification.log) |
 | [35 · 末三次同时选址时的通信门槛](../35-batch/paper.pdf) | 前 20 次按规定从两端读取，末 3 次同时选址。两类各命中至少 1% 的共享码表恰需 12 位。 | [说明](../35-batch/README.md) · [源码](../35-batch/paper.tex) · [程序](../35-batch/check.py) · [记录](../35-batch/verification.log) |
 
-[第 92 轮 · 十二项非线性判定、一般系统读写价格与时钟](../supplements/exchange92/README.md) · [复算记录](../supplements/exchange92/replay.log)
+相关轮次　[92](../supplements/exchange92/README.md) · [91](../supplements/pricing/README.md) · [90](../supplements/lifetime/README.md) · [89](../supplements/renewal/README.md) · [88](../supplements/frontiers/README.md) · [87](../supplements/exchange/README.md) · [86](../supplements/unified/README.md)　[摘要与复核记录](../supplements/README.md)
 
-[第 91 轮 · 同轨道读写价格、时钟与九位三读门槛](../supplements/pricing/README.md) · [复算记录](../supplements/pricing/replay.log)
-
-[第 90 轮 · 非线性摘要的读取门槛与全程改写预算](../supplements/lifetime/README.md) · [复算记录](../supplements/lifetime/replay.log)
-
-[第 89 轮 · 独立原始位的限制与相关冲击下的刷新](../supplements/renewal/README.md) · [复算记录](../supplements/renewal/replay.log)
-
-[第 88 轮 · 非线性摘要的最小宽度与信息寿命](../supplements/frontiers/README.md) · [复算记录](../supplements/frontiers/replay.log)
-
-[第 87 轮 · 信息与计算的交换关系](../supplements/exchange/README.md) · [复算记录](../supplements/exchange/replay.log)
-
-[第 86 轮 · 预测、计算与干预的统一框架](../supplements/unified/README.md) · [复算记录](../supplements/unified/replay.log)
-
-## 使用边界
-
-行数换成位数须取二进制对数再向上取整。固定十一格和长期速率都不能代替连续域的八步证明。
-
-## 可以接着问
-
-连续偏移的八步预测在误差 1/2 时，4,096 行是否足够？
-
-相关分支　[通信、记忆与计算](memory.md) · [扰动、反馈与临界点](dynamics.md)
+相关分支　[通信、记忆与计算](memory.md) · [扰动、反馈与临界点](dynamics.md) · [计算接口](../MODELS.md)
 
 导出本分支　`python3 papers.py coding --json`

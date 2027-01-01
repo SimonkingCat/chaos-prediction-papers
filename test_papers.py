@@ -30,6 +30,12 @@ class CatalogTests(unittest.TestCase):
             data = subprocess.check_output([sys.executable,"-B",str(papers.ROOT / "papers.py"),key,"--json"])
             self.assertEqual(json.loads(data),papers.search(key) if key=="三体" else papers.supplements(key))
 
+    def test_acronym_search(self):
+        for term in ("ATC", "atg", "SAC"):
+            self.assertNotIn("35", papers.search(term))
+            self.assertIn("r93", papers.supplements(term))
+        self.assertIn("35", papers.search("batch"))
+
     def test_navigation(self):
         home=(papers.ROOT/"README.md").read_text()
         self.assertEqual(papers.current(home),home)

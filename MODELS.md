@@ -1,6 +1,8 @@
 # 计算接口
 
-在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
+[首页](README.md) · [预测期限与费用](#horizon) · [方向误差](#direction) · [通信时延](#serial) · [联合决策](#joint) · [信息与计算](#exchange) · [十二项判定](#exchange92)
+
+在根目录使用 Python 3.10 或更高版本，仅需标准库。命令行输出 JSON，函数返回同结构的字典。输入越界时，命令行以非零状态退出，函数抛出 `ValueError`。
 
 ```sh
 python3 models.py --help
@@ -13,10 +15,13 @@ python3 -B -m unittest -v test_models
 ## R93 · 预测与行动
 
 ~~~sh
+python3 -B models.py horizon
 python3 -B models.py horizon --alpha 1 --budget 7 --tolerance 0.00044
 python3 -B models.py inverse --horizon 0.011 --budget 8
 python3 -B models.py fold --h 1/4096 --a 1/2 --end 7 --day 4 --budget 1/50
 ~~~
+
+默认算例中，`prediction_interval` 给出预测期限，`deadline_interval` 给出最晚干预时间。两者以分数区间输出。`immediate_cost=6` 表示立即行动最低需六档，`can_wait=false` 表示八档预算也无法等到预测期限。
 
 | 函数 | 已知输入 | 返回值与边界 |
 |---|---|---|
