@@ -1,0 +1,9 @@
+j 6 b, c, U x 10^8 brackets (55759316, 55759329) (20138061, 20138085) (83011428, 83011437)
+j 6 r* in 394295 394298 rho* in 3953422 3953425 / 10000000
+j 7 b, c, U x 10^8 brackets (55760478, 55760491) (20139443, 20139456) (83010647, 83010656)
+j 7 r* in 394333 394336 rho* in 3953364 3953367 / 10000000
+j 8 b, c, U x 10^8 brackets (55761235, 55761242) (20140331, 20140344) (83010143, 83010148)
+j 8 r* in 394358 394361 rho* in 3953326 3953329 / 10000000
+PASS rational protocol: split 0.4348, noise 0.3953, normalize (80528,55762,20141)
+PASS common two directions and split at grade 8 noise limit
+PASS sharp one-bit noise brackets at the three exact axial deadlines

@@ -1,4 +1,4 @@
-"""论文 17、28、15 及第 82 轮三体计算。示例和假设见 MODELS.md。"""
+"""论文 17、28、15 及第 82、83 轮三体计算。示例和假设见 MODELS.md。"""
 import argparse
 from fractions import Fraction
 import json
@@ -201,6 +201,14 @@ def three_body(budget=8, position=None, velocity=None, wait=0):
                 note="固定方向单次脉冲。最晚期限区间左端可行，右端失败。边界未决时请勿把空值当作无解。")
 
 
+def three_direction(rows, budget=8, wait=0, window=False):
+    """R83. A finite list of correlated (axis x, y, z, delta, nu) scenarios."""
+    from supplements.direction.solver import solve
+    if not isinstance(rows,(tuple,list)) or not all(isinstance(r,(tuple,list)) for r in rows):
+        raise ValueError("Provide a list of scenarios")
+    return solve(rows,budget,wait,window)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
@@ -224,10 +232,17 @@ def main():
     body.add_argument("--position", help="时零位置偏差读数，误差 ±0.00002")
     body.add_argument("--velocity", help="时零径向速度偏差读数，误差 ±0.001")
     body.add_argument("--wait", default="0", help="模型时间，支持分数，如 1/128")
+    dir_cmd = commands.add_parser("direction", help="R83 · 相关初态与共同方向")
+    dir_cmd.add_argument("--state",action="append",required=True,help="ax,ay,az,delta,nu，每个情景重复一次")
+    dir_cmd.add_argument("--budget",type=int,default=8)
+    dir_cmd.add_argument("--wait",default="0")
+    dir_cmd.add_argument("--window",action="store_true",help="二分本预算的最晚行动时刻")
     args = vars(parser.parse_args())
     model = args.pop("model")
     try:
-        if model == "three-body":
+        if model == "direction":
+            output = three_direction([row.split(",") for row in args.pop("state")], **args)
+        elif model == "three-body":
             output = three_body(**args)
         elif model == "exit":
             output = aligned_exit(**args)

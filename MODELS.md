@@ -1,4 +1,4 @@
-# 四个可直接计算的模型
+# 五个可直接计算的模型
 
 在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
 
@@ -7,6 +7,22 @@ python3 models.py --help
 python3 models.py recovery --help
 python3 -B -m unittest -v test_models
 ```
+
+<a id="direction"></a>
+
+## R83 · 不同初态能否共用同一方向？
+
+[三维几何与动力学](supplements/direction/Dynamics.md) · [可复算的相关误差实例](supplements/direction/Correlation.md) · [有限集合求解器](supplements/direction/solver.py)
+
+~~~sh
+python3 -B models.py direction --budget 8 --state 1,0,0,-0.0004,-0.01 --state 0,1,0,0,0 --state 0,0,1,0.00032,0.008 --window
+~~~
+
+函数 `three_direction(rows, budget=8, wait=0, window=False)`。每一行输入一个真实可取的情景 `(ax,ay,az,delta,nu)`。三个轴分量组成非零向量，自动归一化。后两项是指定初态的位置和速度偏差，允许区间分别是 ±0.0004、±0.01。使用整数、有理数或十进制字符串。未知绕轴转角取全部可能值。指令限一次，朝向任意。负分量开头请用 `--state=-1,0,0,0,0`。给出的例子刚好是第 83 轮相关区域的三个最坏角点，普通采样点集只保障列出的情景。
+
+- `wait` 用模型时间，`min_cost` 是该时刻的最低整数档，`within_budget` 表示是否可负担。若未决，保留 `null`。设备永远不超过 8 档。
+- `checks` 按档位返回判定。可行时把 `normalize_this_vector` 中的精确有理向量归一化得到指令。`unit_display` 仅为近似展示。`active` 是从 1 开始的输入编号，`weights` 是证明所用的凸组合权重。输出可能较长。
+- `--window` 额外在预算上限内二分最晚日期。区间左端可行、右端失败，从时零计算。至多二分 19 次，遇到误差边界会保留较宽区间。有限输入的算法枚举至多四点的子集，适合小型反例和已证明的角点归约。
 
 <a id="three-body"></a>
 

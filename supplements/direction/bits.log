@@ -1,0 +1,10 @@
+upper: 8 vectors, 12 faces, support > 6673/10000
+upper: 10 vectors, 16 faces, support > 1479/2000
+upper: 18 vectors, 32 faces, support > 857/1000
+lower: 7 directions fail at cosine 6413/10000
+lower: 9 directions fail at cosine 29/40
+lower: 17 directions fail at cosine 8543/10000 by weighted angle deficit
+lower: 8 directions fail at cosine 6881/10000
+lower: 16 directions fail at cosine 8469/10000
+lower: 32 directions fail at cosine 231/250
+PASS covering bounds and angular noise margins

@@ -1,0 +1,20 @@
+PASS uniform derivative, projection and polynomial curvature constants
+axis support 1 initial continuous grade between 5113979/1000000 5113991/1000000
+  grade 6 deadline between 2305187 2305205 / 1000000000
+  grade 7 deadline between 4206724 4206742 / 1000000000
+  grade 8 deadline between 5633272 5633290 / 1000000000
+axis support 9/10 initial continuous grade between 5694541/1000000 5694553/1000000
+  grade 6 deadline between 794527 794545 / 1000000000
+  grade 7 deadline between 2911275 2911293 / 1000000000
+  grade 8 deadline between 4499414 4499432 / 1000000000
+axis support 4/5 initial continuous grade between 1603231/250000 801617/125000
+  grade 7 deadline between 1308942 1308960 / 1000000000
+  grade 8 deadline between 3096867 3096885 / 1000000000
+axis support 3/4 initial continuous grade between 684363/100000 3421821/500000
+  grade 7 deadline between 348578 348596 / 1000000000
+  grade 8 deadline between 2256181 2256199 / 1000000000
+axis support 7/10 initial continuous grade between 3667901/500000 3667907/500000
+  grade 8 deadline between 1295734 1295752 / 1000000000
+axis support 13/20 initial continuous grade between 7903687/1000000 7903699/1000000
+  grade 8 deadline between 187843 187861 / 1000000000
+PASS all stated strict signs, including failure at cosine 0.64
