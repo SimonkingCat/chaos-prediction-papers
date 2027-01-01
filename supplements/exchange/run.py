@@ -18,7 +18,8 @@ def main():
         subprocess.run([sys.executable, '-B', script, *opts], cwd=ROOT, check=True)
     if args.originals:
         run('../unified/run.py','--originals', *(['--python-only'] if args.python_only else []))
-    for script in ("Independent87.py","GraphAudit.py","Transfers.py","audit87.py","Network87.py"):
+    for script in ("Independent87.py","GraphAudit.py","Transfers.py","audit87.py","Network87.py",
+                   "Layers.py","Total.py","Multibit.py","Relabel.py"):
         run(script)
     if args.python_only:
         print("SKIP Lean (Python only)")

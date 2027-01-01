@@ -1,4 +1,4 @@
-"""Cold audit of all three Lean sources. Python 3.10+, Lean 4.33.1."""
+"""Cold audit of all six Lean sources. Python 3.10+, Lean 4.33.1."""
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -51,5 +51,6 @@ def audit(name, count):
 
 
 if __name__ == "__main__":
-    for name,n in (("Online87",28),("Cache87",35),("Rigidity87",8)):
+    for name,n in (("Online87",28),("Cache87",35),("Rigidity87",8),
+                   ("Layers87",44),("Moments87",12),("Clash87",16)):
         audit(name,n)

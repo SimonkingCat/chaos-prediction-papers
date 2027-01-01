@@ -1,4 +1,4 @@
-# 十个可直接计算的模型
+# 十一个可直接计算的模型
 
 在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
 
@@ -12,15 +12,16 @@ python3 -B -m unittest -v test_models
 
 ## R87 · 存一位、发一位、预读一次，各能少算多少？
 
-[三种接口、参数和返回值](supplements/exchange/Interface.md) · [交换定理](supplements/exchange/README.md) · [七群体证书](supplements/exchange/Network.md)
+[四种接口、参数和返回值](supplements/exchange/Interface.md) · [交换定理](supplements/exchange/README.md) · [七群体证书](supplements/exchange/Network.md)
 
 ~~~sh
 python3 -B models.py reuse --core 60 --counts 1,1,1,1,1,1,1,1 --bits 1 --prep 59
 python3 -B models.py exchange --ranks 8 --inputs 45 --bits 9
 python3 -B models.py forecast7 --before 3 --bits 1 --closed 1,2
+python3 -B models.py multibit --k 7 --bits 5
 ~~~
 
-三例分别给出独立调用净省 413 门、九顶点图至少 36 个发送门、七群体预读三次再存一位后最坏还需三读。前两例分别计入预处理或免费解码，后一例只计探测次数。
+前三例分别给出独立调用净省 413 门、九顶点图至少 36 个发送门、七群体预读三次再存一位后最坏还需三读。前两例分别计入预处理或免费解码，第三例只计探测次数。第四例为[36 项重叠请求](supplements/exchange/Multibit.md)，五位任意摘要的最优深度为 2，五位仿射摘要为 3。预读制备费另列。
 
 <a id="joint"></a>
 

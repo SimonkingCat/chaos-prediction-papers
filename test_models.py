@@ -24,6 +24,20 @@ class ModelsTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 exchange(*inputs)
 
+    def test_multibit(self):
+        from models import multibit
+        self.assertEqual([multibit(7,b)["online"] for b in range(22)],
+                         [729,243,81,27,10,2,2,2] + [1]*13 + [0])
+        self.assertEqual([multibit(7,b)["nonlinear_gain"] for b in range(23)],
+                         [0]*5 + [1] + [0]*17)
+        self.assertEqual(multibit(999,5)["marginal"], 1000)
+        case = multibit()
+        self.assertEqual((case["generation"],case["affine_generation"]), (732,727))
+        self.assertEqual(case["break_even_versus_given_affine"], 5)
+        for args in ((6,5), (7,-1), (7,True), (7.5,5)):
+            with self.assertRaises(ValueError):
+                multibit(*args)
+
     def test_forecast7(self):
         from models import forecast7
         from supplements.decision.snapshot import F, START

@@ -29,7 +29,21 @@ PASS large formulas and boundary cases
 PASS 29 starts, 16 representatives, 13 targets, 32768 binary partitions
 PASS 696 optimal partitions, 117 generated in 3 probes, 18 by 3 gates, disjoint
 PASS 12685 earlier triples, 36 adaptive budgets and 6 gate plans on 29 states
+PASS 1458 two-stage comparisons, 1944 projected determinant and coloring checks
+PASS total: five rows, same probes 3 < 4 for both workloads; four rows, separate probes L+1 < L+2
+PASS sharp two-stage bounds: R = 1, 2, 3 in both families
+PASS 648 same-history comparisons, 540 weighted transfer audits
+PASS 9 nonlinear identities on 16 z states, dual XOR and plane certificates
+PASS all projected <=2-probe sums, one-probe rank lower bounds [8, 9, 10, 10, 10, 10, 10, 10]
+PASS 5757 mixed moment obstructions
+PASS 442368 replays on parity, z and addressed tag states
+PASS relabel width 1 orbits 1 gate histogram 2
+PASS relabel width 2 orbits 2 gate histogram 8 16
+PASS relabel width 3 orbits 52 gate histogram 48 288 1440 2448 7488 9216 15552 3840
 PASS Online87, 28 theorem reports including auxiliary lemmas.
 PASS Cache87, 35 theorem reports including auxiliary lemmas.
 PASS Rigidity87, 8 theorem reports including auxiliary lemmas.
+PASS Layers87, 44 theorem reports including auxiliary lemmas.
+PASS Moments87, 12 theorem reports including auxiliary lemmas.
+PASS Clash87, 16 theorem reports including auxiliary lemmas.
 PASS requested R87 checks

@@ -6,7 +6,7 @@
 
 | 问题 | 结论与证明 | 核验 |
 |---|---|---|
-| 87 · 一位信息究竟能省多少计算 | [缓存净值](exchange/Future.md) · [图与非线性任务](exchange/Structure.md) · [极值](exchange/Limits.md) · [探测次数](exchange/Transfers.md) | [七群体](exchange/Network.md) · [Lean 范围](exchange/Formal.md) · [复算](exchange/replay.log) |
+| 87 · 一位信息究竟能省多少计算 | [缓存净值](exchange/Future.md) · [图与非线性任务](exchange/Structure.md) · [极值](exchange/Limits.md) · [探测次数](exchange/Transfers.md) · [多位曲线](exchange/Multibit.md) · [预读和存储](exchange/Layers.md) | [七群体](exchange/Network.md) · [Lean 范围](exchange/Formal.md) · [复算](exchange/replay.log) |
 | 86 · 同一条消息如何兼顾预测与行动 | [联合定理](unified/Theorem.md) · [分块模型](unified/Blocks.md) · [七群体](unified/Network.md) · [三轴检验](unified/Sphere.md) | [路径行列式](unified/Cycles.md) · [Lean 范围](unified/Formal.md) · [复算](unified/replay.log) |
 | 85 · 整球能否超过定长 | [ATC、ATG 与 SAC](mixed/ATC.md) · [长度归约](mixed/Formal85.md) · [11 套码表](mixed/Witnesses.md) | [排除与剩余范围](mixed/README.md) · [复算](mixed/replay.log) |
 | 84 · 处理与通信要多久才来得及 | [一般判据](frontier/Theorem.md) · [七群体](frontier/Network.md) · [五球帽](frontier/Five.md) | [整球](frontier/README.md) · [Lean 范围](frontier/FormalSphere.md) · [复算](frontier/replay.log) |

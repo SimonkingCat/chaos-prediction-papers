@@ -238,6 +238,12 @@ def exchange(ranks, inputs, bits, labels=None, reads=None):
     return graph(ranks,inputs,bits,labels=labels,reads=reads)
 
 
+def multibit(k=7, bits=5):
+    """Exact worst online depths for the family of 36 affine requests."""
+    from supplements.exchange.Multibit import report
+    return report(k, bits)
+
+
 def forecast7(before=3, bits=1, closed=None):
     """Exact adaptive probe budget and certified trees for one future update."""
     from pathlib import Path
@@ -310,6 +316,9 @@ def main():
     graph.add_argument("--ranks",required=True,help="各分量顶点数减一，逗号分隔")
     for name in ("inputs","bits","labels","reads"):
         graph.add_argument("--"+name,type=int,required=name in ("inputs","bits"))
+    multi = commands.add_parser("multibit", help="R87 · 36 项请求的多位摘要与最坏读取")
+    multi.add_argument("--k", type=int, default=7, help="第一块长度，至少 7")
+    multi.add_argument("--bits", type=int, default=5, help="预存位数，默认 5")
     future = commands.add_parser("forecast7", help="R87 · 七群体预测的最少后续读取")
     future.add_argument("--before",type=int,default=3)
     future.add_argument("--bits",type=int,default=1)
@@ -323,6 +332,8 @@ def main():
         elif model == "exchange":
             args["ranks"] = [int(x) for x in args["ranks"].split(",")]
             output = exchange(**args)
+        elif model == "multibit":
+            output = multibit(**args)
         elif model == "forecast7":
             if args["closed"] is not None:
                 args["closed"] = [] if args["closed"]=="0" else [int(x) for x in args["closed"].split(",")]

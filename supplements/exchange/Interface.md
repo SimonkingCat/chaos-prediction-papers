@@ -1,4 +1,4 @@
-# 三个可直接复算的接口
+# 四个可直接复算的接口
 
 [说明](README.md) · [总入口](../../MODELS.md#exchange)
 
@@ -28,7 +28,15 @@ python3 -B models.py forecast7 --bits 2 --closed 1,2
 
 before 是自适应预读次数上限，bits 是保存的位数。输出 before、bits 是实际所需的最大值，after 为最低最坏剩余读数。附加输入 closed 可对给定初态回放，0 代表全开，或给出一到两个不同的关闭位置，编号从 1 开始。paths 给出实际读取序列，next_open 是预测下一步的开启位置。未给初态时仍返回完整生成树和预测树。闭合指示只用于初始输入。树以开启为左支、关闭为右支。[规则与证书说明](Network.md)
 
-三项 Python 接口是 models.reuse(core, counts, bits, prep)、models.exchange(ranks, inputs, bits, labels=None, reads=None)、models.forecast7(before=3, bits=1, closed=None)。序列参数用整数列表。一般有限真值表可用 [Circuit](Circuits.py) 和 [Transfer](Transfers.py)，例如
+**36 项可能请求，多存一位的收益。**
+
+~~~sh
+python3 -B models.py multibit --k 7 --bits 5
+~~~
+
+k 为第一块长度，整数且不小于 7。bits 为可用位数，非负整数。online 与 affine 分别给出任意摘要和仿射摘要的最优最坏在线探测数。saved 比无摘要少几次，marginal 是相对少存一位的改善，无前一档时为 null。nonlinear_gain 是同等宽度下相对最佳仿射摘要的改善。bits 为 5 时还列出两套给定策略的制备费和单次总量，break_even_versus_given_affine 给出二者总量持平的调用次数。仅适用于[这族模型](Multibit.md)，单次最坏读取与制备加重复使用分开计量。
+
+四项 Python 接口是 models.multibit(k=7, bits=5)、models.reuse(core, counts, bits, prep)、models.exchange(ranks, inputs, bits, labels=None, reads=None)、models.forecast7(before=3, bits=1, closed=None)。序列参数用整数列表。一般有限真值表可用 [Circuit](Circuits.py) 和 [Transfer](Transfers.py)，例如
 
 ~~~python
 from supplements.exchange.Circuits import Circuit, constants3

@@ -8,6 +8,8 @@
 
 [第 87 轮 · 信息与计算的交换关系](supplements/exchange/README.md)　单次在线节省不超过生成摘要的最少门数。允许多次独立调用时，一个共用中间结果可以反复省门。七群体准确预测下一步，最佳一位将最坏在线读取从五次降至三次。
 
+[多位摘要的精确曲线](supplements/exchange/Multibit.md)　在 36 项重叠请求、探测彼此相关的构造中，五位仿射摘要最坏三读，五位非线性摘要只需两读。第六、七位没有收益，第八位又省一次。[预读和存储的联合判据](supplements/exchange/Layers.md) · [证明范围](supplements/exchange/Formal.md)
+
 [缓存净值](supplements/exchange/Future.md) · [图上精确交换律](supplements/exchange/Structure.md) · [相关输入](supplements/exchange/Limits.md) · [七群体](supplements/exchange/Network.md) · [直接计算](MODELS.md#exchange)
 
 ## 同一份信息，能否既报得准又来得及行动？

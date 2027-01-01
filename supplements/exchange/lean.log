@@ -78,3 +78,84 @@ af07ddc11089043c1746f48b5f4fdaa828bab0beb8e2c489722d82efb2e28f42 Rigidity87.lean
 'Rigidity87.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Rigidity87.star_jump' depends on axioms: [propext, Quot.sound]
 PASS Rigidity87, 8 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+68bb48b0fd918f055e5654e762c940c57ca9a90e5536537800e193af66dfe228 Layers87.lean
+'Layers87.label_run' does not depend on any axioms
+'Layers87.paint_run' does not depend on any axioms
+'Layers87.generated_iff' does not depend on any axioms
+'Layers87.joint_restrict' does not depend on any axioms
+'Layers87.online_cells' depends on axioms: [Classical.choice]
+'Layers87.online_pull' does not depend on any axioms
+'Layers87.fits_message' does not depend on any axioms
+'Layers87.fits_paint' does not depend on any axioms
+'Layers87.online_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers87.fits_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers87.pull_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers87.mem_words' depends on axioms: [propext, Quot.sound]
+'Layers87.length_words' depends on axioms: [propext]
+'Layers87.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers87.proper_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers87.fits_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers87.forget_cap' does not depend on any axioms
+'Layers87.word_extension' does not depend on any axioms
+'Layers87.storage_more' does not depend on any axioms
+'Layers87.wide_iff' does not depend on any axioms
+'Layers87.skip_pre' depends on axioms: [Classical.choice]
+'Layers87.path_zero' depends on axioms: [Classical.choice]
+'Layers87.path_step' depends on axioms: [propext, Classical.choice]
+'Layers87.relax_run' does not depend on any axioms
+'Layers87.joint_relax' does not depend on any axioms
+'Layers87.pre_more' does not depend on any axioms
+'Layers87.join_step' depends on axioms: [Classical.choice]
+'Layers87.move_last' depends on axioms: [propext, Classical.choice]
+'Layers87.shift_one' depends on axioms: [propext, Classical.choice]
+'Layers87.total_bound' depends on axioms: [propext, Classical.choice]
+'Layers87.pre_marginal' depends on axioms: [propext, Classical.choice]
+'Layers87.saved_at_most_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers87.no_storage' depends on axioms: [Classical.choice]
+'Layers87.label_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers87.known_free' does not depend on any axioms
+'Layers87.zero_same' does not depend on any axioms
+'Layers87.unknown_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers87.all_or_none' depends on axioms: [propext, Quot.sound]
+'Layers87.repeated' depends on axioms: [propext]
+'Layers87.sum_limit' depends on axioms: [propext, Quot.sound]
+'Layers87.all_requests' depends on axioms: [propext, Quot.sound]
+'Layers87.along_of_separate' does not depend on any axioms
+'Layers87.separate_of_along' depends on axioms: [propext, Quot.sound]
+'Layers87.total_comparison' depends on axioms: [propext, Quot.sound]
+PASS Layers87, 44 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+4e8410703745c0653ccac4c8a86c9bdff3bf738b4538ae53ff9b42e50cf76d9e Moments87.lean
+'Moments87.empty_moment' depends on axioms: [propext]
+'Moments87.split_identity' depends on axioms: [propext, Quot.sound]
+'Moments87.first_balanced' depends on axioms: [propext, Quot.sound]
+'Moments87.mixed_slice' depends on axioms: [propext, Quot.sound]
+'Moments87.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments87.true_pattern' depends on axioms: [propext, Quot.sound]
+'Moments87.all_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments87.union_bound' depends on axioms: [propext, Quot.sound]
+'Moments87.covered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments87.labels_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments87.storage_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments87.encoder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Moments87, 12 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+abfba8e9fb8eb94e02ae4c14e7d7418fa91ddbfda34722ad5828a67fbbd93332 Clash87.lean
+'Clash87.nine_map' does not depend on any axioms
+'Clash87.nine_apply' does not depend on any axioms
+'Clash87.xor_return' depends on axioms: [propext, Quot.sound]
+'Clash87.both_slices' depends on axioms: [propext, Quot.sound]
+'Clash87.slice_table' depends on axioms: [propext, Quot.sound]
+'Clash87.dot_add' depends on axioms: [propext, Quot.sound]
+'Clash87.dot_left' depends on axioms: [propext, Quot.sound]
+'Clash87.dot_zero' depends on axioms: [propext, Quot.sound]
+'Clash87.annihilators' depends on axioms: [propext, Quot.sound]
+'Clash87.project' depends on axioms: [propext, Quot.sound]
+'Clash87.lhs_zero' depends on axioms: [propext, Quot.sound]
+'Clash87.rhs_one' depends on axioms: [propext, Quot.sound]
+'Clash87.local_planes' depends on axioms: [propext, Quot.sound]
+'Clash87.sum_equal' depends on axioms: [propext, Quot.sound]
+'Clash87.no_linear' depends on axioms: [propext, Quot.sound]
+'Clash87.no_linear_local' depends on axioms: [propext, Quot.sound]
+PASS Clash87, 16 theorem reports including auxiliary lemmas.

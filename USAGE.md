@@ -9,7 +9,8 @@
 | 任务 | 命令 | 结果 |
 |---|---|---|
 | 整球变长码和三项核心方向 | `python3 -B papers.py ATC` | [行列式核验](supplements/mixed/ATC.md) · [已排除的组合](supplements/mixed/README.md) |
-| 一位信息与计算节省 | `python3 -B models.py forecast7 --before 3 --bits 1` | [第 87 轮](supplements/exchange/README.md) · [三项接口](MODELS.md#exchange) |
+| 一位信息与计算节省 | `python3 -B models.py forecast7 --before 3 --bits 1` | [第 87 轮](supplements/exchange/README.md) · [四项接口](MODELS.md#exchange) |
+| 多位信息、相关探测与非线性摘要 | `python3 -B models.py multibit --k 7 --bits 5` | [严格分离](supplements/exchange/Multibit.md) · [预读和存储](supplements/exchange/Layers.md) |
 | 联合预算和预测精度 | `python3 -B models.py joint --g 1 --b 2 --gate 1/4 --bit 1/3` | [第 86 轮](supplements/unified/README.md) · [重放核验](supplements/unified/replay.log) |
 | 查最新研究 | `python3 -B papers.py latest` | 最近一轮的补篇入口 |
 | 传完消息的最低救援费 | `python3 -B models.py serial --mode prefix --latency 1/3` | [码表、动作和费用](MODELS.md#serial) |
