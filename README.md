@@ -8,6 +8,8 @@
 
 第一次读，建议从 [多测一位有没有用](17-split/paper.pdf) 开始，再看 [知道总数还要观察谁](14-identities/paper.pdf)，最后看 [一边预报一边干预](16-active/paper.pdf)。
 
+[最新研究补篇](supplements/README.md)　·　[报价精度与救援费用](supplements/decision/README.md)　·　[三体解析重建](supplements/analytic/README.md)　·　[最晚干预时刻](supplements/analytic/Intervention.md)
+
 ## 一条主线，七个分支
 
 ```mermaid

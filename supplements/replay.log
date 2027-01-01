@@ -1,0 +1,17 @@
+checking 15-intervention check.py
+checking 16-active check.py
+checking 43-signals check.py
+checking 44-lag check.py
+checking 45-guard check.py
+checking decision ordered.py
+checking decision cuts.py
+checking decision transfer.py
+checking decision guard.py
+checking decision active_frontier.py
+checking decision prefix_benchmark.py
+checking decision portfolio.py
+checking decision verify_lean.py
+checking analytic checks.py
+checking analytic disk.py
+checking analytic impulse.py
+PASS requested checks matched the archived logs.

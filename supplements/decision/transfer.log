@@ -1,0 +1,8 @@
+inactive masks [24] minimum fee 12 first-hit counts by length [(3, 1), (6, 1), (8, 1)]
+inactive masks [40] minimum fee 14 first-hit counts by length [(3, 1), (4, 1), (5, 1), (6, 3), (7, 1), (8, 3), (9, 1)]
+inactive masks [64] minimum fee 2 first-hit counts by length [(1, 1)]
+inactive masks [24, 40] minimum fee 16 first-hit counts by length [(4, 1), (5, 1), (6, 2), (7, 1), (8, 2), (9, 1)]
+inactive masks [24, 64] minimum fee 14 first-hit counts by length [(6, 1), (8, 1)]
+inactive masks [40, 64] minimum fee 16 first-hit counts by length [(6, 1), (8, 1)]
+inactive masks [24, 40, 64] minimum fee 26 first-hit counts by length [(7, 6), (8, 2), (9, 12)]
+PASS integer transfer and direct expansion at lengths 0 through 4

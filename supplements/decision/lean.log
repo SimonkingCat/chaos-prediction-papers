@@ -1,0 +1,37 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+57210d040f5dcad0defad1004efb24c8b06142d1c60778c0b64c5f1c1dfb2676 Core81.lean
+'Core81.joint_projects' does not depend on any axioms
+'Core81.simulate' does not depend on any axioms
+'Core81.refine_cell' does not depend on any axioms
+'Core81.branch_iff' depends on axioms: [Classical.choice]
+'Core81.wait_mono' does not depend on any axioms
+'Core81.joint_floor' depends on axioms: [propext]
+'Core81.joint_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.joint_strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.premium_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.premium_bounds' depends on axioms: [propext, Quot.sound]
+'Core81.arbitrary_gap' does not depend on any axioms
+'Core81.all_proper_subcells' does not depend on any axioms
+'Core81.mark_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.mark_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.count_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.count_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.before_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.fee_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.window_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.fee_window_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.acc_add' depends on axioms: [propext, Quot.sound]
+'Core81.acc_zero' depends on axioms: [propext]
+'Core81.acc_swap' depends on axioms: [propext, Quot.sound]
+'Core81.count_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.area_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.lost_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.physical_barrier' does not depend on any axioms
+'Core81.blocked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.observation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.sensors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.snapshot_iff' does not depend on any axioms
+'Core81.Game.least_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core81.Game.potential_safe' depends on axioms: [propext, Quot.sound]
+PASS Core81, 34 theorem reports including auxiliary lemmas.

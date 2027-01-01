@@ -103,6 +103,45 @@ def maintain(build=False):
         names.update(p["folder"] + "/" + x for x in p.get("attachments", ()))
         names.update(p["folder"] + "/" + x for x in
                      ("paper.pdf", "paper.tex", "README.md", p["check"], "verification.log"))
+    names.update((
+        "supplements/README.md",
+        "supplements/analytic/Intervention.md",
+        "supplements/analytic/Local.md",
+        "supplements/analytic/README.md",
+        "supplements/analytic/checks.py",
+        "supplements/analytic/disk.log",
+        "supplements/analytic/disk.py",
+        "supplements/analytic/impulse.log",
+        "supplements/analytic/impulse.py",
+        "supplements/analytic/series.py",
+        "supplements/analytic/verification.log",
+        "supplements/decision/ActiveFrontier.md",
+        "supplements/decision/Core81.lean",
+        "supplements/decision/Core81.md",
+        "supplements/decision/Networks.md",
+        "supplements/decision/PrefixBenchmark.md",
+        "supplements/decision/README.md",
+        "supplements/decision/active_frontier.py",
+        "supplements/decision/cuts.py",
+        "supplements/decision/guard.log",
+        "supplements/decision/guard.py",
+        "supplements/decision/lean.log",
+        "supplements/decision/ordered.log",
+        "supplements/decision/ordered.py",
+        "supplements/decision/portfolio.log",
+        "supplements/decision/portfolio.py",
+        "supplements/decision/prefix.log",
+        "supplements/decision/prefix_benchmark.py",
+        "supplements/decision/reverse.py",
+        "supplements/decision/run.py",
+        "supplements/decision/snap.log",
+        "supplements/decision/snapshot.py",
+        "supplements/decision/transfer.log",
+        "supplements/decision/transfer.py",
+        "supplements/decision/verification.log",
+        "supplements/decision/verify_lean.py",
+        "supplements/replay.log",
+    ))
     for f in names:
         path = ROOT / f
         if not path.resolve().is_relative_to(ROOT) or path.is_symlink() or not path.is_file():
