@@ -1,0 +1,41 @@
+n=4 cells: 64839 rows: 4586017 {'direct': 972, 'no-edge': 63867}
+three-color example: ([15, 16], [(1, 8), (0, 8), (2, 0)], 'merge')
+triangle example: ([47, 48], [(1, 40), (0, 40), (2, 0)], 'repair')
+n=5 sampled graphs: 500 {'direct': 499, 'merge': 1}
+PASS nine-pair example 278 masks, basis 41 471 and full request family has no linear radius-three code
+rank-five pairs=32, thirds=7620, max=8/32
+simplex, moment bound and complementary colors checked
+PASS mixed raw-coordinate targets 81920 including 25856 above delta
+PASS disjoint products and a nonnecessary test
+PASS 280 finite graphs, exact means, potentials and tight cycles
+PASS 108 two-state threshold comparisons and six alternating clocks
+PASS ten-state pulse policies, 32 periods, square schedule [9, 19, 39, 79, 199]
+PASS single 8 masks 159 states 624 edges, unlimited minimum 6
+PASS single 5 labels, cap 8 attained by step 9
+PASS infeasible cap 7 CNF 31446 RUP 35
+PASS single 6 labels, cap 7 attained by step 8
+PASS infeasible cap 6 CNF 33089 RUP 190
+PASS single 7 labels, cap 6 attained by step 7
+PASS joint 104 masks 181 states 2861 edges, unlimited minimum 9
+PASS joint 5 labels, cap 9 attained by step 11
+single lag 9452067/1998848 7870918451/2318663680
+single 5 original 616493/131072 16567817341/4637327360 changed 0
+single 5 initial 1458423/327680 45465894263/13911982080 changed 10
+single 5 optimized 1458423/327680 45465894263/13911982080 changed 11
+single 6 original 363813/81920 4103198251/1159331840 changed 0
+single 6 initial 1117293/262144 10910401153/3477995520 changed 13
+single 6 optimized 1117293/262144 10910401153/3477995520 changed 14
+single 7 original 1148157/262144 35657761927/10433986560 changed 0
+single 7 initial 1148157/262144 33858798727/10433986560 changed 5
+single 7 optimized 1148157/262144 33858798727/10433986560 changed 5
+joint lag 2845753937467/1028071702528 86680025080370539775743/41925472216284126412800
+joint 5 original 23365/8788 4028383027027224512817949/2180124555246774573465600 changed 0
+joint 5 initial 13651042635841303/5559811767271424 3727676191820772847512349/2180124555246774573465600 changed 4
+joint 5 optimized 13651042635841303/5559811767271424 3727676191820772847512349/2180124555246774573465600 changed 4
+PASS n=9 b=2 d=3 k=9 spaces 43435 kept 2460 rows 1 4 37 588 12120 263810 5380161 97532344 1550720357
+PASS Budget90, 7 theorem reports including auxiliary lemmas.
+PASS Mixed90, 3 theorem reports including auxiliary lemmas.
+PASS Rate90, 16 theorem reports including auxiliary lemmas.
+PASS Three90, 15 theorem reports including auxiliary lemmas.
+PASS Two90, 12 theorem reports including auxiliary lemmas.
+PASS requested R90 checks

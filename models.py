@@ -1,4 +1,4 @@
-"""论文 17、28、15 及第 82–84、86–89 轮的预测与计算接口。示例和假设见 MODELS.md。"""
+"""论文 17、28、15 及第 82–84、86–90 轮的预测与计算接口。示例和假设见 MODELS.md。"""
 import argparse
 from fractions import Fraction
 import json
@@ -317,6 +317,27 @@ def shock7(masks=None,labels=4,period=None):
     return report(masks,labels)
 
 
+def core9(masks):
+    """R90. All parity requests on 9 bits. Linear feasibility at radius three."""
+    from supplements.lifetime.Core import code
+    return code(masks)
+
+
+def lifetime7(menu="single",labels=5):
+    """R90. Exact cap plus worst trace for the supplied optimal table."""
+    from supplements.lifetime.Budget import report
+    return report(menu,labels)
+
+
+def clock10(horizon=100,period=None,labels=3):
+    """R90. Optimal rate and finite-horizon cost of an explicit policy."""
+    from supplements.lifetime.Rate import price,track
+    ans=price(period,labels)
+    ans.update(horizon=horizon,period=period,labels=labels,
+               policy_cost=track(horizon,period,labels))
+    return ans
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
@@ -392,14 +413,25 @@ def main():
     mode.add_argument("--masks",help="无时钟下的掩码列表，逗号分隔，自动加入 0")
     mode.add_argument("--period",type=int,help="任意关停下的时钟周期，省略表示完整时刻")
     shock.add_argument("--labels",type=int,default=4)
+    core = commands.add_parser("core9",help="R90 · 九位数据的两位线性摘要和三读构造")
+    core.add_argument("--masks",required=True,help="九位请求掩码，逗号分隔")
+    lifetime = commands.add_parser("lifetime7",help="R90 · 七群体最少总改写次数")
+    lifetime.add_argument("--menu",choices=("single","joint"),default="single")
+    lifetime.add_argument("--labels",type=int,default=5)
+    clock = commands.add_parser("clock10",help="R90 · 十状态时钟价格和累计改写")
+    clock.add_argument("--horizon",type=int,default=100)
+    clock.add_argument("--period",type=int,help="时钟周期，省略表示完整时刻")
+    clock.add_argument("--labels",type=int,default=3)
     args = vars(parser.parse_args())
     model = args.pop("model")
     try:
-        if model in ("few","shock7"):
+        if model in ("lifetime7","clock10"):
+            output=(lifetime7 if model=="lifetime7" else clock10)(**args)
+        elif model in ("few","shock7","core9"):
             for k in ("masks","budgets"):
                 if args.get(k) is not None:
                     args[k]=[int(x) for x in args[k].split(",")]
-            output=(few if model=="few" else shock7)(**args)
+            output={"few":few,"shock7":shock7,"core9":core9}[model](**args)
         elif model == "renewal":
             output=renewal(**args)
         elif model == "gap":

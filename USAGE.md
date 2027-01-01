@@ -9,6 +9,9 @@
 | 任务 | 命令 | 结果 |
 |---|---|---|
 | 整球变长码和三项核心方向 | `python3 -B papers.py ATC` | [行列式核验](supplements/mixed/ATC.md) · [已排除的组合](supplements/mixed/README.md) |
+| 两位摘要与九位原始数据 | `python3 -B models.py core9 --masks 15,496,126,511` | [三读构造](supplements/lifetime/Core.md) |
+| 七群体全程最多写几次 | `python3 -B models.py lifetime7 --menu single --labels 6` | [下界与轨道](supplements/lifetime/Budget.md) |
+| 平均趋零与全程有界 | `python3 -B models.py clock10 --horizon 100` | [时钟定价](supplements/lifetime/Rate.md) |
 | 少量请求的最优读取 | `python3 -B models.py few --masks 7,56,448,511` | [小请求族定理](supplements/renewal/Few.md) |
 | 相关更新与反复关停 | `python3 -B models.py shock7 --masks 1,4,8` | [三期模型与关停接口](MODELS.md#renewal) |
 | 非线性摘要的最小宽度 | `python3 -B models.py gap --bits 4 --independent` | [两位门槛与独立例子](supplements/frontiers/README.md) |
@@ -50,7 +53,7 @@ python3 -B papers.py action --json
 python3 -B papers.py r82 --json
 ```
 
-无参数列出七个分支及阅读顺序。论文用数字编号，研究轮次加 `r` 前缀。关键词先查中英文题名、文件夹名和中文概述，无直接命中时再查分支标签。文本检索还会显示相关补篇。要导出 JSON，常规检索只返回编号论文，补篇请单独用 `r81`、`r82`、`r83`、`r84`、`r85`、`r86`、`r87`、`r88`、`r89` 或 `latest` 查询。
+无参数列出七个分支及阅读顺序。论文用数字编号，研究轮次加 `r` 前缀。关键词先查中英文题名、文件夹名和中文概述，无直接命中时再查分支标签。文本检索还会显示相关补篇。要导出 JSON，常规检索只返回编号论文，补篇请单独用 `r81`、`r82`、`r83`、`r84`、`r85`、`r86`、`r87`、`r88`、`r89`、`r90` 或 `latest` 查询。
 
 [catalog.json](catalog.json) 版本 1 用 `topics` 记录分支的输入、输出、边界、待核问题、相关分支及论文顺序。每篇只归一支。顶层 `supplements` 记录补篇的入口、关键词和核验文件。顶层 `papers` 记录题名、目录、册、页码和依赖。检索结果另含分支名和脚本名。
 

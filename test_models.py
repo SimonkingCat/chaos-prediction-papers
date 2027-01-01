@@ -10,6 +10,36 @@ from models import aligned_exit, coupled_bits, threshold_recovery
 
 
 class ModelsTest(unittest.TestCase):
+    def test_core9(self):
+        from models import core9
+        ans=core9([15,496,126,511])
+        self.assertEqual(ans["pairs"],1)
+        self.assertTrue(all(r["read_mask"].bit_count()<=3 for r in ans["rows"]))
+        self.assertIsNone(core9(list(range(512)))["basis"])
+        with self.assertRaises(ValueError):
+            core9([512])
+
+    def test_lifetime7(self):
+        from models import lifetime7
+        for k,h in [(5,8),(6,7),(7,6),(8,6)]:
+            item=lifetime7("single",k)
+            self.assertEqual(item["cap"],h)
+            self.assertEqual(sum(r["rewrite"] for r in item["worst"]["trace"]),h)
+        self.assertEqual(lifetime7("joint",5)["cap"],9)
+        self.assertIsNone(lifetime7("single",4)["cap"])
+        with self.assertRaises(ValueError):
+            lifetime7("single",3)
+
+    def test_clock10(self):
+        from models import clock10
+        self.assertEqual(clock10()["policy_cost"],19)
+        self.assertIsNone(clock10()["bound"])
+        self.assertEqual(clock10(period=6)["denominator"],3)
+        self.assertEqual(clock10(period=5)["denominator"],5)
+        self.assertEqual(clock10(labels=4)["bound"],1)
+        with self.assertRaises(ValueError):
+            clock10(period=0)
+
     def test_few(self):
         from models import few
         self.assertEqual(few([7,56,448,511])["depth"],3)

@@ -4,6 +4,12 @@
 
 [45 篇论文索引](guide/README.md) · [第一册 01–16](Chaos-Papers-v1.pdf) · [第二册 17–45](Chaos-Papers-v2.pdf) · [研究补篇](supplements/README.md)
 
+## 长期平均趋于零，记忆就能停止改写吗？
+
+[第 90 轮 · 非线性摘要与全程改写预算](supplements/lifetime/README.md)　在十状态例子中，即使长期平均趋零，三标签的最优最坏改写总数仍按时间平方根增长，第四个标签可把全程降至一次。七群体同时允许 104 种非临界冲击时，五标签恰需 9 次。另证独立原始位上三位摘要在两次自适应读取以内必可线性化。
+
+[两位三读](supplements/lifetime/Two.md) · [三位两读](supplements/lifetime/Three.md) · [混合读取](supplements/lifetime/Mixed.md) · [全程预算](supplements/lifetime/Budget.md) · [时钟定价](supplements/lifetime/Rate.md) · [直接计算](MODELS.md#lifetime) · [核验范围](supplements/lifetime/Formal.md)
+
 ## 数据改变后，先前的答案还能用多久？
 
 [第 89 轮 · 独立原始位与相关冲击](supplements/renewal/README.md)　两位摘要在两读以内必能线性化。独立坐标还得到小请求族的精确判据。三期反例中，临时决定写入将最优费用从 72 降到 60。七群体加入反复关停后，无钟时有 24 种掩码会迫使任意容量逐期改写。

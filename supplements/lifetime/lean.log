@@ -1,0 +1,68 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a224ef50b75256b9412a8a9d9fc34dbc9f0aa2342f72437ab011c3d4242f9a68 Budget90.lean
+'Budget90.fee_bound' depends on axioms: [propext, Quot.sound]
+'Budget90.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget90.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget90.path_effect' depends on axioms: [propext, Quot.sound]
+'Budget90.fork_cost' depends on axioms: [propext, Quot.sound]
+'Budget90.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget90.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Budget90, 7 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+5ed9ee66fdef11297e861f17143ff7a0d34c97ed62c4fa281da04c73afae68f1 Mixed90.lean
+'Mixed90.total_lb' depends on axioms: [propext, Quot.sound]
+'Mixed90.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed90.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Mixed90, 3 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+8c16649b0beeccb65656cf16acbada800ec702366b15a257ae71e53858bdae47 Rate90.lean
+'Rate90.telescope' depends on axioms: [propext, Quot.sound]
+'Rate90.upper_cycle' depends on axioms: [propext, Quot.sound]
+'Rate90.bounded' depends on axioms: [propext, Quot.sound]
+'Rate90.append' does not depend on any axioms
+'Rate90.repeat_cycle' does not depend on any axioms
+'Rate90.unbounded' depends on axioms: [propext, Quot.sound]
+'Rate90.gap_bound' depends on axioms: [propext, Quot.sound]
+'Rate90.root_bound' depends on axioms: [propext, Quot.sound]
+'Rate90.other' depends on axioms: [propext, Quot.sound]
+'Rate90.forcedP' depends on axioms: [propext, Quot.sound]
+'Rate90.forcedJ' depends on axioms: [propext, Quot.sound]
+'Rate90.paid' depends on axioms: [propext, Quot.sound]
+'Rate90.obstruction' depends on axioms: [propext, Quot.sound]
+'Rate90.select' depends on axioms: [propext, Quot.sound]
+'Rate90.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate90.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Rate90, 16 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ad618bf63d3d9ab780013b111a706a800b4d364e11dda427d0355c1f8543e736 Three90.lean
+'Three90.thirdBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three90.simplexGap' depends on axioms: [propext, Quot.sound]
+'Three90.firstSlice' depends on axioms: [propext, Quot.sound]
+'Three90.fiveDimensional' depends on axioms: [propext, Quot.sound]
+'Three90.biasBound' depends on axioms: [propext, Quot.sound]
+'Three90.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three90.secondSlice' depends on axioms: [propext, Quot.sound]
+'Three90.productBias' depends on axioms: [propext, Quot.sound]
+'Three90.overlap' depends on axioms: [propext, Quot.sound]
+'Three90.fourMoments' depends on axioms: [propext, Quot.sound]
+'Three90.fourImpossible' depends on axioms: [propext, Quot.sound]
+'Three90.complementary' depends on axioms: [propext, Quot.sound]
+'Three90.tenInputs' depends on axioms: [propext, Quot.sound]
+'Three90.smallColors' depends on axioms: [propext, Quot.sound]
+'Three90.zeroPath' does not depend on any axioms
+PASS Three90, 15 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+b17044ff48775f3c5213489574ad465191c9c4f8a4d90b29be67024d9c961f9b Two90.lean
+'Two90.additivity' depends on axioms: [propext]
+'Two90.complement' depends on axioms: [propext]
+'Two90.four_packing' depends on axioms: [propext, Quot.sound]
+'Two90.three_neighbors' does not depend on any axioms
+'Two90.negative_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two90.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two90.small_fit' depends on axioms: [propext, Quot.sound]
+'Two90.budget_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two90.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two90.positive_count' depends on axioms: [propext]
+'Two90.block_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two90.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Two90, 12 theorem reports including auxiliary lemmas.

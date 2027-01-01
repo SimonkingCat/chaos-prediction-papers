@@ -1,4 +1,4 @@
-# 十七个可直接计算的模型
+# 二十个可直接计算的模型
 
 在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
 
@@ -7,6 +7,26 @@ python3 models.py --help
 python3 models.py recovery --help
 python3 -B -m unittest -v test_models
 ```
+
+<a id="lifetime"></a>
+
+## R90 · 读取门槛、全程预算与时钟价格
+
+[研究总览](supplements/lifetime/README.md) · [九位覆盖](supplements/lifetime/Core.md) · [全程上限](supplements/lifetime/Budget.md) · [平均费用](supplements/lifetime/Mean.md) · [一般模型](supplements/lifetime/Rate.md)
+
+~~~sh
+python3 -B models.py core9 --masks 15,496,126,511
+python3 -B models.py lifetime7 --menu single --labels 6
+python3 -B models.py lifetime7 --menu joint --labels 5
+python3 -B models.py clock10 --horizon 100
+python3 -B models.py clock10 --period 6 --labels 3
+~~~
+
+**core9(masks)**　掩码为 0 至 511 的整数。先存两项线性奇偶，后知请求，最多读三个原始位。basis 为两行，rows 给出请求所用的已存位掩码 stored_xor 和原始位掩码 read_mask。basis 为空只表示线性方案不存在。pairs 只计重量 4、5 的互补对数。
+
+**lifetime7(menu="single",labels=5)**　无时钟，标签数至少 4。single 允许不关或单关一处，joint 为全部 104 种非临界冲击。cap 是最小统一改写次数上限，无界返回空。worst 为给定最优控制器的一条达到上限的轨道，含初始关停掩码、第零期起每步的冲击、当前显示、预测、改写前后标签。数字 0 为全部位清零，位号从最低位起。对照上一轮 shock7 的 policy_bound 时注意二者采用不同的控制器。
+
+**clock10(horizon=100,period=None,labels=3)**　十状态分离例。正整数 horizon 指累计期数。周期省略时给完整时钟，1 为无时钟。标签数至少 3。numerator 和 denominator 给出最优长期率，bound 是最小统一总上限，无界返回空。policy_cost 是构造在该时长内的最坏实付次数，未声称每个有限时长的精确最优。通用接口见 supplements.lifetime.Rate。
 
 <a id="renewal"></a>
 
