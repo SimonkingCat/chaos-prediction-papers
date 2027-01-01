@@ -1,0 +1,52 @@
+"""Check topic membership, pagination, search and the single-paper adapter."""
+import json
+import subprocess
+import sys
+import unittest
+
+import papers
+
+
+class CatalogTests(unittest.TestCase):
+    def test_primary_topics(self):
+        topics, entries = papers.load()
+        self.assertEqual(set(entries), {p.name[:2] for p in papers.ROOT.glob("[0-9][0-9]-*") if p.is_dir()})
+        self.assertEqual(set(entries), {i for group in topics.values() for i in group["papers"]})
+        for key, topic in topics.items():
+            self.assertEqual(list(papers.search(key)), topic["papers"])
+        for num, entry in entries.items():
+            self.assertEqual(papers.search(int(num))[num], entry)
+            self.assertTrue((papers.ROOT / entry["folder"] / entry["check"]).is_file())
+
+    def test_volumes(self):
+        _, entries = papers.load()
+        for volume, begin, end in ((1, 3, 79), (2, 5, 126)):
+            page = begin
+            for p in entries.values():
+                if p["volume"] == volume:
+                    self.assertEqual(p["pages"][0], page)
+                    page = p["pages"][1] + 1
+            self.assertEqual(page, end + 1)
+
+    def test_search(self):
+        self.assertEqual(set(papers.search("三体")), {"01", "19"})
+        self.assertEqual(papers.search("手术"), papers.search("action"))
+        self.assertIn("01", papers.search("Newtonian"))
+        self.assertEqual(papers.search("0000"), {})
+        self.assertEqual(papers.search(1)["01"]["check"], "verify.py")
+        self.assertEqual(papers.search("16")["16"]["topic"], "action")
+
+    def test_cli_away_from_root(self):
+        cmd = [sys.executable, "-B", str(papers.ROOT / "papers.py")]
+        for args in (["16", "--json"], ["17", "--verify"], ["99", "--verify"]):
+            r = subprocess.run(cmd + args, cwd=papers.ROOT / "guide", text=True, capture_output=True)
+            if args[0] == "99":
+                self.assertNotEqual(r.returncode, 0)
+            else:
+                self.assertEqual(r.returncode, 0, r.stderr)
+                if args[1] == "--json":
+                    self.assertEqual(json.loads(r.stdout), papers.search("16"))
+
+
+if __name__ == "__main__":
+    unittest.main()

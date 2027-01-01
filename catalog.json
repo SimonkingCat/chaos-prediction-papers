@@ -1,0 +1,816 @@
+{
+  "schema": 1,
+  "topics": {
+    "observe": {
+      "name": "观测与三体",
+      "question": "要测什么，至少测几次？",
+      "papers": [
+        "01",
+        "19",
+        "18",
+        "20",
+        "21",
+        "22",
+        "23"
+      ],
+      "inputs": "动力方程、初态范围、传感器、历史窗与目标精度。",
+      "outputs": "观测帧数、附加标量数、误差放大或状态维数。",
+      "reading": "三体互距的历史帧数看 01。已有三条带标号距离记录，想增加当前读数来降低误差时看 19。",
+      "limits": "帧数、标量数和状态维数分别计量。三体结果受短时与初态条件限制。",
+      "continuation": "限制可测位置后，哪些下界仍适用？",
+      "related": [
+        "risk",
+        "memory"
+      ],
+      "tags": [
+        "三体",
+        "牛顿",
+        "距离",
+        "传感器",
+        "状态维数",
+        "短时",
+        "放大",
+        "导数"
+      ]
+    },
+    "risk": {
+      "name": "双出口与噪声",
+      "question": "多读一位，能少错多少？",
+      "papers": [
+        "17",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "inputs": "出口规则、初值分布、测量噪声、刻度与判决方式。",
+      "outputs": "最小错判率、细分收益或预测风险界。",
+      "reading": "先用 17 算平分刻度的收益，再看 02 和 03 中固定物理噪声时的极限。",
+      "limits": "对齐与平移、固定噪声与随格宽缩放的噪声，适用的公式不同。",
+      "continuation": "换一个噪声分布后，能否仍用局部判据识别无效的刻度细分？",
+      "related": [
+        "observe",
+        "groups"
+      ],
+      "tags": [
+        "双出口",
+        "噪声",
+        "错判",
+        "测量",
+        "误差",
+        "精度"
+      ]
+    },
+    "groups": {
+      "name": "群体与观测名单",
+      "question": "只看哪些群体，能预测多远？",
+      "papers": [
+        "14",
+        "38",
+        "40",
+        "08",
+        "39"
+      ],
+      "inputs": "已知宏观量、微观更新机制、可读成员与目标时间。",
+      "outputs": "最低读取数、候选名单、所需历史长度或概率误差。",
+      "reading": "知道总票数时选人看 14。只有历次多数方向时看 38。判断名单能否覆盖未来时刻看 40。",
+      "limits": "概率估计误差和事件命中率分开使用。条件独立与允许相关的结果也要分开。",
+      "continuation": "如果读数有时间延迟，原本足够的名单何时会失效？",
+      "related": [
+        "action",
+        "memory"
+      ],
+      "tags": [
+        "多数",
+        "名单",
+        "观测预算",
+        "读数",
+        "成员",
+        "反转",
+        "条件概率",
+        "群体"
+      ]
+    },
+    "coding": {
+      "name": "码表与环形系统",
+      "question": "同一条消息能覆盖多少未来？",
+      "papers": [
+        "09",
+        "31",
+        "32",
+        "33",
+        "10",
+        "34",
+        "11",
+        "12",
+        "35"
+      ],
+      "inputs": "环规则或轨道、允许的偏移、报告时刻、误差及选址协议。",
+      "outputs": "消息行数、位数上下界、读数门槛或可分离轨道。",
+      "reading": "先对照 09 的十一格和 31 的连续偏移，再区分 10 的指定时刻与 34 的所有未来时刻。",
+      "limits": "行数换成位数须取二进制对数再向上取整。固定十一格和长期速率都不能代替连续域的八步证明。",
+      "continuation": "连续偏移的八步预测在误差 1/2 时，4,096 行是否足够？",
+      "related": [
+        "memory",
+        "dynamics"
+      ],
+      "tags": [
+        "信息复杂度",
+        "P2",
+        "P3",
+        "偏移",
+        "码表",
+        "环",
+        "自动机",
+        "跳读",
+        "12位",
+        "编码"
+      ]
+    },
+    "memory": {
+      "name": "通信、记忆与计算",
+      "question": "传得少，是否也能少算、少记？",
+      "papers": [
+        "24",
+        "25",
+        "13",
+        "41",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "inputs": "发送方已知信息、精度、时长、解码器约束和计费方式。",
+      "outputs": "初始消息位数、运行状态数、逻辑门数或长期通信速率。",
+      "reading": "先用 24 分开看初始消息和运行记忆。关心编码计算量时对照 13 与 41，要求预报轨道合法时看 26。",
+      "limits": "免费解码、无外部时钟、同步更新、输出真实轨道这几种条件不能互换。",
+      "continuation": "增加一种解码限制时，额外成本只影响常数，还是会改变长期速率？",
+      "related": [
+        "coding",
+        "observe"
+      ],
+      "tags": [
+        "信息复杂度",
+        "计算复杂度",
+        "内存",
+        "运行记忆",
+        "通信",
+        "门数",
+        "时钟"
+      ]
+    },
+    "dynamics": {
+      "name": "扰动、反馈与临界点",
+      "question": "预报误差何时会越过容许范围？",
+      "papers": [
+        "06",
+        "07",
+        "42",
+        "30",
+        "36",
+        "37"
+      ],
+      "inputs": "更新方程、扰动范围、耦合方向、预测时窗和安全阈值。",
+      "outputs": "逐时误差半径、极值能否达到、临界反馈或精度尺度。",
+      "reading": "先看 06 的瞬态峰值，再用 42 判断多个区间极值能否由同一段历史达到。热环的两个耦合模型见 36、37。",
+      "limits": "误差超标、自然轨道转向和失去恢复能力是不同事件。判断恢复能力还需要可用动作及预算。",
+      "continuation": "守恒反馈的正速率区间与充分上界之间，精确临界点在哪里？",
+      "related": [
+        "action",
+        "risk"
+      ],
+      "tags": [
+        "扰动",
+        "越界",
+        "转向",
+        "临界",
+        "反馈",
+        "热传导",
+        "预警"
+      ]
+    },
+    "action": {
+      "name": "不可逆与干预",
+      "question": "何时失去恢复能力，最晚何时出手，先保谁？",
+      "papers": [
+        "15",
+        "16",
+        "43",
+        "44",
+        "45"
+      ],
+      "inputs": "群体初态或候选集、传播时延、可用动作、费用、预算与冲击模型。",
+      "outputs": "自然结局、首次不可恢复时刻、预算内最晚干预、最低费或保证恢复的策略。",
+      "reading": "共同加权输入用 15。依次观察和救援看 16。连续反馈、传播时延、反复冲击分别看 43、44、45。",
+      "limits": "已知初态的最低费用和观测受限时的最坏保证费用不同。预算先耗尽也不等于系统已不可恢复。",
+      "continuation": "两个初态预报相同却要求不同首动时，最少还需补充哪一项观测？",
+      "related": [
+        "groups",
+        "dynamics"
+      ],
+      "tags": [
+        "干预",
+        "手术",
+        "成本",
+        "预算",
+        "恢复",
+        "最晚",
+        "失守",
+        "不可逆",
+        "首动",
+        "费用",
+        "SAC",
+        "ATG"
+      ]
+    }
+  },
+  "papers": {
+    "01": {
+      "title": "三体互距要测多少次",
+      "english": "How many observations predict Newtonian three-body distances?",
+      "summary": "平面四帧、空间六帧足够。增加指定潮汐标量后，空间三帧恰好。",
+      "folder": "01-three-body",
+      "volume": 1,
+      "pages": [
+        3,
+        17
+      ],
+      "requires": [
+        "Lean 4.33.1",
+        "SymPy 1.14.0"
+      ],
+      "attachments": [
+        "Core.lean",
+        "CoreAudit.md",
+        "Related.md",
+        "Tidal.lean",
+        "Tidal.md",
+        "core_check.py",
+        "leading.py",
+        "one_distance.py",
+        "rank_check.py",
+        "tidal_check.py",
+        "verify_lean.py"
+      ]
+    },
+    "02": {
+      "title": "双出口系统的最小错判率",
+      "english": "Sharp Small-Noise Constants for a Two-Exit Map",
+      "summary": "单次均匀噪声下，误差按半宽的平方根变化，归一化系数持续振荡。",
+      "folder": "02-exit",
+      "volume": 1,
+      "pages": [
+        18,
+        21
+      ],
+      "requires": []
+    },
+    "03": {
+      "title": "哪些噪声让细分刻度仍然有用",
+      "english": "Exceptional Noise Widths in Quantized Exit Prediction",
+      "summary": "用四进制位判断特殊噪声下，继续细分刻度能减少多少错判。",
+      "folder": "03-digits",
+      "volume": 1,
+      "pages": [
+        22,
+        25
+      ],
+      "requires": []
+    },
+    "04": {
+      "title": "用三项谱熵估计观测收益",
+      "english": "Estimating the Gain from a Finer Observation",
+      "summary": "比较一般概率表与双出口模型中，有限精度如何限制收益估计。",
+      "folder": "04-entropy",
+      "volume": 1,
+      "pages": [
+        26,
+        30
+      ],
+      "requires": []
+    },
+    "05": {
+      "title": "从相邻初态的分歧估计预测风险",
+      "english": "From Local Disagreement to Prediction Risk",
+      "summary": "给出单次带噪观测的双侧界，并计算多状态退出系统的对数修正。",
+      "folder": "05-modulus",
+      "volume": 1,
+      "pages": [
+        31,
+        34
+      ],
+      "requires": []
+    },
+    "06": {
+      "title": "持续扰动下的最优预测半径",
+      "english": "Exact Prediction Radii for Cooperative Networks",
+      "summary": "最坏时刻可能早于稳态。用定精度外包计算全期误差。",
+      "folder": "06-cascade",
+      "volume": 1,
+      "pages": [
+        35,
+        38
+      ],
+      "requires": []
+    },
+    "07": {
+      "title": "长期预报的两条临界线",
+      "english": "Two Thresholds for Long-Term Forecasts of a Driven Mean-Field Map",
+      "summary": "区分最坏情况下可能转向与整段未来达到 99% 覆盖的门槛。",
+      "folder": "07-feedback",
+      "volume": 1,
+      "pages": [
+        39,
+        42
+      ],
+      "requires": []
+    },
+    "08": {
+      "title": "相同局部统计下的群体预测",
+      "english": "Majority Forecasts with Identical Proper Marginals and Different Memory Scales",
+      "summary": "任意 512 人的一步联合分布相同，仍可能相差 513 次初态读取。",
+      "folder": "08-scaling",
+      "volume": 1,
+      "pages": [
+        43,
+        46
+      ],
+      "requires": []
+    },
+    "09": {
+      "title": "十一格偏移与八列预测的最少位数",
+      "english": "Twelve Bits for Eight Chebyshev Iterates with an Eleven-Cell Offset",
+      "summary": "固定十一格模型恰需 12 位。连续偏移下的最优位数仍待判定。",
+      "folder": "09-coding",
+      "volume": 1,
+      "pages": [
+        47,
+        49
+      ],
+      "requires": [],
+      "attachments": [
+        "table.txt",
+        "witnesses.txt"
+      ]
+    },
+    "10": {
+      "title": "报告时刻怎样改变通信量",
+      "english": "How the Requested Time Changes the Exact Communication Cost of a Ring Mean",
+      "summary": "一亿格示例中，首帧需 100 个编号，终局需 26 个，合报需 425 个。",
+      "folder": "10-ring",
+      "volume": 1,
+      "pages": [
+        50,
+        52
+      ],
+      "requires": []
+    },
+    "11": {
+      "title": "规则 1665 的有限扰动",
+      "english": "No Finite Travelling Packets on the All-Two Background of Ternary Rule 1665",
+      "summary": "考察全 2 背景上，有限扰动能否经过若干步平移复现。",
+      "folder": "11-packets",
+      "volume": 1,
+      "pages": [
+        53,
+        58
+      ],
+      "requires": []
+    },
+    "12": {
+      "title": "从两端测量整段轨迹的读数门槛",
+      "english": "The Cost of Reading from Two Ends for Whole-Trajectory Prediction on a Ternary Ring",
+      "summary": "161 格算例中，限定两端读取，两类命中率各达 1% 恰需 23 读。",
+      "folder": "12-readout",
+      "volume": 1,
+      "pages": [
+        59,
+        62
+      ],
+      "requires": []
+    },
+    "13": {
+      "title": "编码计算量与最短消息",
+      "english": "Gate Counts and Message Width for Forecast Encoders",
+      "summary": "研究双向约化何时保留整条成本曲线，以及该方法的适用边界。",
+      "folder": "13-computation",
+      "volume": 1,
+      "pages": [
+        63,
+        67
+      ],
+      "requires": []
+    },
+    "14": {
+      "title": "知道总数后还需要观察谁",
+      "english": "Whom to Observe After Counting Votes? Minimax Forecasting with Bilinear Feedback",
+      "summary": "给出双线性反馈中随预算改变的名单排序与自适应下界。",
+      "folder": "14-identities",
+      "volume": 1,
+      "pages": [
+        68,
+        71
+      ],
+      "requires": []
+    },
+    "15": {
+      "title": "失守日期、最晚干预与最低费",
+      "english": "Optimal Recovery and Observation in Weighted Threshold Networks",
+      "summary": "共享加权输入的阈值网络中，用两个候选时长求最优费用。",
+      "folder": "15-intervention",
+      "volume": 1,
+      "pages": [
+        72,
+        75
+      ],
+      "requires": []
+    },
+    "16": {
+      "title": "一边预报，一边干预",
+      "english": "Forecasting While Intervening in a Delayed Threshold Network",
+      "summary": "七群体实例中，联合任务从五读增至六读，最坏费用由 30 降至 18。",
+      "folder": "16-active",
+      "volume": 1,
+      "pages": [
+        76,
+        79
+      ],
+      "requires": []
+    },
+    "17": {
+      "title": "双出口预测中多测一位何时有用",
+      "english": "When an Extra Measurement Bit Changes an Exit Decision",
+      "summary": "在指定含噪父格内，刻度平移超过半个细格后，再细分才会降低错判率。",
+      "folder": "17-split",
+      "volume": 2,
+      "pages": [
+        5,
+        6
+      ],
+      "requires": []
+    },
+    "18": {
+      "title": "短观测窗会把误差放大多少",
+      "english": "Short-Window Forecast Amplification for Analytic Differential Equations",
+      "summary": "用有限阶输出导数区分最坏放大与小误差放大。指数相同，固定误差下的表现仍可能不同。",
+      "folder": "18-jets",
+      "volume": 2,
+      "pages": [
+        7,
+        11
+      ],
+      "requires": []
+    },
+    "19": {
+      "title": "三体预测最少还要加几个读数",
+      "english": "How Many Extra Sensors for a Three-Body Range Forecast?",
+      "summary": "已有三条带标号距离记录时，要使短时误差放大有常数上界，允许共线须加 7 个标量，满足指定面积余量须加 6 个。",
+      "folder": "19-sensors",
+      "volume": 2,
+      "pages": [
+        12,
+        17
+      ],
+      "requires": []
+    },
+    "20": {
+      "title": "多项式动力学的观测窗口",
+      "english": "Observation Windows for Polynomial Dynamics",
+      "summary": "一般微分秩与全域可区分性需要不同的检查长度。用双状态多项式理想核对后者。",
+      "folder": "20-visibility",
+      "volume": 2,
+      "pages": [
+        18,
+        21
+      ],
+      "requires": [
+        "SymPy 1.14.0"
+      ]
+    },
+    "21": {
+      "title": "解码光滑性与最低预测维数",
+      "english": "Continuity, Differentiability and the Dimension of Exact Prediction for Power Observations",
+      "summary": "带符号尺度的幂次观测中，要求解码器可微可能比只要求连续多用一个实坐标。",
+      "folder": "21-regularity",
+      "volume": 2,
+      "pages": [
+        22,
+        25
+      ],
+      "requires": [
+        "SymPy 1.14.0"
+      ]
+    },
+    "22": {
+      "title": "读数相同，最小同步维数却不同",
+      "english": "Identical Future Observations with Different Minimal Synchronized Dimensions",
+      "summary": "两套光滑系统给出相同的未来读数。要求每步重新编码一致时，一套需一维，另一套需二维。",
+      "folder": "22-synchrony",
+      "volume": 2,
+      "pages": [
+        26,
+        27
+      ],
+      "requires": []
+    },
+    "23": {
+      "title": "自动筛选不受未知输入影响的宏观量",
+      "english": "Finding Polynomial Observables Protected from Unknown Inputs",
+      "summary": "给出固定多项式字典上的终止算法，并说明何时能用额外证书覆盖任意次数。",
+      "folder": "23-protected",
+      "volume": 2,
+      "pages": [
+        28,
+        31
+      ],
+      "requires": [
+        "SymPy 1.14.0"
+      ]
+    },
+    "24": {
+      "title": "初始通信和运行记忆的精确交换",
+      "english": "One Extra Message Bit Can Save Ten Bits of Running Memory",
+      "summary": "百万次无时钟相位预报中，初始消息从 3 位增至 4 位，最少运行记忆从 23 位降至 13 位。",
+      "folder": "24-rotation",
+      "volume": 2,
+      "pages": [
+        32,
+        34
+      ],
+      "requires": []
+    },
+    "25": {
+      "title": "混沌读数的三种记忆增长规律",
+      "english": "Three Growth Laws for the Memory of a Logistic Forecast",
+      "summary": "只改变观测权重，所需状态数就能恒为一、线性增长，或精确等于斐波那契数。",
+      "folder": "25-fibonacci",
+      "volume": 2,
+      "pages": [
+        35,
+        37
+      ],
+      "requires": []
+    },
+    "26": {
+      "title": "预报本身必须是合法轨道的代价",
+      "english": "The Cost of Requiring a Forecast to Be a True Orbit",
+      "summary": "只观察圆周平方映射的实部。在给定粗容差区间内，要求预报遵循原方程会提高长期成本。",
+      "folder": "26-fold",
+      "volume": 2,
+      "pages": [
+        38,
+        39
+      ],
+      "requires": []
+    },
+    "27": {
+      "title": "环面预报的增长率和精度成本",
+      "english": "One-Message Prediction on Tori",
+      "summary": "有限步可恢复观测频率时，消息长度由扩张、单位模约旦块和精度共同决定。",
+      "folder": "27-torus",
+      "volume": 2,
+      "pages": [
+        40,
+        44
+      ],
+      "requires": []
+    },
+    "28": {
+      "title": "提前知道局部放大最快的变量能省多少位",
+      "english": "When Revealing the Fastest Local Direction Saves No Forecast Bits",
+      "summary": "四维反馈例预报 1,001 帧恰需 1,336 位。在指定容差下，免费告知该变量初值也不省位。",
+      "folder": "28-coupled",
+      "volume": 2,
+      "pages": [
+        45,
+        47
+      ],
+      "requires": []
+    },
+    "29": {
+      "title": "一维可见流的两种长期成本",
+      "english": "Forecasting a One-Dimensional Visible Flow",
+      "summary": "固定误差时，所需位数有界或随时长按对数增长。临界误差需检验端点附近的单侧读数。",
+      "folder": "29-lineflow",
+      "volume": 2,
+      "pages": [
+        48,
+        52
+      ],
+      "requires": []
+    },
+    "30": {
+      "title": "预测精度何时不服从幂律",
+      "english": "Uniform Forecast Accuracy beyond Power Laws",
+      "summary": "两个多项式系统分别给出比任何正幂都慢的误差衰减，以及随噪声尺度振荡的误差指数。",
+      "folder": "30-nonpower",
+      "volume": 2,
+      "pages": [
+        53,
+        57
+      ],
+      "requires": []
+    },
+    "31": {
+      "title": "连续偏移下的八步预测",
+      "english": "Coding Eight Chebyshev Iterates with a Continuous Common Offset",
+      "summary": "误差为 1/2 时，随文证书给出 2,959 行下界和 7,337 行上界。12 位是否足够仍未判定。",
+      "folder": "31-continuous",
+      "volume": 2,
+      "pages": [
+        58,
+        61
+      ],
+      "requires": [],
+      "attachments": [
+        "chain.txt",
+        "points.txt"
+      ]
+    },
+    "32": {
+      "title": "公共偏移让长期预测多花多少位",
+      "english": "A Quadratic Offset Penalty in Uniform Chebyshev Forecasts",
+      "summary": "容差 1/2 且有连续公共偏移时，长度 T 的预报需要 T + 2 log₂ T + O(1) 位。近最优表中有固定比例的行需用到第三个值。",
+      "folder": "32-levels",
+      "volume": 2,
+      "pages": [
+        62,
+        65
+      ],
+      "requires": []
+    },
+    "33": {
+      "title": "容差变化时的无穷多个速率平台",
+      "english": "Infinitely Many Constant Rates for a Translated Chebyshev Orbit",
+      "summary": "误差略低于一半时，每步位数在无穷多个区间内恒定。误差 0.455 对应每步约 1.14115 位。",
+      "folder": "33-plateaux",
+      "volume": 2,
+      "pages": [
+        66,
+        67
+      ],
+      "requires": []
+    },
+    "34": {
+      "title": "用一条消息预测一亿格环的全部未来均值",
+      "english": "One Message for Every Future Mean on a Hundred-Million-Cell Ring",
+      "summary": "两条指定规则下，任意正整数时刻的均值误差不超过 0.01，至少需要 84 位，399 位足够。",
+      "folder": "34-trajectory",
+      "volume": 2,
+      "pages": [
+        68,
+        73
+      ],
+      "requires": [
+        "NumPy 2.3.5"
+      ],
+      "attachments": [
+        "seeds.txt",
+        "tiers.txt"
+      ]
+    },
+    "35": {
+      "title": "末三次同时选址时的通信门槛",
+      "english": "Twelve Bits for a Shared Forecast after Twenty Sequential Reads and a Batch of Three",
+      "summary": "前 20 次按规定从两端读取，末 3 次同时选址。两类各命中至少 1% 的共享码表恰需 12 位。",
+      "folder": "35-batch",
+      "volume": 2,
+      "pages": [
+        74,
+        78
+      ],
+      "requires": [
+        "C++17 (c++)"
+      ],
+      "attachments": [
+        "bands54.txt",
+        "batch57.txt",
+        "capacity.cpp",
+        "construct.cpp",
+        "frontier.cpp",
+        "price.cpp",
+        "prices.b64"
+      ]
+    },
+    "36": {
+      "title": "热传导叠加混沌读数的三种成本",
+      "english": "Three Information Scales for a Heat Ring with a Chaotic Readout",
+      "summary": "对扩散时间尺度的指定热环，容差与混沌振幅相等时出现介于两侧的临界增长律。",
+      "folder": "36-heat",
+      "volume": 2,
+      "pages": [
+        79,
+        83
+      ],
+      "requires": []
+    },
+    "37": {
+      "title": "微弱双向反馈怎样改变预报成本",
+      "english": "Two Conservative Couplings of Heat and Chaos",
+      "summary": "比较两种守恒耦合。即使温度变化一致很小，指定源项也能使长期每步通信成本严格为正。",
+      "folder": "37-flux",
+      "volume": 2,
+      "pages": [
+        84,
+        89
+      ],
+      "requires": []
+    },
+    "38": {
+      "title": "从多数历史预报未来方向和首次转向",
+      "english": "Five Observations for Majority and First-Reversal Forecasts",
+      "summary": "九人模型记录八次多数方向后，查五个位置、用十二种消息，能把两类概率误差控制在 0.01。",
+      "folder": "38-history",
+      "volume": 2,
+      "pages": [
+        90,
+        94
+      ],
+      "requires": []
+    },
+    "39": {
+      "title": "非线性反馈下等待多久才能免读",
+      "english": "Critical Time and Observation Scales for Majority Forecasts with Nonlinear Feedback",
+      "summary": "条件独立更新下，三次、五次、七次反馈在临界带内的免读等待指数分别为 1/2、2/3、3/4。",
+      "folder": "39-critical",
+      "volume": 2,
+      "pages": [
+        95,
+        100
+      ],
+      "requires": []
+    },
+    "40": {
+      "title": "一张观测名单要检验到未来第几步",
+      "english": "How Far Ahead Must an Observation List Be Tested?",
+      "summary": "由最小冲突集合首次出现的时间确定检验长度。五人模型可在前三步都通过，第四步才失效。",
+      "folder": "40-horizons",
+      "volume": 2,
+      "pages": [
+        101,
+        105
+      ],
+      "requires": []
+    },
+    "41": {
+      "title": "同样只发一位，编码计算量为什么不同",
+      "english": "When a Short Forecast Message Requires Extra Gates",
+      "summary": "允许任意二输入布尔门时，指定任务的一位预报误差在第 n+1 门从 3/8 降至 3/16。",
+      "folder": "41-gatecost",
+      "volume": 2,
+      "pages": [
+        106,
+        110
+      ],
+      "requires": []
+    },
+    "42": {
+      "title": "耦合反馈的区间边界能否真正达到",
+      "english": "Sharp Interval Forecasts for Coupled Feedback Systems",
+      "summary": "追踪同一个输入的正负路径，判断区间上下界能否由一条相容历史实现。",
+      "folder": "42-paths",
+      "volume": 2,
+      "pages": [
+        111,
+        114
+      ],
+      "requires": []
+    },
+    "43": {
+      "title": "异质平滑反馈的恢复阈值和最少读数",
+      "english": "Recovery Thresholds and Minimal Readings in Heterogeneous Smooth Feedback",
+      "summary": "反推预算阈值计算最小恢复费用。单个探头能区分校准集，未必能判定全域出口。",
+      "folder": "43-signals",
+      "volume": 2,
+      "pages": [
+        115,
+        118
+      ],
+      "requires": []
+    },
+    "44": {
+      "title": "传输滞后何时反而有利于恢复",
+      "english": "When Transmission Delay Enables Recovery",
+      "summary": "七群体反例中，增加滞后能挽救原先无法恢复的全零态。另核对最少测点和整数读数量程。",
+      "folder": "44-lag",
+      "volume": 2,
+      "pages": [
+        119,
+        122
+      ],
+      "requires": []
+    },
+    "45": {
+      "title": "反复冲击下持续保护需要多少钱",
+      "english": "Paying for Observations under Repeated Adversarial Shocks",
+      "summary": "在指定七群体模型中，核验 56 种容量和观测预算组合，给出非负读数价格下的最优长期费用。",
+      "folder": "45-guard",
+      "volume": 2,
+      "pages": [
+        123,
+        126
+      ],
+      "requires": []
+    }
+  }
+}

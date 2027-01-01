@@ -1,0 +1,181 @@
+"""论文 17、28、15 的可复用精确计算。示例和假设见 MODELS.md。"""
+import argparse
+from fractions import Fraction
+import json
+
+
+def _integer(value, name, minimum=0):
+    if type(value) is not int or value < minimum:
+        raise ValueError(f"{name} 必须是至少 {minimum} 的整数")
+
+
+def _rational(value):
+    if type(value) not in (str, int, Fraction):
+        raise ValueError("请用整数、分数字符串或 Fraction，避免浮点舍入")
+    try:
+        return Fraction(value)
+    except (ValueError, ZeroDivisionError) as exc:
+        raise ValueError(f"无法读取有理数 {value!r}") from exc
+
+
+def _ceil(a, b):
+    return -(-a // b)
+
+
+def aligned_exit(bits):
+    """第 17 篇 §1。无噪声，观测均匀初态的前 bits 个二进制位。"""
+    _integer(bits, "bits")
+    power = 1 + _ceil(bits, 2)
+    return dict(paper=17, bits=bits, log2_min_error=-power,
+                min_error=f"1/{1 << power}" if power <= 256 else f"2^(-{power})",
+                next_bit_halves_error=bits % 2 == 0,
+                note="双出口等代价错判的最小平均概率。下一位若不减半，风险保持不变。")
+
+
+def coupled_bits(reports, tolerance, channels):
+    """第 28 篇 §1。每个通道为 (lambda, beta, b)，时间为 0 到 reports-1。"""
+    _integer(reports, "reports", 1)
+    e = _rational(tolerance)
+    if e <= 0 or not isinstance(channels, (list, tuple)) or not channels:
+        raise ValueError("容差必须为正，且至少有一个通道")
+    rows, feedback = [], 0
+    # (k, 1 - 7a/8, d), with the upper endpoint excluded.
+    bands = [(2, Fraction(57, 64), Fraction(15, 16)),
+             (3, Fraction(505, 512), Fraction(127, 128))]
+    for i, channel in enumerate(channels, 1):
+        if not isinstance(channel, (tuple, list)) or len(channel) != 3:
+            raise ValueError("各通道需要 lambda,beta,b 三个数")
+        scale, beta, b = map(_rational, channel)
+        if scale <= 0:
+            raise ValueError("lambda 必须为正")
+        feedback += abs(b)
+        ratio = e / scale
+        block = None
+        if ratio < 1 + abs(beta):
+            block = next((k for k, lo, hi in bands
+                          if lo + abs(beta) <= ratio < hi - abs(beta)), None)
+            if block is None:
+                raise ValueError(f"第 {i} 路容差超出定理覆盖范围，无法确定最少位数")
+        rows.append(dict(block=block, bits=_ceil(reports, block) if block else 0))
+    if feedback > Fraction(1, 4):
+        raise ValueError("所有 |b| 之和不能超过 1/4")
+    return dict(paper=28, reports=reports, tolerance=str(e), channels=rows,
+                min_bits=sum(row["bits"] for row in rows),
+                note="全立方体上一次定长消息的最少位数，含第 0 帧。block 为空表示该路可报零。")
+
+
+def _plan(deficit, loss, cap):
+    """Return a cheapest schedule, choosing the shorter one in a tie."""
+    gain_cap = cap - loss
+    g = max(_ceil(deficit, gain_cap), _ceil(deficit, loss))
+    options = []
+    for h in (g, g - 1):
+        if h * gain_cap < deficit:
+            continue
+        q, rem = divmod(deficit, h)
+        runs = [dict(steps=count, protect_first=loss + gain)
+                for count, gain in ((h - rem, q), (rem, q + 1)) if count]
+        cost = sum(run["steps"] * run["protect_first"] ** 2 for run in runs)
+        options.append((cost, h, runs))
+    cost, steps, runs = min(options)
+    return dict(cost=cost, steps=steps, runs=runs)
+
+
+def threshold_recovery(base, extra, active_extra, loss, cap, budget, observe=1):
+    """第 15 篇共同输入网络。base 的各组为 (权重, 总数, 初始开启数)。"""
+    for name, value in (("extra", extra), ("active_extra", active_extra),
+                        ("loss", loss), ("cap", cap), ("budget", budget)):
+        _integer(value, name)
+    _integer(observe, "observe", 1)
+    if not 1 <= loss < cap <= extra or active_extra > extra:
+        raise ValueError("需 1 ≤ loss < cap ≤ extra，且 active_extra ≤ extra")
+    if not isinstance(base, (list, tuple)) or not base:
+        raise ValueError("请提供至少一组基础站点")
+    weights, total, z = [], extra, active_extra
+    for group in base:
+        if not isinstance(group, (tuple, list)) or len(group) != 3:
+            raise ValueError("各基础组需要 weight,count,active 三个整数")
+        weight, count, active = group
+        _integer(weight, "weight", 1)
+        _integer(count, "count", 1)
+        _integer(active, "active")
+        if active > count:
+            raise ValueError("基础组开启数不能超过总数")
+        weights.append((weight, count))
+        total += weight * count
+        z += weight * active
+    threshold = total - extra + loss
+    # Unit sites can fill every unused slot among the cap heaviest sites.
+    heaviest, left = cap, cap
+    for weight, count in sorted(weights, reverse=True):
+        take = min(count, left)
+        heaviest += take * (weight - 1)
+        left -= take
+    if heaviest >= threshold:
+        raise ValueError("最重 cap 个站点的总权重必须严格小于基础阈值")
+
+    # Passive station experiment at dates 1,...,observe, separate from recovery.
+    span = total - threshold
+    short, long_count = divmod(span, loss)
+    stations = ((loss - long_count) * _ceil(short, observe)
+                + long_count * _ceil(short + 1, observe))
+    answer = dict(paper=15, initial_weight=z, threshold=threshold, total=total,
+                  budget=budget, natural_all_on=z == total, loss_date=None,
+                  plan_now=None, latest_waits=None, plan_after_wait=None,
+                  passive_dates=observe, min_fixed_stations=stations + int(stations * observe == span))
+    if z == total:
+        return dict(answer, plan_now=dict(cost=0, steps=0, runs=[]),
+                    note="初态已全开且保持全开，无需干预。")
+    if z < threshold:
+        return dict(answer, loss_date=0, note="初态已不可恢复，任何预算都无法全开。")
+
+    tau = 1 + (z - threshold) // loss
+    answer.update(loss_date=tau, plan_now=_plan(total - z, loss, cap))
+    if answer["plan_now"]["cost"] > budget:
+        return dict(answer, note="仍可恢复，但立即启动的最低费用也超过预算。")
+    lo, hi = 0, tau
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if _plan(total - z + mid * loss, loss, cap)["cost"] <= budget:
+            lo = mid
+        else:
+            hi = mid
+    return dict(answer, latest_waits=lo, plan_after_wait=_plan(total - z + lo * loss, loss, cap),
+                note="可先等待 latest_waits 个完整时步，再在下一次自然更新后启动保护。")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="model", required=True)
+    exit_cmd = commands.add_parser("exit", help="17 · 无噪声对齐双出口的平均错判风险")
+    exit_cmd.add_argument("bits", type=int, help="已读取的二进制位数")
+    bits_cmd = commands.add_parser("coupled", help="28 · 耦合系统的最小定长消息")
+    bits_cmd.add_argument("reports", type=int, help="报告帧数，含第 0 帧")
+    bits_cmd.add_argument("tolerance", help="逐分量绝对误差容限，如 1/8")
+    bits_cmd.add_argument("--channel", action="append", required=True, metavar="LAMBDA,BETA,B",
+                          help="逗号分隔的通道参数，每路重复一次")
+    net_cmd = commands.add_parser("recovery", help="15 · 共同输入阈值网络的恢复计划和固定观测数")
+    net_cmd.add_argument("--base", action="append", required=True, metavar="WEIGHT,COUNT,ACTIVE",
+                         help="基础组的权重、总数和开启数，每组重复一次")
+    for flag, help_text in (("extra", "额外站点数"), ("active-extra", "开启的额外站点数"),
+                            ("loss", "中间状态的每步净损失"), ("cap", "每步保护数上限"),
+                            ("budget", "总预算")):
+        net_cmd.add_argument("--" + flag, type=int, required=True, help=help_text)
+    net_cmd.add_argument("--observe", type=int, default=1, help="独立被动观测的时步数，默认 1")
+    args = vars(parser.parse_args())
+    model = args.pop("model")
+    try:
+        if model == "exit":
+            output = aligned_exit(**args)
+        elif model == "coupled":
+            output = coupled_bits(channels=[s.split(",") for s in args.pop("channel")], **args)
+        else:
+            args["base"] = [tuple(map(int, s.split(","))) for s in args["base"]]
+            output = threshold_recovery(**args)
+        print(json.dumps(output, ensure_ascii=False, indent=2))
+    except ValueError as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

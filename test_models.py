@@ -1,0 +1,75 @@
+"""Run with python3 -B -m unittest -v test_models. Python 3.10+."""
+import contextlib
+import io
+from pathlib import Path
+import runpy
+import unittest
+
+from models import aligned_exit, coupled_bits, threshold_recovery
+
+
+class ModelsTest(unittest.TestCase):
+    def test_exit(self):
+        expected = ["1/2", "1/4", "1/4", "1/8", "1/8", "1/16", "1/16"]
+        self.assertEqual([aligned_exit(k)["min_error"] for k in range(7)], expected)
+        self.assertEqual(aligned_exit(100000)["log2_min_error"], -50001)
+        with self.assertRaises(ValueError):
+            aligned_exit(-1)
+
+    def test_coupled_paper_examples(self):
+        channels = [("4/29", "1/64", "1/48")] * 2 + [("32/253", "1/512", "1/48")]
+        for reports, bits in [(101, 136), (1001, 1336), (1000000, 1333334)]:
+            self.assertEqual(coupled_bits(reports, "1/8", channels)["min_bits"], bits)
+        with self.assertRaises(ValueError):
+            coupled_bits(101, "507/4048", channels)
+
+    def test_coupled_boundaries(self):
+        self.assertEqual(coupled_bits(5, "57/64", [(1, 0, "-1/4")])["min_bits"], 3)
+        self.assertEqual(coupled_bits(5, "505/512", [(1, 0, 0)])["min_bits"], 2)
+        self.assertEqual(coupled_bits(5, "5/4", [(1, "-1/4", 0)])["min_bits"], 0)
+        for e, b in [("15/16", 0), ("127/128", 0), ("1/8", 0), (1, "1/3"), (0.99, 0)]:
+            with self.assertRaises(ValueError):
+                coupled_bits(5, e, [(1, 0, b)])
+
+    def test_recovery_paper_example(self):
+        output = threshold_recovery([(1, 200000, 200000), (3, 200000, 200000)],
+                                    600000, 500000, 100, 250, 80000000, 100)
+        self.assertEqual(output["loss_date"], 5000)
+        self.assertEqual(output["plan_now"]["cost"], 40000000)
+        self.assertEqual(output["plan_now"]["runs"], [dict(steps=1000, protect_first=200)])
+        self.assertEqual(output["latest_waits"], 1000)
+        self.assertEqual(output["plan_after_wait"]["cost"], 80000000)
+        self.assertEqual(output["min_fixed_stations"], 6000)
+
+    def test_recovery_edges(self):
+        def network(active, budget):
+            return threshold_recovery([(1, 4, 4)], 5, active, 2, 3, budget)
+        self.assertEqual(network(1, 100)["loss_date"], 0)
+        self.assertIsNone(network(1, 100)["plan_now"])
+        self.assertIsNone(network(5, 0)["loss_date"])
+        self.assertEqual(network(5, 0)["plan_now"]["cost"], 0)
+        self.assertIsNone(network(2, 26)["latest_waits"])
+        self.assertEqual(network(2, 27)["latest_waits"], 0)
+        with self.assertRaises(ValueError):
+            threshold_recovery([(3, 1, 1)], 4, 0, 1, 2, 10)
+
+    def test_against_original_checker(self):
+        path = Path(__file__).resolve().parent / "15-intervention" / "check.py"
+        with contextlib.redirect_stdout(io.StringIO()):
+            original = runpy.run_path(str(path))
+        for loss, cap in [(1, 3), (2, 3), (3, 7), (4, 6)]:
+            for active in range(loss, 20):
+                for horizon in (1, 2, 4, 9):
+                    out = threshold_recovery([(1, 8, 8)], 20, active, loss, cap, 160, horizon)
+                    self.assertEqual(out["min_fixed_stations"], original["stations"](20-loss, loss, horizon))
+                    costs = [original["optimum"](20-a, loss, cap)
+                             for a in range(active, loss-1, -loss)]
+                    self.assertEqual(out["plan_now"]["cost"], costs[0])
+                    latest = max((t for t, cost in enumerate(costs) if cost <= 160), default=None)
+                    self.assertEqual(out["latest_waits"], latest)
+                    if latest is not None:
+                        self.assertEqual(out["plan_after_wait"]["cost"], costs[latest])
+
+
+if __name__ == "__main__":
+    unittest.main()
