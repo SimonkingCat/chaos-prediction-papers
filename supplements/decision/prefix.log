@@ -1,0 +1,11 @@
+PASS p=2: free disclosure 20, arbitrary binary predicates 22, physical probes 24.
+PASS four menus and 248 rational checks covering all nonnegative prices.
+from 0 ideal cost 18+1p
+from 8/5 ideal cost 10+6p
+from 2 ideal cost 18+2p
+from 8/3 ideal cost 10+5p
+from 4 ideal cost 14+4p
+from 6 ideal cost 8+5p
+from 10 ideal cost 18+4p
+from 12 ideal cost 6+5p
+PASS physical minus ideal cost: unique maximum 19 at p=15; 12 for p>=31.

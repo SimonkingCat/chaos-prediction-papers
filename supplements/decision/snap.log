@@ -1,0 +1,39 @@
+622 witness masks with exact backward coverage
+forced waits 0 inactive ['45'] 12 (3, 4, 4)
+forced waits 0 inactive ['46'] 14 (3, 0, 4, 6)
+forced waits 0 inactive ['7'] 2 (4,)
+forced waits 0 inactive ['45', '46'] 16 (3, 4, 4, 6)
+forced waits 0 inactive ['45', '7'] 14 (4, 4, 4, 0, 3, 0)
+forced waits 0 inactive ['46', '7'] 16 (4, 6, 4, 0, 3, 0)
+forced waits 0 inactive ['45', '46', '7'] 26 (3, 4, 4, 4, 0, 3, 6)
+forced waits 2 inactive ['47'] 26 (4, 0, 3, 6, 4, 4, 0, 3, 0)
+forced waits 2 inactive ['57'] 31 (2, 4, 0, 3, 6, 4, 4, 0, 3, 0)
+forced waits 2 inactive ['47', '57'] inf ()
+B=24 exact minimum conflicts by size {3: 121, 4: 677, 5: 162}
+B=28 seven-scenario witness ['24', '25', '46', '37', '47', '57', '67'] cost 30 deletions [28, 28, 28, 22, 28, 28, 28]
+maximum conflict sizes over every budget, t=0..14, t=15 repeats t=13 [7, 5, 5, 5, 4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2]
+wait 0 fixed 0 value 36 optima ['-']
+wait 0 fixed 1 value 26 optima ['5', '6']
+wait 0 fixed 2 value 22 optima ['36', '46']
+wait 0 fixed 3 value 18 optima ['345', '346', '347']
+wait 0 fixed 4 value 18 optima ['1345', '2345', '1346', '2346', '3456', '1347', '2347', '3457', '3467', '3567']
+tight three-sensor tradeoff [('234', 5, 26), ('345', 6, 18), ('246', 5, 22), ('346', 6, 18), ('347', 6, 18)]
+wait 1 fixed 0 value 41 optima ['-']
+wait 1 fixed 1 value 35 optima ['5']
+wait 1 fixed 2 value 24 optima ['56']
+wait 1 fixed 3 value 24 optima ['156', '256', '356', '456', '567']
+wait 1 fixed 4 value 24 optima ['1256', '1356', '2356', '1456', '2456', '3456', '1357', '2357', '3457', '3467', '1567', '2567', '3567', '4567']
+wait 2 fixed 0 value inf optima ['-']
+wait 2 fixed 1 value 45 optima ['5']
+wait 2 fixed 2 value 38 optima ['57']
+wait 2 fixed 3 value 32 optima ['357']
+wait 2 fixed 4 value 31 optima ['2457', '3567', '4567']
+adaptive readings at the initial date only [[36, 26, 18, 18, 18, 18, 18, 18], [41, 35, 24, 24, 24, 24, 24, 24], [inf, 45, 37, 31, 31, 31, 31, 31], [inf, inf, inf, inf, inf, inf, inf, inf]]
+budget-window area gained by adaptive probes at k = 0 0
+budget-window area gained by adaptive probes at k = 1 0
+budget-window area gained by adaptive probes at k = 2 5
+budget-window area gained by adaptive probes at k = 3 1
+budget-window area gained by adaptive probes at k = 4 0
+budget-window area gained by adaptive probes at k = 5 0
+budget-window area gained by adaptive probes at k = 6 0
+budget-window area gained by adaptive probes at k = 7 0

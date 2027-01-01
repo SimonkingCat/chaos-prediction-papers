@@ -1,0 +1,9 @@
+PASS independent Cartesian recurrences and center-of-mass lift through orders 24 and 16
+PASS generic and collinear jets
+PASS planar unequal sides agree through order 2 and differ at order 3
+PASS equilateral split-1, plane-Schur, homographic, exact rigid rotation
+PASS split-2 opposite signs agree through order 4 and differ at order 5: -9/5, 0, 3/5
+PASS times R = 1/32 T = 1/64 degree 32 error <= 1/34359738368
+Certified minimum [745307788583/1000000000000, 745307788642/1000000000000]
+PASS threshold 373/500 first crossing inside 14618727/1073741824 58474909/4294967296 width 1/4294967296
+PASS all finite checks. Convergence and general inversion rely on the written proof.

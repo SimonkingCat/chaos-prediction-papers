@@ -1,0 +1,10 @@
+15 initial active weight 21 guarantee [41, 57, 73, 89, 105] loss 5
+15 initial active weight 22 guarantee [32, 48, 64, 80, 96, 112] loss 6
+15 initial active weight 23 guarantee [25, 41, 57, 73, 89, 105] loss 6
+15 at budget 50: exact z=22 allows one wait; report 22 +/- 1 allows none.
+43 shock 1 last wait at budgets 6 10 18 40 126 [0, 0, 1, 2, 3] physical loss 4
+43 shock 2 last wait at budgets 6 10 18 40 126 [0, 1, 2, 3, 4] physical loss 5
+43 shock 3 last wait at budgets 6 10 18 40 126 [1, 2, 3, 4, 5] physical loss 6
+43 shock 4 last wait at budgets 6 10 18 40 126 [3, 4, 4, 6, 7] physical loss 8
+43 shock 5 last wait at budgets 6 10 18 40 126 [10, 10, 11, 12, 13] physical loss 14
+43 equal rows: waiting one step costs 5 more under the worst single shock.

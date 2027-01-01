@@ -1,0 +1,9 @@
+Absolute endpoint radius < 3/10000000000 on every mesh used
+Costs 0, 1, 2 fail even at date zero
+Cost 3 last safe impulse time strictly between 29037/33554432 (0.00086537004) and 29038/33554432 (0.00086539984)
+Cost 4 last safe impulse time strictly between 152765/33554432 (0.00455275178) and 152766/33554432 (0.00455278158)
+Cost 5 last safe impulse time strictly between 227038/33554432 (0.00676625967) and 227039/33554432 (0.00676628947)
+Cost 6 last safe impulse time strictly between 276565/33554432 (0.00824227929) and 276566/33554432 (0.00824230909)
+Cost 7 last safe impulse time strictly between 311946/33554432 (0.00929671526) and 311948/33554432 (0.00929677486)
+Cost 8 last safe impulse time strictly between 338485/33554432 (0.01008763909) and 338486/33554432 (0.01008766890)
+PASS minimum cost now = 3, at T/2 = 6, wait beyond final bound is too late

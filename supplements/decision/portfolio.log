@@ -1,0 +1,10 @@
+recovery <=18, quote error <=6, rate <=8, capacity 2 [(18, Fraction(6, 1), 3, '346', Fraction(8, 1))]
+recovery <=18, quote error <=6, rate <=8, capacity 3 [(18, Fraction(6, 1), 3, '346', Fraction(8, 1))]
+recovery <=18, quote error <=6, rate <=8, capacity 4 [(18, Fraction(6, 1), 3, '346', Fraction(8, 1))]
+recovery <=18, quote error <=6, rate <=8, capacity 5 [(18, Fraction(6, 1), 3, '346', Fraction(8, 1))]
+recovery <=18, quote error <=6, rate <=8, capacity 6 [(18, Fraction(6, 1), 3, '346', Fraction(8, 1))]
+recovery <=18, quote error <=6, rate <=8, capacity 7 [(18, Fraction(6, 1), 3, '346', Fraction(8, 1))]
+minimum size for both optima at wait 0 = 3 ['346']
+minimum size for both optima at wait 1 = 3 ['567']
+minimum size for both optima at wait 2 = 4 ['2457', '3567', '4567']
+PASS two implementations match all 512 physical states and 29 shocks

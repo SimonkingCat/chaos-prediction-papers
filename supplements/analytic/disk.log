@@ -1,0 +1,5 @@
+PASS recovered Gram, L'(0) = -3367/192
+PASS inverse clock order 14; first distance coefficients [Fraction(3, 4), Fraction(-1, 65536), Fraction(-7634871679303, 653641450585168281600)]
+PASS recovered Gram, L'(0) = 0
+PASS inverse clock order 14; first distance coefficients [Fraction(1, 1), Fraction(0, 1), Fraction(1, 2147483648)]
+PASS rigid equilateral distance and clock solution through order 14

@@ -1,0 +1,38 @@
+Baseline first five/six immediate probes: max outlay 30/18.
+Immediate probes at price p: exact minimax and read-count:control-cost profiles.
+FLC [0,3/2] 18+2p  {2: 18, 3: 12, 4: 14, 5: 10, 6: 12, 7: 10, 8: 2}
+FLC [3/2,10/3] 12+6p  {2: 18, 3: 12, 4: 14, 5: 12, 6: 12, 7: 6}
+FLC [10/3,4] 22+3p  {3: 22, 4: 12, 5: 14, 6: 10, 7: 6}
+FLC [4,5] 10+6p  {3: 22, 4: 12, 5: 14, 6: 10, 7: 4}
+FLC [5,16/3] 20+4p  {2: 12, 4: 20, 5: 14, 6: 6, 7: 4}
+FLC [16/3,8] 4+7p  {2: 12, 4: 20, 5: 14, 6: 6, 7: 4}
+FLC [8,10] 20+5p  {2: 12, 3: 12, 4: 14, 5: 20, 6: 10}
+FLC [10,15] 10+6p  {2: 10, 4: 30, 5: 20, 6: 10}
+FLC [15,18] 40+4p  {3: 53, 4: 40, 5: 22}
+FLC [18,27] 22+5p  {3: 53, 4: 40, 5: 22}
+FLC [27,31] 49+4p  {3: 6, 4: 49, 5: 18}
+FLC [31,inf] 18+5p  {3: 6, 4: 49, 5: 18}
+rescue [0,6] 18+2p  {2: 18, 3: 12, 4: 6}
+rescue [6,8] 24+1p  {1: 24, 2: 16}
+rescue [8,10] 16+2p  {1: 24, 2: 16}
+rescue [10,inf] 36+0p  {0: 36}
+Mixed read latency: exact fields, exact tag count, B for k=0,1,2,3 instant reads.
+-           1 tags   32 22 18 18
+F           5 tags   38 28 20 18
+L          10 tags   50 28 20 18
+FL         13 tags   50 30 22 18
+C           9 tags   inf 30 24 18
+FC         11 tags   inf 30 24 18
+LC         20 tags   inf 30 24 18
+FLC        21 tags   inf 30 24 18
+Mixed latency: add C to error e, exact tag count excludes C estimate.
+-/e=1       1 tags   53 30 20 18
+-/e=2       1 tags   45 28 18 18
+-/e=3       1 tags   38 26 18 18
+-/e=4       1 tags   36 22 18 18
+-/e=5       1 tags   35 22 18 18
+-/e=6       1 tags   32 22 18 18
+FL/e=2     13 tags   inf 30 24 18
+FL/e=3     13 tags   50 30 22 18
+PASS 77 policies x 29 scenarios with physical replay.
+PASS all lower tests, including depth-9 impossibility and unbounded-price tail.
