@@ -1,0 +1,4 @@
+Kernel norms, product and signed heat gain verified. Gain = 56312697379/94371840000
+Word counts through length 10 and site schedules through size 40 verified.
+Tolerance 1/4096 requires at least 350037 bits.
+Tolerance 16385/67108864 requires at least 350037 bits.

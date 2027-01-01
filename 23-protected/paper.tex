@@ -1,0 +1,278 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{SimonkingCat}
+\date{1 January 2027\\[4pt]\small AI-assisted research manuscript}
+\setlength{\emergencystretch}{2em}
+\title{Finding Polynomial Observables Protected from Unknown Inputs\\[3pt]
+\large A finite dictionary algorithm, unrestricted-degree certificates and forecast error}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a polynomial map or vector field on a compact box, with unknown
+constant parameters and arbitrary time-varying forcing. From a finite
+dictionary we recover every linear combination whose entire output
+trajectory is independent of these uncertainties. A second filter
+identifies which trajectories can be initialized exactly from a single
+imperfect measurement. Termination uses a two-copy polynomial ideal
+and yields a Lipschitz autonomous system on its image. Rank tests can
+certify the entire protected polynomial algebra without a degree cutoff.
+Two examples exhibit nonlinear coordinates hidden from a linear search,
+and an additive perturbation leads to an explicit optimal cubic predictor.
+\end{abstract}
+
+\section{Three different requirements}
+Let $X\subset\mathbb R^n$ be a rational compact box with interior.
+Consider rational polynomial dynamics
+\[
+ x^+=F(x,p,w)\qquad\text{or}\qquad \dot x=V(x,p,w).
+\]
+The parameter $p$ is chosen once and remains fixed. The input $w$ is
+arbitrary at each step, bounded and measurable in continuous time.
+Both range over independent rational compact boxes. Substitute fixed
+coordinates before computation. Assume invariance for every choice.
+For a map this can be tested by coordinate inequalities. For a flow
+one can test inward or tangent velocities on each face. Indeed, project
+a nearby point onto the box. The derivative of squared distance along
+a solution is bounded above almost everywhere by a constant times the
+squared distance, using the face inequalities and the uniform local
+Lipschitz bound. Zero distance is preserved. Compactness then gives
+global existence and uniqueness.
+
+Call a real polynomial $f$ of the state \emph{protected} if at every
+fixed exact start its entire output history is identical across all
+allowed parameters and inputs. Its value can change over time.
+Conservation additionally requires constant output in time.
+For a third question, a single initial measurement has components
+$y_i=h_i(x_0)+e_i$, $|e_i|\le d_i$. We ask whether one forecast per
+measurement and date can be exact on every compatible history.
+This requires protection plus initialization. Exact channels are rational
+affine with linear part $H$. Positive-radius channels may be arbitrary
+continuous polynomials. Every combination of admissible errors is allowed.
+
+Constrained lumping of polynomial differential equations \cite{clue}
+and polynomial invariant computation \cite{invariant} motivate the use
+of linear identities and ideal stabilization. We describe the complete
+procedure for the present quantifiers. The dictionary limits the output
+directions sought, without imposing a degree cutoff on their iterates.
+
+\section{Discovery in a finite dictionary}
+Fix nominal coefficients and forcing at the centers of their boxes.
+Write $Tf=f\circ F_0$ for a map and $Tf=\nabla f\cdot V_0$ for a
+flow. Use $T_{p,w}$ for the corresponding operation at arbitrary fixed
+values. All identities below are polynomial identities.
+\begin{theorem}\label{finite}
+Given finitely many rational polynomial features, there is a terminating
+algorithm producing a rational basis of all protected combinations in
+their real span. It can instead return all exactly initializable
+combinations. In either mode it constructs finite autonomous coordinates
+with Lipschitz dynamics on their compact image.
+\end{theorem}
+\begin{proof}
+First remove rational linear dependencies. At order $j=0,1,\ldots$
+write $f_j=T^j f$ for a candidate linear combination. Impose
+\[
+ (T_{p,w}-T)f_j=0,
+ \qquad D_v f_j=0\quad (v\text{ in a basis of }\ker H),
+ \tag{1}
+\]
+using the second constraints only in exact initialization mode.
+
+For protection it suffices for necessity to consider histories with
+constant $p,w$. Equality for all starts gives $T_{p,w}^j f=T^j f$,
+by time samples in the discrete case and successive right derivatives
+at zero in the continuous case. Applying $T_{p,w}$ to this identity
+and using order $j+1$ proves the first constraint. The interior of
+the box converts equality of polynomial functions into identity of
+coefficients. For initialization, two sufficiently close points on
+one exact sensor fiber admit the same readings on every noisy channel.
+Connecting any two points of that convex fiber by finitely many such
+steps proves constancy there of every nominal $f_j$. Differentiating
+at interior points gives the second constraints. Conversely these
+constraints imply fiber constancy by integration along segments.
+
+All constraints are homogeneous and linear in the unknown feature
+coefficients. Intersect their rational kernels successively. Whenever
+the basis changes apply the same transformation to every previous
+order. At order $j$ let $b$ be the surviving vector of polynomials,
+put $Q=(b,Tb,\ldots,T^j b)$, and form the two-copy ideal
+\[
+ I=\langle Q_i(x)-Q_i(x')\rangle_i\subset\mathbb Q[x,x'].
+\]
+Stop when every coordinate difference of $T^{j+1}b$ has zero
+remainder modulo a Gr\"obner basis of $I$. Otherwise continue to the
+next order. If no direction survives, stop with the zero space.
+The space can shrink strictly only finitely often. Keep the same
+basis when no shrinkage occurs. After the last decrease the ideals
+form an ascending chain and hence stabilize by the Hilbert basis
+theorem \cite{cox}. At stabilization the remainder test passes.
+An unchanged dictionary dimension alone would not justify stopping.
+
+For sufficiency the successful test yields a polynomial matrix $C$ with
+\[
+ (T^{j+1}b)(x)-(T^{j+1}b)(x')
+   = C(x,x')\,[Q(x)-Q(x')].
+ \tag{2}
+\]
+The final term is thus a single-valued Lipschitz function of $Q$ on
+$Q(X)$ because $C$ is bounded on $X^2$. Evaluate it using any preimage
+in $X$. The autonomous update or vector field is the shifted vector
+$(Tb,\ldots,T^j b,T^{j+1}b)$. By (1) every actual history follows it,
+using the almost-everywhere chain rule for absolutely continuous paths.
+Uniqueness follows in discrete time directly and in continuous time
+from the Lipschitz estimate. In initialization mode (1) ensures that
+compatible starts have identical $Q$. This proves sufficiency and,
+since only necessary directions were removed, completeness.
+\end{proof}
+
+The argument permits parameters to switch arbitrarily without changing
+the protected set. Necessity used constant parameters and sufficiency
+holds pointwise. This observation concerns exact protection only.
+With every channel noisy, $\ker H=\mathbb R^n$, and only constants allow
+exact initialization. Conservation can separately be tested in one
+linear calculation by imposing $T_{p,w}f=f$ for maps or $T_{p,w}f=0$
+for flows. The constructed autonomous system need not have minimal
+dimension or a polynomial expression in its own coordinates.
+
+\section{Certifying the absence of other polynomial directions}
+Suppose $q$ consists of $k$ autonomous protected coordinates and can
+be completed by $u$ to a polynomial change of variables with polynomial
+inverse. Write $a=(p,w)$.
+\begin{theorem}\label{rank}
+Either of the following tests in its respective setting suffices to
+identify the full protected polynomial algebra as $\mathbb R[q]$.
+\begin{enumerate}
+\item For a map, the Jacobian of
+$(x,a,a')\mapsto(q(F(x,a)),u(F(x,a)),u(F(x,a')))$
+has a nonzero minor of order $2n-k$.
+\item For a flow, collect the coefficients of the nonconstant
+monomials of $a$ in $Du(x)V(x,a)$ as columns. The resulting matrix
+has row rank $n-k$ over the rational function field.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $f=\psi(q,u)$ by the polynomial inverse. For the map the two
+successors agree in $q$, so protection gives $\psi(z,v)=\psi(z,v')$
+on the stated image. A nonzero polynomial minor is nonzero somewhere
+in the input interior. The image therefore contains an open set by
+the submersion theorem. The equality is a polynomial identity and
+setting $v'=0$ eliminates hidden variables.
+For the flow the uncertain coefficients of the initial derivative
+vanish. Since $\dot q$ is autonomous, $\partial_u\psi$ annihilates
+the coefficient matrix and hence vanishes identically. The reverse
+inclusion follows immediately from autonomy.
+\end{proof}
+These are sufficient certificates. Failure to find a completion or
+a full-rank minor gives no negative conclusion.
+
+\section{An autonomous coordinate discovered one step later}
+On $[-1,1]^4$ let $r=px_2+w$, $b=2x_2^2-1$ and
+\[
+ F(x)=(r,\ x_3^2-r^2,\ b+(1-b^2)h,\ (x_1+x_0^2)/2),
+ \qquad |p|,|w|,|h|\le1/4 .
+\]
+The box is invariant since $|r|\le1/2$ and $b+(1-b^2)h$ increases
+from $-1$ to $1$ on the interval. The only protected nonconstant
+linear direction up to scaling and constants is $u=x_3$. Its next
+value $v=(x_1+x_0^2)/2$ yields
+\[
+ (u^+,v^+)=(v,u^2/2).
+\]
+With $x_0,x_2$ completing the coordinates, $x_1=2v-x_0^2$.
+The paired successor Jacobian minor on columns
+$x_1,x_3,w,h,w',h'$ equals $x_3(1-b^2)^2/2$. Theorem~\ref{rank}
+gives the full algebra $\mathbb R[u,v]$. Through degree two the
+nonconstant basis is $u,v,u^2$. If only $x_3$ is observed exactly
+and other channels are noisy, $u$ passes the order-zero test yet
+fails the next one.
+
+For scalar output $u$, let every initial coordinate have error radius
+$0\le d\le1/2$. For a given observation and time the best error is
+half the compatible output diameter, attained at the midpoint.
+On $[-1,1]\times[-1/2,1]$ the autonomous map is nonexpanding in
+the maximum norm. The largest initial width in $u$ is $2d$ and the
+largest width of $x_0^2$ is $4d(1-d)$ by placing both absolute
+values at the top end of their range. The initial $v$ width is
+therefore $(2d+4d(1-d))/2$, attained jointly by independent coordinate
+choices. Initializing at both conditional interval midpoints and evolving
+the autonomous map proves that the all-time minimax radius is
+\[
+ E_*=\max\{d,(2d+4d(1-d))/4\}=\tfrac32d-d^2.
+\]
+The two initial coordinates appear as outputs at dates 0 and 1,
+giving the matching lower bound. At $d=1/16$ the radius is $23/256$.
+In fact two continuous real state coordinates are necessary then.
+Restrict to zero measurement error and $x_0=x_2=0$. On the boundary
+of the $(x_3,x_1)$ square any continuous scalar initializer agrees
+at some antipodal pair by the intermediate value theorem applied to
+its difference. Their first two outputs differ by at least one in
+maximum norm. A common initialized state would require error at least
+$1/2$. This argument assumes that all later readout passes through
+the initialized state.
+
+\section{A continuous example and the cost of leakage}
+On $[-1,1]^3$ take
+\[
+ \dot x_0=-x_0+px_2+w,\quad
+ \dot x_1=-(x_1+x_0^2/4)^3-x_0\dot x_0/2+\xi,\quad
+ \dot x_2=-x_2+(1-x_2^2)h ,
+\]
+where $|p|,|w|\le1/4$, $|h|\le1/2$ and $|\xi|\le1/512$.
+At $x_1=1$ the noncubic correction excluding $\xi$ is at most $3/4$.
+At $x_1=-1$ it is at least $-1/32$ while the cubic contributes
+at least $(3/4)^3$. Other faces are directly inward. Put
+$s=x_1+x_0^2/4$. When $\xi=0$, $\dot s=-s^3$ and hidden coordinates
+$x_0,x_2$ have coefficient minor $1-x_2^2$ for $w,h$.
+Hence all protected polynomials form $\mathbb R[s]$, excluding any
+nonconstant linear direction. When $\xi$ varies independently, the
+three coefficients of $w,\xi,h$ have determinant $1-x_2^2$.
+Taking $k=0$ in Theorem~\ref{rank} leaves only constants.
+
+For coordinate measurement radius $d=1/16$, the initial radius of
+$s$ is $E_0=d+d(1-d)/2=47/512$. If $\xi=0$ this remains an
+all-time bound by scalar contraction. A general exact result covers
+the leaky case.
+\begin{proposition}
+Suppose $\dot s=-cs-ks^3+\xi$, $c\ge0$, $k>0$, $|\xi|\le A$,
+and both constant extreme inputs are realizable from a common start.
+Let $cr_*+kr_*^3=A$, $r_*\ge0$. With one initial measurement,
+$E_*=\max(E_0,r_*)$. An optimal forecast obeys
+$\dot m=-(c+3kE_*^2)m-km^3$ from the conditional initial midpoint.
+\end{proposition}
+\begin{proof}
+Time zero forces $E_0$. Opposite constant inputs from one start
+tend to $\pm r_*$ and have a common initial reading. For the reverse
+bound put $E=\max(E_0,r_*)$. At $s=m+E$,
+$\dot s-\dot m\le A-cE-kE^3-3kEm^2\le0$.
+The other endpoint has reversed inequality. Scalar comparison preserves
+the error interval.
+\end{proof}
+At $A=1/512$ with $c=0,k=1$ this gives $E_*=1/8$ and
+$\dot m=-m^3-3m/64$.
+
+\paragraph{Replication.}
+The accompanying symbolic verifier carries out coefficient filtering
+and two-copy reductions on the displayed examples, checks the minors
+and the cubic identities, and verifies rational error witnesses.
+Its finite test limit applies to these examples only. The general
+termination theorem gives no efficient bound on intermediate degree.
+
+\begin{thebibliography}{9}
+\bibitem{clue} A. Ovchinnikov, I. P\'erez Verona, G. Pogudin and
+M. Tribastone. CLUE: Exact maximal reduction of kinetic models by constrained
+lumping of differential equations. \emph{Bioinformatics}
+(2021), doi:10.1093/bioinformatics/btab223.
+\bibitem{invariant} M. Boreale. Algebra, coalgebra, and minimization in
+polynomial differential equations. \emph{Logical Methods in Computer Science}
+15 (2019).
+\bibitem{cox} D. A. Cox, J. Little and D. O'Shea.
+\emph{Ideals, Varieties, and Algorithms}. Fourth edition, Springer, 2015.
+\end{thebibliography}
+\end{document}

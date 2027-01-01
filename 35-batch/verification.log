@@ -1,0 +1,13 @@
+0 leaves 524288 measured 66245 full 13
+gap 0 masks 7752 min 454 max 884
+1 leaves 1048576 measured 124578 full 56
+gap 1 masks 7752 min 466 max 884
+gap 2 masks 7752 min 344 max 876
+2 leaves 1048576 measured 132342 full 111
+3 leaves 2097152 measured 257836 full 173
+sent by observed ones 1 23 200 1052 2411 5271 9843 17121 29939 36327 60221 56565 91691 72207 102658 65002 67189 34885 21269 6881 1771 253 23 1
+prefixes 1048576 survivorLeaves 682804
+decay 5499771874 margin 2213735
+survive 9583291364 margin 4085733225
+11-bit upper 5443426123 target 5497558139 necessary rows 2119
+PASS fixed batch, minimum 12 bits

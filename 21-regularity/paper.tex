@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{Continuity, Differentiability and the Dimension of Exact Prediction for Power Observations}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the minimum number of real coordinates for exact
+prediction in a polynomial shift system with one signed scale
+parameter. For odd powers the generic differential rank is achievable
+by continuous encoders, and by polynomial encoders with locally
+Lipschitz dynamics and readout. Requiring both a locally Lipschitz
+encoder and differentiable joint decoding costs one more coordinate.
+For even powers we give a monomial criterion for the extra coordinate
+to be necessary under continuity alone. The lower bounds concern
+initial messages and use only finitely many outputs.
+\end{abstract}
+
+\section{Exact prediction from an initial message}
+For a specified list of readings $Y$ on $\mathbb R^r\times\mathbb R$,
+an exact encoder $B$ into $\mathbb R^d$ satisfies
+\[
+ B(x,z)=B(x',z')\ \Longrightarrow\ Y(x,z)=Y(x',z').
+\]
+This is equivalent to existence of a decoder on the image. We require
+$B$ continuous throughout. Extra smoothness conditions will be stated
+explicitly. For a dynamics $F$ with readout $g$, a state realization
+also provides maps $G,R$ satisfying $B\circ F=G\circ B$, $g=R\circ B$.
+These identities recover all readings by iteration. The cost $d$ counts
+real coordinates with unlimited precision. No compact domain or
+boundedness of orbits is assumed.
+
+We use Brouwer's invariance of domain \cite{hatcher} and standard
+properties of Brouwer degree \cite{degree}. A continuous injection
+from a nonempty open subset of $\mathbb R^r$ into $\mathbb R^d$
+requires $d\ge r$, since otherwise appending zero coordinates would
+produce an injection into $\mathbb R^r$ with image of empty interior.
+
+\begin{lemma}[A common central code]\label{center}
+Let $p\ge2$ be an integer. Suppose equal messages imply equality of
+$w=(zx_i^p)_{0\le i<r}$. Then $d\ge r$. At $d=r$,
+\[
+ B(x,0)=B(0,1)=B(0,-1)=c,\qquad
+ B(\lambda x,z/\lambda^p)=B(x,z)\quad(\lambda>0).
+\]
+\end{lemma}
+\begin{proof}
+On an open orthant at $z=1$, $w$ is injective, proving the dimension
+bound. Assume $d=r$. Fix a sign $s$ and an open orthant $U$.
+For $a>0$, $K_a(u)=B(u/a,s a^p)$ on $U$ is a continuous injection
+with open image. For fixed $u$ and $b$ close enough to $a$,
+$K_b(u)=K_a(v)$ for some $v\in U$. Equality of $w$ forces $v=u$.
+Thus $K_a(u)$ is locally constant in $a$ and constant by connectedness.
+Continuity extends this conclusion to the coordinate planes.
+It gives scaling invariance away from $z=0$ and hence everywhere.
+Substitute $u=ax$ and let $a\downarrow0$ in $K_a(u)=K_1(u)$ to
+obtain the common center on both signs.
+\end{proof}
+
+\section{Odd powers and the cost of differentiable decoding}
+
+Fix $r\ge2$ and odd $p\ge3$. Consider the polynomial dynamics
+\[
+ z^+=z,\qquad x_i^+=x_{i+1}\ (0\le i<r-1),\qquad
+ x_{r-1}^+=x_0+x_1+zx_0^{p+1},\qquad g=zx_0^p .
+\]
+Let $Y$ denote the readings at times $0,\ldots,r$.
+
+\begin{theorem}\label{odd}
+The minimum dimension for continuous full-future encoding is $r$.
+It is attained both with polynomial update and readout, and with a
+polynomial encoder and locally Lipschitz update and readout.
+If the encoder is locally Lipschitz and the joint decoder of $Y$
+is differentiable at the common center in dimension $r$, dimension
+$r$ is impossible. Thus the minimum with all maps $C^1$, or with all
+maps polynomial, is $r+1$.
+\end{theorem}
+
+\begin{proof}
+Write $a=\operatorname{sgn}(z)|z|^{1/p}$ and $u=ax$. Then
+\[
+ u^+=P(u)=(u_1,\ldots,u_{r-1},u_0+u_1+u_0^{p+1}),\qquad g=u_0^p.
+\]
+The first $r$ observations are $w=(u_i^p)_i$, which determine $u$
+by real roots. This gives the first realization and the lower bound
+by Lemma~\ref{center}. The generic rank of the full sequence is $r$.
+Indeed the initial minor in the $x$ variables is
+$p^rz^r\prod_i x_i^{p-1}$ and all later readings factor smoothly
+through $u$ for $z\ne0$, so larger polynomial minors vanish identically.
+
+In fact every continuous exact $r$-coordinate encoder factors through
+$u$. For $a\ne0$ put $B_a(u)=B(u/a,a^p)$. By scaling, only the sign
+of $a$ matters. The images of $B_1$ and $B_{-1}$ are open by
+injectivity. Their coincidence set in the $u$ domain contains zero
+and is closed. It is also open, since near coincidence $B_{-1}(v)$
+lies in the image of $B_1$ and equality of $w$ forces its preimage
+to be $v$. Connectedness identifies the two branches, and the
+central layer is covered by Lemma~\ref{center}.
+
+Now consider
+\[
+ Y(x,z)=\big((zx_i^p)_{i=0}^{r-1},\ z(x_0+x_1+zx_0^{p+1})^p\big),
+ \qquad q(x)=\partial_zY(x,0)=\big((x_i^p)_i,(x_0+x_1)^p\big).
+\]
+The vectors $q(e_i)$ have independent first $r$ components, while
+$q(e_0+e_1)-q(e_0)-q(e_1)$ has only its last component nonzero,
+equal to $2^p-2$. Hence these derivatives span $\mathbb R^{r+1}$.
+Suppose $Y=D\circ B$ in dimension $r$ with the stated regularity.
+Project orthogonally by $\pi$ onto the complement of
+$\operatorname{im} D'(c)$. For fixed $x$ the increment
+$\Delta=B(x,z)-c$ is $O_x(|z|)$ and $D(c)=0$. Differentiability gives
+$\pi Y=o_x(|z|)$. This implies $\pi q(x)=0$ for every $x$, contradicting
+the span. For $C^1$ dynamics the joint decoder is
+$(R,R\circ G,\ldots,R\circ G^r)$ and full storage gives the
+$r+1$ upper bound. Storing $w$ alone suffices for the first $r$
+readings, so the extra reading matters.
+
+For the remaining realization let
+$H_s(v)=\|v\|_2^{s-1}v$ for $v\ne0$, with $H_s(0)=0$ and $s>0$.
+Its inverse is $H_{1/s}$. Use
+\[
+ B=H_p(u)=z\Big(\sum_i x_i^2\Big)^{(p-1)/2}x,\quad
+ G=H_p\circ P\circ H_{1/p},\quad R(w)=((H_{1/p}(w))_0)^p.
+\]
+Here $w$ is the argument of $R$. The encoder is polynomial.
+Write $P=L+N$ with $L$ linear and $N$ homogeneous of degree $p+1$.
+For $t>0$ and a unit vector $\theta$,
+\[
+ R(t\theta)=t\theta_0^p,\qquad
+ G(t\theta)=tH_p(L\theta+tN(\theta)).
+\]
+Since $H_p$ is polynomial, the factors multiplying $t$ have bounded
+first derivatives for $0\le t\le1$ on the unit sphere. The factor $t$
+cancels the angular derivative's $1/t$ in Cartesian coordinates.
+Derivatives are therefore bounded on the punctured unit ball.
+Integrate on segments, splitting at zero if needed and using
+continuity there. Both maps are locally Lipschitz, as required.
+\end{proof}
+
+\paragraph{Two consequences at the center.}
+For a locally $\alpha$-H\"older encoder and a $C^{1,\beta}$ joint
+decoder near $c$, $0<\alpha,\beta\le1$, integration of the derivative
+along the increment yields
+$\|\pi Y\|=O_x(|z|^{\alpha(1+\beta)})$. The same span argument
+requires $\alpha(1+\beta)\le1$ in dimension $r$. This is a necessary
+condition.
+
+Further, no polynomial exact $r$-coordinate encoder admits a
+differentiable local right inverse at $c$. By scaling, each
+nonconstant monomial $x^\nu z^j$ has $|\nu|=pj$ with $j\ge1$.
+A preimage of $c$ must have $z=0$ or $x=0$ by $w=0$. On the former
+set the $x$ derivatives vanish and on the latter all derivatives
+vanish. The rank is at most one, contradicting the chain rule for
+a right inverse when $r\ge2$.
+
+\section{Even powers and a sign criterion}
+
+Let $p\ge2$ be even. Let $Y$ be any finite list of polynomials
+invariant under $(x,z)\mapsto(\lambda x,z/\lambda^p)$ for all
+$\lambda>0$. Assume $Y$ determines $w=(zx_i^p)_i$. The following
+criterion concerns initial messages. It makes no requirement of a
+state update.
+
+\begin{theorem}
+For $r\ge1$ the minimum continuous encoding dimension is $r+1$
+if every variable $x_i$ has odd exponent in some nonzero monomial
+of some component of $Y$. Otherwise the minimum is $r$.
+\end{theorem}
+\begin{proof}
+Every monomial satisfies $|\nu|=pj$, so for fixed $\nu$ the
+$z$-exponent is unique. Consequently testing each coordinate flip
+at $z=1$ suffices for the entire space.
+
+Suppose first that $x_i$ occurs only to even powers. Write
+$u=|z|^{1/p}x$, let $v$ omit coordinate $i$, and use the code
+\[
+ (b,v)=\big(\operatorname{sgn}(z)(|u_i|+\|v\|_\infty),v\big),
+\]
+taking the empty norm to be zero. It is continuous even at $z=0$.
+To decode, clamp the supplied tail to $[-|b|,|b|]$ componentwise.
+Use this clamped $v$, insert $|b|-\|v\|_\infty$ in slot $i$, and
+evaluate $Y$ with scale $\operatorname{sgn}(b)$. Invariance and
+flip symmetry give exact recovery. At $b=0$ all nonconstant terms
+tend to zero because the clamped coordinates do, giving a continuous
+decoder everywhere. Lemma~\ref{center} supplies the lower bound.
+
+Now assume every flip changes some component and suppose an exact
+$r$-dimensional encoder exists. Put $f(x)=B(x,1)$. Equal values of
+$f$ determine every $|x_i|$, hence its fibers are finite.
+For two orthants differing in one sign, compare $f$ at identical
+positive magnitudes. The set of magnitudes giving equality is closed
+relative to the positive orthant. It is also open by invariance of
+domain on each orthant and uniqueness of the recovered magnitudes.
+Any equality would thus force equality throughout the orthant,
+a polynomial flip identity for $Y(x,1)$ on an open set. This is
+excluded. It follows that $f$ is locally injective wherever at most
+one coordinate vanishes, since one can fix the signs of the others.
+
+We give the argument that $f$ is open even at the remaining points.
+At $b$ choose a ball $U$ centered there, with closure inside a
+prescribed neighborhood and $f(b)\notin f(\partial U)$, possible
+by finiteness of the fiber. A small ball $D$ about $f(b)$ avoids
+the compact boundary image. Delete from $U$ the finite union of
+coordinate subspaces with at least two zero coordinates. The remainder
+is connected. Join any two of its points by segments to an intermediate
+point chosen outside the affine spans of each endpoint with each
+deleted subspace. These are finitely many proper affine subspaces.
+
+On this connected remainder, $f$ is a local homeomorphism and
+has constant local orientation. Choose $x$ close to $b$ with all
+coordinates nonzero and $f(x)\in D$. All preimages of $f(x)$ in
+$U$ have nonzero coordinates. Brouwer degree on $U$ at $f(x)$
+is a sum of finitely many local degrees of identical sign, hence
+nonzero. The degree is constant on $D$, so $D\subset f(U)$
+\cite[Appendix B]{degree}. This proves openness.
+
+In particular $f$ covers a neighborhood of the common center.
+Values $B(y,-1)$ with $y\ne0$ tend to that center as $y\to0$.
+Their $w$ has a negative entry and cannot occur on the positive
+side. This contradiction proves the lower bound. Keeping $(x,z)$
+attains it.
+\end{proof}
+
+\paragraph{A scalar example.}
+Take $(x,y,z)^+=(y,Ax+By+Czx^{p+1},z)$ and $g=zx^p$ with $AB\ne0$.
+The third reading $z(Ax+By+Czx^{p+1})^p$ contains
+$pA^{p-1}Bzx^{p-1}y$, so for even $p$ both flips matter.
+The first three outputs force three continuous coordinates.
+All future outputs have generic differential rank two since the
+first two already attain it and the common scaling symmetry
+annihilates the direction $(x,y,-pz)$. On $z\ge0$ the root state
+$z^{1/p}(x,y)$ gives two continuous coordinates, with the same
+substitution as in the odd case. The two signs and the zero layer
+are essential to the full-space result.
+
+\paragraph{Verification.}
+The script checks the shift identities, derivative span, radial
+encoding and even-power monomial test symbolically in finite examples.
+The topological arguments above apply to all stated dimensions.
+
+\begin{thebibliography}{9}
+\bibitem{hatcher} A. Hatcher, \emph{Algebraic Topology},
+Cambridge University Press, 2002.
+\bibitem{degree} J.-D. Boissonnat, R. Dyer, A. Ghosh and
+M. Wintraecken, Local criteria for triangulating general manifolds,
+\emph{Discrete \& Computational Geometry} 69 (2023), 156--191,
+\href{https://doi.org/10.1007/s00454-022-00431-7}{doi:10.1007/s00454-022-00431-7}.
+\end{thebibliography}
+\end{document}

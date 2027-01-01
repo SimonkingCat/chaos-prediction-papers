@@ -1,0 +1,11 @@
+lag 0 states below bound 8 optimum inf
+lag 1 states below bound 44 optimum inf
+lag 2 states below bound 935 optimum 59
+lag 3 states below bound 3510 optimum 61
+lag 4 states below bound 14748 optimum 71
+lag 5 states below bound 61333 optimum 81
+lag 6 states below bound 253472 optimum 91
+lag 7 states below bound 1037942 optimum 101
+classes 1 [78, 100, 103]
+classes 8 [78, 130]
+PASS scalar OFF peaks for Q and h: 37 (<=2 failures), 127 (all subsets); lower-bound DFS nodes 2238 24852

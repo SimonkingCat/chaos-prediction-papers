@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,pdfauthor={SimonkingCat}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\raggedbottom
+\begin{document}
+\title{Infinitely Many Constant Rates for a Translated Chebyshev Orbit}
+\maketitle
+\begin{abstract}
+We study a static offset added to an orbit of $8x^4-8x^2+1$. Near uniform error $1/2$ we exhibit infinitely many open intervals of constant asymptotic communication rate. On each interval the unrestricted encoder and an encoder constrained to product sets have the same rate. The excess above one bit per step is of square-root order and admits a continuum of normalized limit points. The proof pairs inverse-branch separation with a forward itinerary constraint.
+\end{abstract}
+\section{The cost per time step}
+Let $P(x)=8x^4-8x^2+1$ and $u,z\in[-1,1]$ vary independently. For $T$ coordinates $u+P^j(z)$, $0\le j<T$, an encoder knowing both inputs sends one table index. Every coordinate must be recovered with absolute error at most $\varepsilon$. Write $M(T,\varepsilon)$ for the minimum rows. In $M_\times$ each row must cover a product $U\times Z$ and these products must cover the input square. Different rows may overlap.
+
+Write $h,h_\times$ for the limits of $T^{-1}\log_2 M,T^{-1}\log_2 M_\times$ at fixed $\varepsilon>0$. They exist by subadditivity. Indeed, two codebooks can be concatenated by intersecting a first input set with the pullback of a second by $(u,z)\mapsto (u,P^T(z))$. This preserves product form, and a one-coordinate cover is finite by binning both inputs. Dividing a long record into fixed blocks and one remainder gives convergence to the infimum. Rounding up the bit count does not affect either limit.
+
+\begin{theorem}
+For $p\ge1$ define
+\[
+ v=\frac{\pi}{4^{p+1}},\quad s=\frac{\pi}{2(4^p+1)},\quad
+ A_p=1-\cos v+\sin v,\quad B_p=\sin s .
+\]
+Let $\lambda_p$ be the unique solution in $(2,3)$ of
+$\lambda_p^p(\lambda_p-2)=1$. If $A_p<\delta=1-2\varepsilon<B_p$, then
+\[
+                 h(\varepsilon)=h_\times(\varepsilon)=\log_2\lambda_p .
+\]
+\end{theorem}
+These are sufficient intervals. Indeed $8v/5\le s<2v$, $v\le\pi/16$, $s\le\pi/10$, so $A_p\le v+v^2/2<s(1-s^2/6)\le B_p$. The intervals are disjoint as $B_{p+1}<v/2<\sin v$. The root is unique by strict increase of the polynomial on $(2,3)$, and decreases with $p$.
+
+\section{Packing by backwards choices}
+Write a successor as $y=\cos\theta$, $0\le\theta\le\pi$. At each backwards step choose either $\pm\cos(\theta/4)$. These are separated by at least $\sqrt2$. Once the previous $p$ backward choices were all positive outer choices, $\theta\le\pi/4^p$ and a third legal choice is $-\sin(\theta/4)$. Its distance to either outer choice is at least $\cos v-\sin v=1-A_p>2\varepsilon$. These are genuine predecessors by the cosine identity. Start from one terminal point, take $T$ backward steps, and fix $u=0$. Two different paths first diverge in reverse order at choices with the same successor, hence cannot share a row.
+
+The number $F_k$ of length-$k$ backward words with no initial history satisfies
+\[
+ F_k=2^k\ (0\le k\le p),\qquad
+ F_k=2F_{k-1}+F_{k-p-1}\ (k>p).
+\]
+The last choice is outer or completes the suffix of $p$ positive outer choices followed by the third branch. Therefore $M(T,\varepsilon)\ge F_T$.
+
+\section{Covering by forward labels}
+Choose $\delta<\eta<B_p$. Use the three intervals $[-1,-\eta]$, $(-\eta,\eta)$ and $[\eta,1]$. A middle value forces the next $p$ positions, whenever present, into the positive outer interval. In fact
+\[
+ P^j(x)=\cos(4^j\arcsin x)>\eta
+ \quad(|x|<\eta,\ 1\le j\le p)
+\]
+since $4^p\arcsin\eta<\pi/2-\arcsin\eta$. Take offset bins of width at most
+$b=\min(\eta-\delta,1-\delta-2\eta)>0$, which is possible since $B_p\le\sin(\pi/10)<1/3$. A bin times a set of starting points with the same label sequence is a product. Its coordinate ranges have widths at most $2\varepsilon$. Take their midpoints.
+
+Counting all words allowed by the forced run yields $H_0=1$, $H_k=2H_{k-1}+1$ for $1\le k\le p$ and $H_k=2H_{k-1}+H_{k-p-1}$ for $k>p$, by the first symbol. This gives
+\[
+ F_T\le M(T,\varepsilon)\le M_\times(T,\varepsilon)
+ \le\lceil 2/b\rceil H_T.
+\]
+The recurrence is shared by $\lambda_p^k$. Comparing the first $p+1$ terms and inducting shows that both sequences are bounded above and below by positive multiples of $\lambda_p^k$. This proves the theorem.
+
+\section{Approaching one half}
+We have $4^p A_p\to\pi/4$ and $4^p B_p\to\pi/2$. Also
+$0<\lambda_p-2=\lambda_p^{-p}\le2^{-p}$, so
+$2^p(\lambda_p-2)=(2/\lambda_p)^p\to1$. Hence
+$2^p(\log_2\lambda_p-1)\to1/(2\ln 2)$. Fix $\pi/4<c<\pi/2$, and put $\delta_p=c4^{-p}$, $\varepsilon_p=(1-\delta_p)/2$. For either rate $h_*$, eventually the theorem applies, yielding
+\[
+ \lim_{p\to\infty}\frac{h_*(\varepsilon_p)-1}{\sqrt{\delta_p}}
+ =\frac{1}{2\sqrt c\ln2}.
+\]
+By diagonalization the limit set contains
+$[1/(\sqrt{2\pi}\ln2),1/(\sqrt\pi\ln2)]$. Monotonicity between consecutive $\delta_p$ gives an excess of order $\sqrt{\delta}$ throughout a left neighborhood of $1/2$. At $1/2$ itself the outer choices give the lower rate one, while monotonicity gives the upper rate one. The grid prefactor can diverge with precision. These limits alone do not determine a finite block cost when precision varies with $T$.
+
+\section{Numerical example and provenance}
+For $p=2$ the certified interval contains $0.455$. Its endpoints are approximately $0.45386582026$ and $0.47486389094$, and the rate is approximately $1.14115117657$ bits per coordinate. The accompanying rational check bounds both endpoints, the root and its logarithm, and enumerates the two word languages for small lengths. This manuscript presents the project's earlier fixed-precision calculation. The distinct question of a growing block at exactly one half is treated in the companion manuscript on the quadratic offset penalty.
+\end{document}

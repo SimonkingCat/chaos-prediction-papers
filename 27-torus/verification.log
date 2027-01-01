@@ -1,0 +1,7 @@
+H = 100 dimension = 2 exact bits at p=7 = 155
+H = 100 dimension = 1 exact bits at p=7 = 241
+H = 100 dimension = 3 exact bits at p=7 = 397
+H = 1000 dimension = 2 exact bits at p=7 = 1405
+H = 1000 dimension = 1 exact bits at p=7 = 2331
+H = 1000 dimension = 3 exact bits at p=7 = 3736
+Factor, separation, doubling constants and unit Jordan minor checks passed

@@ -1,0 +1,4 @@
+left in 0.45386582026 + (0,1e-11)
+right in 0.47486389093 + (0,1e-11)
+rate in 1.14115117657 + (0,1e-11)
+PASS backward and forward counts, lengths 0..9

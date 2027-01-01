@@ -1,0 +1,266 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{SimonkingCat}
+\date{1 January 2027\\[4pt]\small AI-assisted research manuscript}
+\setlength{\emergencystretch}{2em}
+\title{Sharp Interval Forecasts for Coupled Feedback Systems\\[3pt]
+\large Signed walks, shared inputs and a two-population transition}
+\begin{document}
+\maketitle
+\begin{abstract}
+Interval propagation can overestimate forecast error when a physical
+input occurs repeatedly. For strictly coordinate-monotone gates we
+characterize attainable endpoints by signed paths from the same source.
+A finite product graph checks every future date. On $n$ state vertices
+the first failure, if any, occurs by $n(n-1)+1$, and examples require
+$(n-1)^2+1$ updates. In a coupled nonlinear system we certify a critical
+disturbance within $2\cdot10^{-17}$, prove logarithmic delays on its
+two sides and show how sign dependence changes reversal risk.
+\end{abstract}
+
+\section{Which endpoints have a common history?}
+Interval analysis \cite{moore} tracks a range for each intermediate
+quantity. If a variable feeds two gates, independent endpoint choices
+may describe no input at all. Consider a finite directed acyclic
+calculation. Each gate is strictly increasing or strictly decreasing
+in each effective argument on its entire input box. Label each incoming
+edge by that sign. Positive and negative signs act multiplicatively.
+Each distinct physical leaf has attainable lower and upper values,
+and choices of different leaves can be combined freely. A repeated
+occurrence of a leaf always denotes the same value. For dynamics,
+different dates of an unrestricted drive are different leaves.
+
+Natural interval propagation substitutes opposite endpoints at negative
+edges and like endpoints at positive edges. It encloses every possible
+value by induction. We call an endpoint sharp if it is attained.
+\begin{theorem}\label{signed}
+Both endpoints of a given output are sharp if and only if every
+nonconstant leaf has the same sign product on all its paths to the
+output. If either endpoint is sharp both are. For simultaneous specified
+endpoints at several outputs, propagate their required signs backward.
+A common history exists exactly when no nonconstant leaf receives
+opposite requirements.
+\end{theorem}
+\begin{proof}
+Unfold the calculation into a tree, retaining physical leaf names.
+Strict coordinate monotonicity forces each occurrence of an input
+to its prescribed endpoint whenever the parent reaches its endpoint.
+Conversely these input choices suffice. Iterating the equivalence
+reaches the leaves. Requirements on a fixed leaf can all be met
+precisely when consistent or when that leaf is constant. Flipping
+the root requirement flips all signs and preserves every conflict.
+The argument also applies to a forest of specified roots.
+\end{proof}
+If the only permitted subdivision fixes some original variables and
+leaves the other domains unchanged, all conflicted leaves must be
+fixed, and fixing exactly those suffices. This counts variables in
+that subdivision method. It makes no complexity claim for other
+representations. Strictness matters when a gate can saturate.
+
+For a scalar range with true extrema $L,U$, the forecasts within
+absolute tolerance $\epsilon$ of every possibility form
+$[U-\epsilon,L+\epsilon]$. The minimax error is $(U-L)/2$.
+With compact inputs and continuous gates, failure of the criterion
+makes the corresponding interval strictly too wide. For instance
+$(x',y')=((x+y)/2,-(x+y)/2)$ on the initial square $[-1,1]^2$
+is identically zero after two steps, while both propagated widths
+remain two forever.
+
+\section{A finite test for all dates}
+Assume a fixed signed graph on $n$ state coordinates, with $r$ extra
+input sources having no incoming edges. Every initial state coordinate
+and each dated external source is nonconstant. Start at every
+$(v,v,+1)$ and move by
+\[
+ (i,j,s)\longrightarrow (a,b,spq)
+ \quad\text{when }i\xrightarrow{p}a,\ j\xrightarrow{q}b .
+\]
+\begin{theorem}
+For any coordinate $k$, the distance to $(k,k,-1)$ is its first
+nonsharp date, infinite when unreachable. The earliest nonsharp date
+over all coordinates is at most $n(n-1)+1$ if finite.
+\end{theorem}
+\begin{proof}
+A walk in the product is precisely a pair of same-length walks from
+one source, carrying their relative sign. An external source first
+used at a later date can be translated back to date zero without
+changing its paths. Theorem~\ref{signed} gives the distance assertion.
+A shortest walk to any negative diagonal cannot contain an intermediate
+positive diagonal, since we could restart there. An intermediate
+negative diagonal is already a failure. A repeated unordered pair
+with the same relative sign would allow deleting the intervening
+segment, swapping the suffix paths if necessary. There are only
+$2\binom n2$ intermediate possibilities.
+\end{proof}
+A breadth-first search uses at most $2n^2+r$ vertices. With $e$ edges
+there are at most $2e^2$ paired edge choices. Recording predecessors
+gives conflicting walks. If none exist the reached set itself certifies
+closure and avoidance of every negative diagonal.
+
+For $n\ge3$ use the cycle $0\to1\to\cdots\to n-1\to0$ with the
+additional edge $0\to2$. Only the edge returning to zero is negative.
+A shortest conflicting pair must start at the sole fork 0 and end at
+the sole merge 2, since common first or last edges can be stripped.
+Append $n-2$ steps to return to zero. Both closed walks concatenate
+negative circuits of lengths $n$ and $n-1$. Opposite signs require
+different circuit counts. If the smaller count is $k$, equal length
+forces $kn\ge(k+1)(n-1)$, hence $k\ge n-1$ and common length at
+least $n(n-1)$. Taking $n-1$ long and $n$ short circuits achieves
+equality. Deleting the common return gives first failure
+$(n-1)^2+1$. This is a quadratic order result.
+
+\section{A two-population model}
+Consider coordinatewise hyperbolic tangent with
+\[
+ \binom{x'}{y'}=\tanh\left(A\binom{x}{y}+\binom{u}{v}\right),
+ \quad A=\begin{pmatrix}1.2&0.5\\0.3&1\end{pmatrix},\quad
+ (x_0,y_0)\in[0.006,0.016]\times[0.014,0.024].
+\]
+Let $m=(x+y)/2$, $d=(x-y)/2$, and $u,v\in\{-h,h\}$ with
+$0\le h\le0.006$. In the synchronized model $u=v$. In the unrestricted
+model both signs are freely chosen. In either case the lower corner
+$L$ with perpetual double minus and upper corner $U$ with perpetual
+double plus attain the two mean endpoints at every date.
+For opposite forcing $u=-v$ the shared input already conflicts at the
+first mean readout.
+
+For any common strictly increasing odd response $f$,
+$\operatorname{sgn}(f(p)+f(q))=\operatorname{sgn}(p+q)$ by comparison
+with $f(-q)$. Thus $\operatorname{sgn}m'=\operatorname{sgn}(1.5m+(u+v)/2)$.
+Opposite forcing preserves the sign exactly. Equal positive column sums
+are necessary for a general two-by-two matrix to preserve every positive
+mean under zero net input. The basis vectors force positive column sums
+$a,b$. If $a>b$, the vector $(-b/a,1)$ contradicts strict preservation,
+and the other case is symmetric. For three arbitrary preactivations,
+preserving zero sums forces $f(0)=0$, oddness and additivity by taking
+$(p,q,-p-q)$. Monotonicity then forces linearity. For example a matrix
+with every entry $1/2$, all initial coordinates $10^{-9}$, and drive
+$(0.006,-0.003,-0.003)$ gives a tanh mean below $-1.64\cdot10^{-8}$.
+
+\section{A collective threshold and its delay}
+Let $R$ be the first date from which mean forecasts chosen at date
+zero (one number per date) can guarantee error at most $0.01$ forever.
+Let $T$ be the earliest possible negative mean. Missing dates are infinite.
+The following result concerns synchronized and unrestricted inputs.
+\begin{theorem}\label{tc}
+There is a unique $h_c$ with
+\[
+ 0.00499956840956148<h_c<0.00499956840956150 .
+\]
+Below $h_c$, $R$ is finite and $T$ is infinite. Above it $T$ is finite
+and $R$ infinite. At equality both are infinite. For a number
+$\lambda>1$ specified below, both $R(h_c-\delta)$ and $T(h_c+\delta)$
+equal $\log(1/\delta)/\log\lambda+O(1)$ as $\delta\downarrow0$.
+\end{theorem}
+\begin{proof}
+Use $F_h(z)=\tanh(Az-h\mathbf1)$ and set $H=0.006$,
+$r=0.0121$, $D=0.04$, $B=(0.88,0.75)$, $C=(0.9018,0.7871)$.
+The accompanying integer checks establish
+\[
+ F_H(B)\ge B,\quad F_{-H}(C)\le C,\quad
+ m(C)-m(F_H^2(B))<0.02,\qquad F_0^{34}(U)\ge B .
+\]
+All paths stay within $[-C,C]$. Any state with $m\ge r$ and
+$\min(x,y)\ge r-D$ dominates a point on $m=r, |d|\le D$.
+For each of 800 consecutive subintervals $[a,a+10^{-4}]$ of
+$[-D,D]$, the verifier checks that its coordinatewise lower corner
+$(r+a,r-a-10^{-4})$ maps under $F_H^{40}$ above $B$.
+Consequently such a state guarantees permanent mean accuracy within
+42 additional updates. Its mean also stays positive during the approach.
+Indeed the lower image of the segment has preactivation mean
+$z=1.5r-H=0.01215$ and half-difference $|w|\le0.03042$.
+The mean response is at least $z(1-(z+|w|)^2)>r$ by integrating
+$\tanh'$ from the symmetric pair, and the half-difference is at most
+$|w|<D$. This proves invariance of the upward closure.
+
+For the lower orbit as long as $0\le m\le r$, the next half-difference
+satisfies $|d'|\le0.2r+0.7|d|<0.01$ if $|d|\le0.01$, true initially.
+An upward exit therefore reaches the safe region. A downward exit
+remains negative under double minus. Both strict exit events are open
+in the parameter and ordered in opposite directions. At the displayed
+bracket endpoints direct lower-orbit enclosure gives upward exit on
+step 80 and downward exit on step 84 respectively. By connectedness
+at least one parameter remains central forever. Two such parameters
+$h_1<h_2$ would give ordered paths with mean separation growing by
+at least $0.998(1.5\Delta m+h_2-h_1)$ each step, impossible. Indeed
+central preactivations have absolute values below $0.04$, so the
+derivative is at least $0.998$. The upper path exceeds $B$ by step
+34. The stated classification follows.
+
+Write $z_t^*$ for the critical lower orbit. Its successive increments
+cannot be nonzero and coordinatewise ordered, by the same expansion.
+Thus $|\Delta m|\le|\Delta d|$. Applying the two tanh secant slopes
+$s_1,s_2\in[0.998,1]$ gives
+\[
+ |\Delta d'|\le0.75|s_1-s_2||\Delta m|
+ +\tfrac12(s_1+s_2)|0.2\Delta m+0.7\Delta d|
+ \le0.902|\Delta d|.
+\]
+Hence $z_t^*$ converges exponentially to a fixed point $z_*$.
+The positive matrix $M=\operatorname{diag}(1-z_{*,i}^2)A$ has a
+positive left eigenvector $v$ for its larger eigenvalue $\lambda$,
+which is at least $1.497$ by the column sums.
+
+Let $N$ be the first central exit for $h_c\pm\delta$, and $e_t$ the
+nonnegative ordered difference between that path and the critical one.
+The critical mean lies strictly between $0.009$ and $0.011$.
+At or below the lower value the mean drops uniformly, since for
+nonnegative preactivation mean $z$ the mean response is at most $z$
+by oddness and decreasing derivative in absolute argument. For negative
+$z$ it exits. At or above $0.011$ the bound $0.998z$ forces upward drift.
+Thus $N\to\infty$ and the mean separation at $N$ is bounded away from
+zero. Expansion up to exit implies $\sum_{t<N}(\|e_t\|+\delta)=O(1)$
+by backward geometric summation.
+
+Set $s_t=v^\top e_t$ and $\beta=v^\top(1-z_{*,i}^2)_i>0$.
+Lipschitz continuity of the derivative and exponential convergence give
+\[
+ s_{t+1}=\lambda s_t+\beta\delta+
+ O((0.902^t+s_t+\delta)(s_t+\delta)).
+\]
+For $q_t=s_t+\beta\delta/(\lambda-1)$ the ratios $q_{t+1}/q_t$
+are bounded above and away from zero by expansion and bounded derivatives.
+Taking logarithms and summing the errors gives
+$N\log\lambda=\log(q_N/q_0)+O(1)=\log(1/\delta)+O(1)$.
+On the high side $T=N$. On the low side date $N-1$ still fails
+and $N\le R\le N+42$.
+\end{proof}
+
+\begin{corollary}
+Suppose sign pairs are independent across dates, identically distributed,
+with double-minus probability $p\in(0,1)$. For $h=h_c+\delta$, the worst
+probability of ever being negative is
+$\Theta(\delta^{-\log p/\log\lambda})$.
+\end{corollary}
+\begin{proof}
+Start at $L$ by monotonicity. Let $K$ be the first double-minus orbit
+date below $0.0085$. Subsequent nonnegative means drop by at least
+$h-0.0085/2$ or cross zero, so $T-K=O(1)$. Before $K$ any other sign
+pair gives preactivation mean at least $0.01275$ and half-difference
+at most $0.01542$, forcing entry into the safe region by the preceding
+derivative estimate. The probability lies between $p^T$ and $p^K$.
+\end{proof}
+
+\paragraph{Verification and limits.}
+The verifier uses scale $10^{36}$ and a degree-68 exponential series
+for $0\le v\le4$. Directed Horner floors lose at most $e^4<55$
+units. The tail is at most $2\cdot4^{69}/69!$ below one unit.
+Adding 64 units yields an upper enclosure before applying the monotone
+fraction for $\tanh(v/2)$ and oddness. The program also compares the
+path test with exact linear images for all $3^9$ signed three-state
+matrices. These calculations support the specified dynamical example.
+Correlated restrictions across dates invalidate the independent-leaf
+hypothesis, and a failed interval test by itself gives no true recovery date.
+
+\begin{thebibliography}{9}
+\bibitem{moore} R. E. Moore. \emph{Interval Analysis}. Prentice-Hall, 1966.
+\end{thebibliography}
+\end{document}

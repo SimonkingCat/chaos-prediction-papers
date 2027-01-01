@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,pdfauthor={SimonkingCat}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\raggedbottom
+\begin{document}
+\title{When Revealing the Fastest Local Direction Saves No Forecast Bits}
+\maketitle
+\begin{abstract}
+We give exact message lengths for an interacting polynomial map on a cube. The fastest expanding direction at a fixed point is locally identifiable, yet revealing its initial value saves no bits on an explicit interval of tolerances. On an invariant line at higher precision the same variable alone forces at least one bit per report. A fixed-point argument enforces the shared feedback equation in every separating trajectory.
+\end{abstract}
+\section{Dynamics and result}
+Let $r\ge1$ and use the full cube $[-1,1]^{r+1}$ with state $(x_1,\ldots,x_r,v)$. Define
+\[
+ T_3(z)=4z^3-3z,\quad T_5(z)=16z^5-20z^3+5z,\quad
+ h_v(z)=z-(1+v)z(1-z^2)/16.
+\]
+Consider simultaneous discrete updates and readouts
+\[
+ x_i'=T_3(h_v(x_i)),\quad v'=T_5\left(v+(1-v^2)\sum_i b_i x_i\right),
+ \qquad g_i=\lambda_i(x_i+\beta_i v),
+\]
+where $\lambda_i>0$ and $\sum_i|b_i|\le1/4$. The inner maps in $x_i$ and $v$ fix their endpoints and have derivatives at least $7/8$ and $1/2$ respectively. The outer Chebyshev polynomials preserve the interval, so the cube is invariant.
+
+An encoder sees the full initial state and sends one fixed-length message. For every input and time $0,\ldots,n-1$ every output component must be recovered within $e>0$ in absolute error. Decoding is unrestricted. A channel with $e/\lambda_i\ge1+|\beta_i|$ is silent. For each remaining channel require one row of
+\[
+\begin{array}{c|ccc}
+ k & a& d&\tau=1-2a\\\hline
+ 2 &1/8&15/16&3/4\\
+ 3 &1/64&127/128&31/32
+\end{array}
+\qquad
+ 1-7a/8+|\beta_i|\le e/\lambda_i<d-|\beta_i|.
+\]
+\begin{theorem}
+Under these conditions the least number of bits is
+\[
+ \sum_{i\ {\rm active}}\left\lceil n/k_i\right\rceil .
+\]
+The same minimum holds on each slice $v(0)=v_*$ for every fixed $v_*\in[-1,1]$. Thus even supplying that initial coordinate to the decoder for free does not improve the bound.
+\end{theorem}
+\section{One bit per block}
+A channel cannot visit both $x_i<-\tau$ and $x_i>\tau$ during a block of at most $k$ reports. For $u\ge z\ge2/3$, $h_v(u)\ge h_1(z)\ge1/2$ and $T_3$ is increasing there. With $F(z)=T_3(h_1(z))$, direct substitution gives
+\[
+ F(3/4)\ge-3/4,\qquad F(31/32)\ge2/3,\qquad F(2/3)\ge-31/32 .
+\]
+These bounds and oddness in the channel variable exclude either direction of crossing even if $v$ changes from step to step.
+
+Send a negative sign if the block ever visits below $-\tau$ and a positive sign otherwise. With the positive sign all values are in $[-1+2a,1]$, and the negative case is reflected. Report the signed $\lambda_i a$ throughout the block and zero for silent channels. Even scaling the signed amplitude by any factor in $[7/8,9/8]$ gives error at most $\lambda_i(1-7a/8+|\beta_i|)$. The last block can be partial.
+
+\section{Simultaneous realization of all bit strings}
+Choose a sign for each active block and repeat it throughout the block. Pad partial blocks and extend all channels arbitrarily to length $N$, including silent ones. Call the signs $\sigma_i(t)$. Let $W_\pm$ be the inverse branches of $T_3$ onto $[1/2,1]$ and $[-1,-1/2]$, both defined on $[-1,1]$.
+
+Take the cube of proposed values $x_i(t)$ for $0\le t<N$ with $x_i(N)=0$. Compute $v(t)$ forward from them with the prescribed $v_*$. Replace the proposal by
+\[
+ \widetilde x_i(t)=h_{v(t)}^{-1}\big(W_{\sigma_i(t)}(x_i(t+1))\big).
+\]
+This is a continuous self-map. The inverse depends continuously on its arguments by strict monotonicity with a uniform positive derivative bound. Brouwer's fixed point theorem gives a proposal satisfying all equations, including the feedback constraints. The fixed point is used only for existence.
+
+Since $|h_v(u)|\le|u|$, pulling back once gives magnitude at least $1/2$ with the prescribed sign. The inequalities $T_3(15/16)\le1/2$ and $T_3(127/128)\le15/16$ imply magnitudes at least $15/16$ and $127/128$ after two and three consecutive same-sign pullbacks. Differing labels have a block start with readout separation at least $2\lambda_i(d-|\beta_i|)>2e$. The start is in the original window. Distinct strings require distinct messages, proving the theorem.
+
+\section{Autonomous decoding and a four-dimensional example}
+Each active channel can run two variables $(X,j)$ initialized with clock $j=0$. Put $P(j)=\prod_{l=0}^{k-2}\frac{j-l}{k-1-l}$. Use
+\[
+ X'=X+P(j)[8(X^2-1)-X],\quad j'=j+1-kP(j),\quad \hat g_i=\lambda_i a X .
+\]
+The clock advances $X$ only at the block end. The decoder computes its seed by reversing the received block signs from terminal zero via $X=\sigma\sqrt{1+X_{\rm next}/8}$. The first pullback has magnitude one and further pullbacks preserve the allowed amplitude interval. Exact internal arithmetic and local computation are unpriced.
+
+Now take $r=3$, $b_i=1/48$ and
+\[
+ (\lambda_1,\beta_1)=(\lambda_2,\beta_2)=(4/29,1/64),\qquad
+ (\lambda_3,\beta_3)=(32/253,1/512).
+\]
+At the all-ones fixed point the Jacobian is diagonal with entries $45/4$ on the three channels and $175/8$ on $v$. Two successive output differentials have combined rank four. Subtracting $45/4$ times the initial first row from its next row isolates $v$, so the fastest local direction is observable. Nevertheless for $1/8\le e<507/4048$ the lengths are $(2,2,3)$ and the exact bit count is
+$2\lceil n/2\rceil+\lceil n/3\rceil$, or 1,336 bits for 1,001 reports, even on each fixed-$v(0)$ slice.
+
+On the invariant line $x_i=1$ the coarse problem needs no bits. At higher precision the initial value of $v$ matters. The inner map $w(v)=v+(1-v^2)/16$ is increasing onto the interval. Since $w(7/10)<4/5<\cos(\pi/5)$ and $w(-7/10)>-4/5$, the two outer inverse branches of $T_5$ followed by $w^{-1}$ realize any sign sequence with $|v|>7/10$. A differing sign separates the first channel by more than $2e$ for $e\le7/4640$, forcing at least one bit per report. The two experiments have different tolerances and their bounds cannot be added. The accompanying rational check verifies the parameter and branch inequalities of this earlier coupled-map construction.
+\end{document}

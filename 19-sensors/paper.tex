@@ -1,0 +1,432 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{SimonkingCat}
+\date{1 January 2027\\[4pt]\small AI-assisted research manuscript}
+\setlength{\emergencystretch}{2em}
+\title{How Many Extra Sensors for a Three-Body Range Forecast?\\[3pt]
+\large Sharp scalar budgets with and without a lower area bound}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a spatial Newtonian triple is already observed through its
+three labelled mutual distances. We optimize over additional scalar
+functions read once at the current date. Seven extra readings are
+necessary and sufficient to keep uniform short-time path error of
+order the measurement error when collinear starts are allowed. Six
+suffice and are necessary with a prescribed positive area margin.
+We give the minimax order at every scalar budget and precision.
+A single skew reading lowers the high-precision amplification exponent
+from five to two. A separate local rank calculation transfers the
+budget law to the curve of closest-approach alerts at fixed short
+forecast duration.
+\end{abstract}
+
+\section{A fixed observation architecture}
+Let $r_i\in\mathbb R^3$ solve
+\[
+ \ddot r_i=G\sum_{j\ne i}m_j(r_j-r_i)/|r_j-r_i|^3,
+ \qquad G,m_i>0 .
+\]
+The masses, gravitational constant and nondimensional units are fixed.
+Remove the initial position and velocity of body 1 by translation and
+boost. Put $X=[r_2-r_1,r_3-r_1]$, $V=\dot X$, and
+\[
+ S=X^\top X,\quad B=X^\top V,\quad C=V^\top V,\quad
+ P=\dot S,\qquad B=P/2+\beta J,\qquad
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+The initial class $K$ consists of all relative states with three distances
+in $[1/2,3]$ and all three relative speeds at most 10. Put
+$K_+=K\cap\{\det S\ge1/2\}$. The determinant is squared parallelogram
+area. Both classes admit a uniform smooth collision-free tube on
+$[-t_0,t_0]$ for sufficiently small $t_0\le1$.
+
+Let $d$ be the vector of labelled distances. The basic record is
+$d$ on $[-h,0]$. We may add at most $q$ real scalars $L(x)$ of the
+current relative state $x=(X,V)$. The design can depend on
+$h,T,\varepsilon$ and the known model but is fixed before seeing any
+measurements. It supplies no additional time series. Each scalar channel
+has a common fixed positive upper bound on its Lipschitz constant in
+the microscopic state. This prevents arbitrary signal amplification
+at fixed absolute error. The polynomial channels used below can be
+rescaled by fixed constants to meet this requirement.
+
+Every component of every measurement has error at most $\varepsilon$,
+with arbitrary dependence. Forecast the entire labelled distance path
+on $[0,T]$ in the maximum norm over edges and dates. Let $R_q$ be the
+infimum over the designs and deterministic predictors of the worst
+error over states and measurement errors. We assume
+$0<h\le T\le t_0$ and $0<\varepsilon\le1$. All implied constants
+are independent of these three variables. This is a count of real
+readings, excluding engineering complexity and finite-bit costs.
+
+For any fixed design, two states share a record exactly when their
+history and auxiliary readings differ by at most $2\varepsilon$ in
+maximum norm. Their target separation divided by two lower-bounds
+the risk. Conversely the coordinatewise midpoint of the compatible
+output ranges at each date attains half the largest such separation.
+These forecasts are continuous in time by common uniform continuity
+of the physical trajectories.
+
+\section{Result}
+Define $b_j=T^j\min(1,\varepsilon/h^j)$ for $0\le j\le5$.
+Use the following lists with multiplicities, and write $v_{[k]}$
+for the $k$th largest entry, zero beyond the list.
+\[
+ v(K)=(b_1,b_1,b_1,b_2,b_2,b_2,b_3),\qquad
+ v(K_+)=(b_1,b_1,b_1,b_2,b_2,b_2).
+\]
+\begin{theorem}\label{main}
+For each of the two initial classes, uniformly on the specified scales,
+\[
+ R_0\asymp\max_{0\le j\le5} b_j,\qquad
+ R_q\asymp\max\{\varepsilon,v_{[q+1]}\}\quad(q\ge1).
+\]
+The upper bounds require only finitely many simultaneous range dates.
+The lower bounds permit continuous range monitoring.
+\end{theorem}
+
+For $\varepsilon\le h^5$ the following table gives the exact exponents
+$r$ in $R_q\asymp\varepsilon(T/h)^r$. For positive budgets the same
+entries hold already for $\varepsilon\le h^3$.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Extra scalars $q$&0&1&2&3&4&5&6&$\ge7$\\ \midrule
+$K$ including collinearity&5&2&2&2&1&1&1&0\\
+$K_+$ with area margin&5&2&2&1&1&1&0&0\\ \bottomrule
+\end{tabular}
+\end{center}
+The minimum budgets to keep the exponent at most $5,2,1,0$ are
+respectively $0,1,4,7$ on $K$ and $0,1,3,6$ on $K_+$.
+An exponent bound of three or four also costs one scalar. Sharp
+distinctions between powers require permitting $T/h$ to grow.
+
+\paragraph{The range-only input to the theorem.}
+For $q=0$ we use the short-history theorem of \cite[Sections 3--4]{ranges}.
+Its spatial upper bound uses six equally spaced simultaneous dates,
+including both endpoints. The six matching families in its Section 4.1
+have initial position columns $e_1,(4/3)e_2$, with common scaling
+between $7/8$ and $9/8$ in the zeroth-order family, or an equilateral
+unit configuration. Their initial determinants are at least
+$\min((7/8)^4\,16/9,3/4)>1/2$. Thus the lower bounds hold also
+on $K_+$. Those witnesses separate even the minimum distance in the
+forecast window. Below we prove the positive-budget results.
+
+\section{Constructive upper bounds}
+Write $(p_1,p_2,p_3)=G(d_{12}^{-3},d_{13}^{-3},d_{23}^{-3})$.
+Subtracting the Newtonian equations gives $X''=XA(S)$, where
+\[
+ A=\begin{pmatrix}
+ -(m_1+m_2)p_1-m_3p_3 & m_2(p_3-p_1)\\
+ m_3(p_3-p_2) & -(m_1+m_3)p_2-m_2p_3
+ \end{pmatrix}.
+\]
+The squared distances are $S_{11},S_{22},S_{11}+S_{22}-2S_{12}$.
+Thus $S$ and $d$ are uniformly bi-Lipschitz equivalent on the tube.
+Differentiating gives
+\[
+ S'=P,\quad S''=2C+A^\top S+SA,\quad
+ B'=C+SA,\quad C'=A^\top B+B^\top A .
+ \tag{1}
+\]
+This closed smooth system has uniformly bounded derivatives on the
+tube. With $\Delta$ denoting a difference between two physical states,
+let $E$ be the maximum of $\|\Delta S\|,\|\Delta P\|,\|\Delta C\|$
+and $|\Delta\beta|$ at zero. Each fixed-order output derivative
+difference on the short tube is $O(E)$ by smooth dependence.
+
+Define $D=C$ on $K$ and $D=((C_{11}-C_{22})/2,C_{12})$ on $K_+$.
+For the latter class,
+\[
+ Q=B^\top S^{-1}B,\qquad R=C-Q
+\]
+are the Grams of the in-plane and normal velocity components.
+The latter is positive semidefinite of rank at most one.
+For $R=\left(\begin{smallmatrix}a&b\\ b&c\end{smallmatrix}\right)$,
+$a+c=\sqrt{(a-c)^2+4b^2}$. The trace is therefore Lipschitz in
+the two traceless entries, including at zero. Thus $C$ is recovered
+Lipschitzly from $(S,P,\beta,D)$ with the area margin.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Channels & Counts on $K,K_+$ & Range dates & Error scale above the floor\\ \midrule
+$\beta$ & $1,1$ &3&$\max(b_1,b_2)$\\
+$\beta,D$ &$4,3$&2&$b_1$\\
+$C$ &$3,3$&2&$\max(b_1,T^3)$\\
+$P$ &$3,3$&1&$T^2$\\
+$P,C$ &$6,6$&1&$T^3$\\
+$\beta,D,P$ &$7,6$&1&$0$\\ \bottomrule
+\end{tabular}
+\end{center}
+Each entry is combined with $\varepsilon$ by taking a maximum.
+Use equally spaced dates including $-h,0$ for two or more frames
+and just 0 for a single frame.
+
+With $\beta$ supplied, (1) gives
+$E\lesssim\varepsilon+\|\Delta P\|+\|\Delta S''\|$ for a compatible
+pair. Quadratic interpolation of $\Delta S$ at three dates, with
+remainder $O(h^3E)$, gives
+$h^j\|\Delta S^{(j)}(0)\|\lesssim\varepsilon+h^3 E$ for $j=1,2$.
+Absorb the resulting $O(hE)$ term. Then
+$E\lesssim\min(1,\varepsilon/h^2)$ and the weighted differences
+are $O(\varepsilon)$. Forward quadratic expansion proves the first row.
+With $\beta,D$ supplied, $E\lesssim\varepsilon+\|\Delta P\|$.
+At $-h$ linear expansion gives
+$h\|\Delta P\|\lesssim\varepsilon+h^2 E$. Absorption and boundedness
+give the second row, and direct measurement of $P$ yields the last.
+
+With $C$ alone, $\Delta S''(0)=O(\varepsilon)$ by (1). The third
+derivative is bounded, so expanding at $-h$ gives
+$\|\Delta P\|\lesssim\min(1,\varepsilon/h+h^2)$. Forward expansion
+and $Th^2\le T^3$ give the third row. With $P$ use a first-order
+future expansion, and with $P,C$ use a second-order expansion.
+
+\paragraph{Optimizing over the menu.}
+Write $A_i=\varepsilon(T/h)^i$. Then $A_i$ is nondecreasing and
+$b_i=\min(T^i,A_i)$, so $b_2\ge\min(b_1,b_3)$.
+For budgets 1 and 2 the desired entry is $\max(b_1,b_2)$.
+At budget 3 on $K$ the fourth largest entry is the median of
+$b_1,b_2,b_3$, equal to
+\[
+ \min\{\max(b_1,b_2),\max(b_1,T^3),T^2\}.
+\]
+Since $T^3\le T^2$ and $A_1\le A_2\le A_3$, this expression
+reduces to $\max(\min(b_1,b_2),\min(b_2,b_3))$.
+For budgets 4 and 5 on $K$ or 3 through 5 on $K_+$, use the
+better of $\beta,D$ and $P$, giving
+$\min(b_1,T^2)=\min(b_1,b_2)$. For budget 6 on $K$ compare
+$\beta,D$ and $P,C$, giving $\min(b_1,T^3)=\min(b_1,b_2,b_3)$.
+Larger budgets permit the full readout. This proves the upper bounds.
+
+\section{Lower bounds against arbitrary continuous readings}
+Moving an interior state a distance $c\varepsilon$ along a direction
+changing a current edge gives the baseline lower bound of order
+$\varepsilon$ in both classes. Choose $c>0$ uniformly small using
+bounded flow derivatives and the common channel Lipschitz limit.
+The remaining lower bounds use only continuity of the channels.
+
+\begin{lemma}\label{metric}
+Near any configuration a fixed positive distance from equilateral
+shape, for either $I_s=[-s,0]$ or $I_s=[0,s]$,
+\[
+ \|\Delta d\|_{I_s}\asymp
+ \max\{\|\Delta S\|,s\|\Delta P\|,s^2\|\Delta C\|,s^3|\Delta\beta|\}.
+ \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Differentiate (1) to obtain
+$S'''=H(S,P,C)+2\beta(A^\top J-JA)$ for smooth $H$.
+The diagonal of the coefficient of $\beta$ is
+$(4m_3(p_3-p_2),-4m_2(p_3-p_1))$, bounded away from zero in
+maximum norm locally. Subtract at two states, estimating variation
+of that coefficient by $O(\|\Delta S\|)$. Together with (1)
+this gives two-sided equivalence between the right side of (2)
+and $\max_{j\le3}s^j\|\Delta S^{(j)}(0)\|$ by successive substitution.
+The cubic Taylor remainder is $O(s^4E)$, bounded by $O(s)$ times
+the right side. Invert the Vandermonde matrix at four fixed relative
+dates on the chosen side and absorb this term for small $s$.
+The forward estimate follows directly by Taylor expansion.
+\end{proof}
+
+\paragraph{Seven paired directions near collinearity.}
+At $X=[e_1,2e_1]$ and $V=[e_2,e_3]$ both physical bounds are strict.
+For a row $p$, column $w$, and symmetric two-by-two matrix $H$, take
+\[
+ X_\pm=\begin{pmatrix}1&2\\0&\pm w_1\\0&\pm w_2\end{pmatrix},
+ \qquad V_\pm=\begin{pmatrix}\pm p\\ I_2\pm H\end{pmatrix}.
+\]
+Subtraction gives
+$\Delta S=0$,
+$\Delta B=2\binom{p}{2p+w^\top}$ and $\Delta C=4H$.
+Prescribe $\Delta B=\Delta P/2+\Delta\beta J$ by solving its rows
+for $p,w$. Hence the three differences of $P$, three of $C$ and
+one of $\beta$ are independently assignable. Negating all prescribed
+differences swaps the states. This construction keeps $S$ equal
+within each pair while allowing it to vary across pairs. It does
+not require a seven-dimensional fiber at fixed $S$.
+
+\paragraph{Six regular directions.}
+Fix $X=[e_1,(4/3)e_2]$, with velocity columns $(-1,1,0)$ and
+$(0,0,1)$. In-plane velocity is determined by $B$, and the normal
+components form a row $n$. Then
+$C=B^\top S^{-1}B+n^\top n$. At fixed $P$ the differential in
+$(\beta,n_1,n_2)$ of $(C_{11},C_{12},C_{22})$ is lower triangular
+with diagonal $3/2,1,2$. The inverse function theorem gives local
+coordinates $(P,C)$ for velocities. Choose symmetric displacements
+in these coordinates. In this family $\Delta\beta$ is bounded by
+a constant times $\|\Delta P\|+\|\Delta C\|$, so its weighted term
+in (2) can be discarded.
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+For $1\le q<\#v$ choose the $q+1$ directions with largest listed
+weights, where $P,C,\beta$ carry orders $1,2,3$. For
+$u\in\mathbb S^q$ prescribe difference
+$c_0\min(1,\varepsilon/h^j)u_i$ on each selected direction of order
+$j$, setting others to zero. The preceding constructions yield a
+continuous positive branch $x(u)$ and its partner $x(-u)$.
+For a fixed sufficiently small $c_0$ they remain in the classes
+and (2) places the continuous history gap below $2\varepsilon$.
+By the Borsuk--Ulam theorem \cite{matousek}, the continuous map
+$u\mapsto L(x(u))$ has equal values at an antipodal pair.
+At least one coordinate of that $u$ has magnitude at least
+$1/\sqrt{q+1}$. Equation (2) on the future interval gives path
+separation at least a fixed multiple of $v_{[q+1]}$. Use the
+common-record lower bound. When $q\ge\#v$ the floor alone suffices.
+\end{proof}
+
+\section{When the only request is a closest-approach alert}
+Let $F_s=\min_{0\le t\le s}\min_{i<j}d_{ij}(t)$.
+A single record must answer every query $0\le s\le T$.
+\begin{corollary}
+For each fixed sufficiently small $T>0$ the worst uniform error of
+this curve has the orders of Theorem~\ref{main} on both classes.
+For positive budgets the lower bound proved here is
+$c\max(\varepsilon,T^8v_{[q+1]})$, which need not be sharp as $T$
+also shrinks.
+\end{corollary}
+\begin{proof}
+The minimum is nonexpansive in the path norm. The range-only lower
+bound holds already for $F_T$. For positive budgets we need the
+information available from one edge near two different shapes.
+
+Write the columns of $X$ as $x,z$. Near a point where $x,\dot x$
+are independent, choose the orthonormal frame obtained by applying
+Gram--Schmidt to them and appending the cross product. Fix a speed
+scale $\lambda\in(1,2)$. Initial data in this frame have the form
+\[
+ x(0)=(a,0,0),\qquad \dot x(0)=\lambda(b,c,0),\qquad
+ z(0)=z_0,\qquad \dot z(0)=\lambda w
+\]
+with $a,c>0$. Denote the nine parameters by $y=(a,b,c,z_0,w)$.
+Take $(a,b,c)=(1,-1,1)$, $w=e_3$, and either
+$z_0=(5/2)e_1$ or $z_0=(4/3)e_2$.
+Both base states are interior to the respective classes, with edge
+12 uniquely shortest and decreasing. These properties persist on
+short future intervals locally, so that $F_s=|x(s)|$.
+
+For each base state we claim that a choice of $\lambda$ makes the
+Jacobian of Taylor coefficients of $|x|^2$ of orders zero to eight
+in $y$ invertible. Use $\tau=\lambda t$ and $\mu=G/\lambda^2$.
+At fixed $y$, each finite time coefficient and its derivative in
+$y$ is polynomial in $\mu$ by the ODE recurrence. Indeed, division
+by squared lengths raised to a power is series expansion about
+nonzero constant terms independent of $\mu$, and each acceleration
+introduces a factor $\mu$. At $\mu=0$ write the free lines as
+$U(\tau)=ae_1+\tau(b,c,0)$ and $Z(\tau)=z_0+\tau w$.
+The first three output coefficients are $a^2,2ab,b^2+c^2$,
+whose Jacobian in $(a,b,c)$ has determinant 8 at the base points.
+The other six columns and all higher rows vanish at $\mu=0$.
+
+Put $f(u)=u/|u|^3$. The relative equation in rescaled time reads
+\[
+ x''=\mu\big[-(m_1+m_2)f(x)+m_3(f(z-x)-f(z))\big].
+\]
+At first order in $\mu$ its direct two-body term is independent
+of $z_0,w$. Consequently, if $D_*$ denotes the matrix of derivatives
+in $(z_0,w)$ of the coefficients of orders three through eight in
+\[
+ 2U(\tau)\cdot\int_0^\tau (\tau-s)
+ \big[f(Z(s)-U(s))-f(Z(s))\big]\,ds,
+\]
+the determinant sought is
+$8(\mu m_3)^6\det D_*+O(\mu^7)$ by expansion in the last six columns.
+For reproducibility, on each line $u=u_0+s u_1$ set
+$Q=u^\top u$, $g=Q^{-5/2}$. Compute $Df(u)=(QI-3uu^\top)g$
+through order six by $2Qg'+5Q'g=0$ starting at $g(0)$.
+An initial velocity derivative inserts a further factor $s$.
+Integrating $s^k$ against the kernel gives
+$\tau^{k+2}/((k+1)(k+2))$. Exact elimination gives
+\[
+\begin{array}{c|cc}
+ z_0 &(5/2)e_1&(4/3)e_2\\ \hline
+ \det D_*\pmod {101}&9&77
+\end{array}
+\]
+with denominators prime to 101, as reproduced by \texttt{check.py}.
+Thus the Jacobian determinant is a nonzero polynomial for every
+positive choice of masses. At most finitely many $\lambda$ in the
+interval are excluded, for any given $G>0$.
+
+Choose an admissible scale for each state and return to physical time.
+The inverse function theorem bounds $\|\Delta y\|$ by a constant
+times the largest Taylor coefficient gap locally. Evaluate at
+$s=jT/8$ for $0\le j\le8$. The largest weighted coefficient gap is
+at least $cT^8\|\Delta y\|$, and the order-eight Taylor remainder
+difference is $O(T^9\|\Delta y\|)$ by smooth dependence. Invert the
+fixed Vandermonde matrix and absorb the remainder. The Gram data are
+smooth in $y$ and rotation invariant, so
+\[
+ \|\Delta F\|_{[0,T]}\gtrsim T^8\|\Delta y\|
+ \gtrsim T^8\max(\|\Delta P\|,\|\Delta C\|,|\Delta\beta|).
+\]
+
+At the regular point the three diagonal entries of the earlier
+velocity differential become $3\lambda/2,\lambda,2\lambda$.
+At the collinear point write $\alpha=5/2$, $v=(-\lambda,0)$,
+$M=\lambda I_2$. Perturb the bottom two components of $z_0$ by
+$\pm u$ and the velocities by $\pm\binom pH$ from $\binom vM$.
+Then $\Delta S=0$ and
+\[
+ \Delta B=2\binom{p}{\alpha p+u^\top M},\qquad
+ \Delta C=2(v^\top p+p^\top v+M^\top H+H^\top M).
+\]
+Solve first for $p,u$, then set
+$H=\frac12 M^{-\top}(\Delta C/2-v^\top p-p^\top v)$.
+Thus the same antipodal construction works near the two new points.
+The past bound is unchanged by (2). Each chosen semiaxis is at
+least a constant times its listed weight, giving the claimed future
+gap. Varying the current shortest edge supplies the noise floor.
+\end{proof}
+
+For a \emph{single} preassigned horizon, $F_T$ itself is Lipschitz
+on the class by stability of the flow and the minimum operation.
+A scaled copy is therefore one permissible channel. Such a channel
+would put the forecast calculation inside the sensor. The curve
+lower bound depends essentially on requiring a shared record.
+
+\section{Interpretation and checks}
+The design can change with precision. For example take $h=1/100$,
+$T=1/10$ and a budget of three on $K$. The rate formulas select
+$\beta$ and three range dates at $\varepsilon=10^{-12}$,
+$C$ and two dates at $3\cdot10^{-4}$, and $P$ and one date at
+$3\cdot10^{-3}$. The corresponding scales are $10^{-10}$,
+$3\cdot10^{-3}$ and $10^{-2}$. This illustrates the algebra of the
+bounds, without certifying numerical constants or a duration of
+the safe tube for specific masses.
+
+The current three ranges are mandatory. An unrestricted memory
+encoder as in \cite[Section 7]{ranges} may replace them with other
+functions. Its nine-dimensional spatial result concerns a different
+resource. Our uniform full-precision designs use ten simultaneous
+real readings in the class allowing collinearity and nine under the
+area bound, counting the three mandatory ranges. No claim is made
+about long-time stability, physical availability of the functions,
+or optimal precision allocation among channels.
+
+The accompanying exact rational script checks the channel menu at
+5,540 scale and class choices for each of eight budgets, both
+nearest-edge determinants, the regular velocity differential,
+the trace identity and 4,374 collinear perturbation pairs.
+These checks reproduce the finite calculations. The continuum
+bounds use the smoothness and topological arguments above.
+
+\begin{thebibliography}{9}
+\bibitem{ranges} SimonkingCat.
+\emph{How many observations predict Newtonian three-body distances?}
+Sharp short-time bounds and a tidal measurement.
+Research manuscript, 1 January 2027, article 01 in this collection.
+\bibitem{matousek} J. Matou\v{s}ek.
+\emph{Using the Borsuk--Ulam Theorem}. Springer, 2003.
+\end{thebibliography}
+\end{document}

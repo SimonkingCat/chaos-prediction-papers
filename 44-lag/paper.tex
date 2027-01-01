@@ -1,0 +1,276 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{SimonkingCat}
+\date{1 January 2027\\[4pt]\small AI-assisted research manuscript}
+\setlength{\emergencystretch}{2em}
+\title{When Transmission Delay Enables Recovery\\[3pt]
+\large A threshold network and its minimal predictive state}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a specified heterogeneous threshold network at most one physical
+output can be forced per update. Delaying two input columns by at least
+two steps makes the all-zero state recoverable, whereas shorter delays
+leave it trapped. The optimal payment grows linearly with delay.
+At one step of delay, we compute the minimal states needed to report
+natural fate, loss of recoverability and optimal price under future
+actions. Exact integer sensor ranges differ from unrestricted code sizes.
+The results distinguish physical memory, predictive memory and the cost
+of acquiring a predictive label.
+\end{abstract}
+
+\section{Delayed threshold control}
+Consider seven binary coordinates $x_j(t)$ with
+\[
+ A=\begin{pmatrix}
+ 1&0&3&0&0&2&2\\0&3&0&3&3&1&1\\1&1&3&3&0&0&0\\
+ 1&1&0&0&3&0&2\\0&2&1&3&0&1&0\\1&0&1&0&0&3&0\\2&1&3&0&3&0&1
+ \end{pmatrix},
+ \qquad\theta=(6,6,7,6,6,4,4)^\top.
+\]
+For the update ending at date $t$ let $L=d+1$ where $d\ge0$ is an
+integer. Use inputs $x_j(t-1)$ except for columns 3 and 5, which supply
+$A_t=x_3(t-L)$ and $B_t=x_5(t-L)$. The natural output of each row
+is one if its input sum is at least its threshold. One may then force
+at most one physical output to one, paying respectively
+$(3,5,8,2,6,4,1)$. Write 0 for a free wait. There are no subsequent
+shocks. Each delayed column has $d$ memory bits holding the preceding
+$d$ values, shifted on each update. Registers cannot be forced directly.
+
+The absorbing goal is the all-one extended state. Let $V(x)$ be
+the minimum total cost of reaching it, infinite when impossible,
+and let $V_d$ denote this value from all zeros. The map is order
+preserving under every fixed action. Therefore a word reaching the
+goal from zero succeeds simultaneously from all extended states.
+In particular the worst initial cost is $V_d$.
+
+\begin{theorem}\label{delay}
+Uniform recovery from arbitrary extended states is possible precisely
+when $d\ge2$. For $d\ge3$,
+\[
+ 8(d+1)+10\le V_d\le10(d+1)+21 .
+\]
+The first eight values are
+\[
+ (V_0,\ldots,V_7)=(\infty,\infty,59,61,71,81,91,101).
+\]
+\end{theorem}
+\begin{proof}
+We first give constructive upper bounds. At $d=2$ execute
+\[
+ 5,5,2,3,6,4,4,3,4,6,4,4,0,0,3,0 .
+\]
+Direct substitution gives the goal at update 16 with payment 59.
+For $L\ge4$ use superscripts for repetition and choose
+\[
+ 5,5,\quad 3^{L-3},\quad 2,3,6,\quad 4^L,\quad 0^{L-3},\quad 3,0,3,0 .
+\]
+This has length $3L+3$ and costs $10L+21$.
+
+At step $L$ site 2 is on. The two early site-5 signals arrive at
+$L+1,L+2$. Direct row tests give sites $2,3,7$ at $L+1$ and
+$2,4,6,7$ at $L+2$. During $L+3,\ldots,2L+2$ site 4 is forced and
+$A_t$ is one except possibly at $2L,2L+2$. We claim that sites
+$2,4,5,6,7$ stay on. Previous sites 2 and 4 sustain 2, while 2,4,6
+sustain 5. With $A_t=1$, the other active sites suffice for 1,6,7,
+and previous 2 and 4 combine with $A_t$ to activate 3. At a possible
+gap of $A_t$, the preceding update has activated 1, which together
+with 2,6,7 sustains 6 and 7. The gaps are isolated.
+
+During $2L+3,\ldots,3L+3$ the earlier continuous run of site 5
+supplies $B_t=1$, which with 2 and 7 sustains 4. The preceding
+site-3 run supplies $A_t=1$ except possibly at $3L,3L+2$.
+For the last update of this interval the required delayed values
+come from its first update, which already has both sites on.
+Induction as above maintains $2,4,5,6,7$. All four possible gaps
+across the two intervals remain nonadjacent since $L\ge4$.
+The last two are filled for site 3 by the final two forced actions.
+Thus both delayed sites are continuously on throughout the last
+interval and site 1 is on at its end. All registers have filled.
+
+For a lower bound, site 3 cannot activate naturally without $A_t$.
+A successful ending requires $L$ consecutive on-dates for site 3.
+Each residue class modulo $L$ therefore needs its own first forced
+activation, costing at least $8L$. Site 6 needs an initial payment
+of 4 since without its own prior value its row cannot fire.
+Until the first activation of 5, site 4 cannot fire naturally and
+site 2 can fire naturally only if 2 and 4 were both present.
+From zero, one forced output cannot first create this pair under
+that condition. Without the pair and the delayed 5 signal, site 5
+cannot fire naturally either, requiring payment 6. This proves the
+general lower bound.
+
+For the finite values, \texttt{check.py} constructs a distance label
+using nonnegative shortest paths \cite{dijkstra}. For $d=0,1$ the
+reachable sets from zero have respectively 8 and 44 states, closed
+under all eight actions and excluding the goal. For $2\le d\le7$
+initialize the start label to zero and truncate every other tentative
+distance at the proposed cost $C$. Independently check the resulting
+labels $v$ against
+\[
+ v(0)=0,\qquad v(\text{goal})=C,\qquad v(y)\le v(x)+c(x,y)
+\]
+on all outgoing edges of vertices with $v(x)<C$. At every other
+vertex the edge inequality holds by truncation. Summing along an
+arbitrary successful word proves the finite lower bound. For the six
+lags the respective counts of vertices below $C$ are
+935, 3510, 14748, 61333, 253472 and 1037942.
+\end{proof}
+
+The memory here permits actions paid on different dates to contribute
+to a later common update. The result is specific to the matrix.
+For $d\ge8$ the proof gives bounds without an optimality claim for
+the displayed schedule.
+
+\section{What must a controller remember?}
+Take $d=1$. Let $F$ be the free transition on the 512 extended states.
+For action mask $a$, $F_a(x)=F(x)\lor a$. Each physical bit uses
+weight $2^{j-1}$ for numbering and the two memory bits use 128 and 256.
+Every free orbit satisfies $F^{1026}x=F^{1024}x$ as checked on all
+states. Define a report relative to the current date
+\[
+ Q(x)=(\pi F^{1024}x,\pi F^{1025}x,\tau(x),V(x)),\qquad
+ \tau(x)=\inf\{t\ge0:V(F^t x)=\infty\},
+\]
+where $\pi$ discards the memory bits and the empty infimum is infinite.
+The two masks align the eventual cycle by parity. Free waiting implies
+$V(x)\le V(Fx)$. A finite budget $b$ permits exactly the wait lengths
+with $V(F^t x)\le b$. A cost-optimal first action has
+$c(a)+V(F_a x)=V(x)<\infty$ and can be completed by a cheapest suffix.
+An infinite sequence of locally tied waits need not reach the goal.
+
+A useful first reduction stores $Y=F(x)$. Its update is
+$Y'=F(Y\lor a)$. The future free tail is determined by $Y$ with
+a one-step shift. The minimum cost of reaching $Y=\mathbf1$
+equals the physical minimum, since a final free update then attains
+the physical goal and the goal itself is fixed. The same holds after
+any waits. Thus $Q$ is retained, although the current physical mask
+need not be. There are 152 distinct values of $Y$.
+
+\begin{proposition}\label{refine}
+For any deterministic finite system and output $Q$, two states can
+share an exact recursively updatable summary for an action alphabet
+$\mathcal A$ precisely when every finite word over that alphabet
+gives equal final outputs. Starting with equality of $Q$, refine by
+the successor class for each letter. On $N$ states with $r$ initial
+classes, at most $N-r$ strict rounds are needed.
+\end{proposition}
+\begin{proof}
+Identical summaries remain identical after each common action.
+Conversely use the function $w\mapsto Q(F_w x)$ as summary,
+read at the empty word and update by prefixing an action to the
+argument. This attains the coarsest equivalence, the usual machine
+distinguishability principle \cite{moore}. After $j$ refinements
+equality tests all words through length $j$ by induction. Each
+strict refinement adds at least one class and stability persists.
+\end{proof}
+
+\begin{theorem}[Finite classification]\label{classes}
+With both registers initially one unless indicated, the following
+numbers are the exact minimum label counts on the stated initial
+domains. The last column counts controlled labels on their closure
+under all actions.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Domain & Once & Wait only & Controlled & Closure\\ \midrule
+At most two absent &21&23&23&101\\
+Any physical subset absent &53&64&75&116\\
+All extended states &78&103&130&130\\ \bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+The verifier computes $V$ by iterated minimum-cost updates from the
+goal, allowing one additional action per iteration until stable.
+Nonnegative cycles can be removed. It computes $Q$ by direct orbit
+tracing, then refines on the full closed space before restricting to
+each domain. The wait-only counts progress from 78 to 100 to 103.
+All actions refine 78 to 130 in one strict round. The first two
+controlled closures contain respectively 310 and 359 physical extended
+states. Applying Proposition~\ref{refine} proves minimality.
+\end{proof}
+
+For at most two absences, the extra Boolean test $V(Fx)>V(x)$
+appended to $Q$ gives exactly the controlled initial partition.
+For instance, missing sets $\{1,2\}$ and $\{4,5\}$ share the
+report $(0,0,3,12)$. After a wait the costs are 20 and 12. Their
+optimal first choices are respectively protection of 4 and either
+waiting or protection of 3. The extra test requires model information.
+It is not equivalent to reading an arbitrary additional site.
+
+Among single absences site 4 gives earliest loss on day 8.
+Among pairs the earliest day is 3, attained by $\{1,2\},\{4,5\},
+\{4,7\},\{5,7\}$. Over all 128 initial subsets, a fixed station
+read at dates 0,1,2 can classify eventual physical extinction exactly
+using only site 5. The unique smallest set for both eventual masks
+is $\{1,5,6\}$. These statements are checked by grouping all
+initial conditions by the three observed masks for every installation.
+
+\section{One integer measurement}
+Suppose the only initial measurement is
+$r(S)=\sum_{i\in S}w_i$ for the set $S$ of absent sites, with
+nonnegative integer weights and arbitrary decoding. Its peak is the
+maximum reading on the prescribed domain.
+\begin{theorem}[Integer range]
+For both the current report and the controlled initial class, the
+smallest peak is 37 on the domain of at most two absences and 127
+on all absence subsets. The same holds for wait-only summaries.
+\end{theorem}
+\begin{proof}
+The respective upper witnesses are $(4,8,2,1,16,21,11)$ and
+$(1,2,4,8,16,32,64)$. The first has only one repeated reading,
+$12$ for $\{1,2\}$ and $\{4,7\}$, which have the same controlled
+class. The second separates all subsets.
+
+For necessity, cancel common indices in any equal-sum pair.
+The two remaining disjoint sets must have equal outputs after adding
+every common disjoint extension still in the domain. The verifier
+enumerates these tests. On the sparse domain the only surviving
+relations for $Q$ are $12=45$ and $12=47$, where juxtaposition denotes
+a pair of sites. Both cannot hold because then sites 5 and 7 would
+have equal weights, a forbidden relation. On the full domain only
+$12=47$ survives. In particular all weights are distinct and positive.
+
+Relax the named restriction to at most one disjoint two-versus-two
+relation anywhere. We can now sort weights increasingly.
+For sparse peak at most 36 the sixth is at most 17, and the seventh
+cannot exceed 36 minus the sixth. Reject a new singleton matching
+an old sum or a second pair collision. Exhausting these possibilities
+visits 2238 prefixes without a solution.
+
+For full peak at most 126, at prefix total $T$ with $m$ entries
+remaining the next weight $z$ must satisfy
+$T+mz+m(m-1)/2\le126$. Track all prefix subset sums $U$.
+An overlap $U\cap(U+z)$ creates a disjoint relation involving $z$,
+so it cannot follow any earlier collision. At a first overlap with
+$k$ preceding entries, all old subset sums are unique. A sole
+relation $z+t=x+y$ gives precisely $2^{k-3}$ overlapping values
+by adjoining each subset of the other old entries to both sides.
+All overlaps must arise this way. The verifier checks this necessary
+condition and the pair equality at each first overlap, exhausting
+24852 prefixes without a solution. Thus even the relaxed searches
+fail at the smaller peaks. Wait-only complexity lies between the
+two proved cases.
+\end{proof}
+
+The counts concern storage of a sufficient initial label and exact
+updates with known actions. They exclude the size of transition tables
+and acquisition time. A single weighted channel still uses all seven
+physical inputs. No stochastic interpretation of shock locations is assumed.
+
+\begin{thebibliography}{9}
+\bibitem{dijkstra} E. W. Dijkstra. A note on two problems in connexion
+with graphs. \emph{Numerische Mathematik} 1 (1959), 269--271.
+\bibitem{moore} E. F. Moore. Gedanken-experiments on sequential machines.
+In \emph{Automata Studies}, Princeton University Press, 1956, pp. 129--153.
+\end{thebibliography}
+\end{document}

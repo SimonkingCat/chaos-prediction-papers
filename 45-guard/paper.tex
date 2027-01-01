@@ -1,0 +1,276 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{SimonkingCat}
+\date{1 January 2027\\[4pt]\small AI-assisted research manuscript}
+\setlength{\emergencystretch}{2em}
+\title{Paying for Observations under Repeated Adversarial Shocks\\[3pt]
+\large Sustainable rates and finite reserve certificates}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a threshold network a controller may query current sites, then protect
+outputs against a fresh shock. Safety must hold after every update, with
+replenishment before each decision. We derive a finite test for perpetual
+safety, a sharp cap on useful reserves, and an exact reduction of adaptive
+queries when at most one site can be missing. A seven-site calculation
+gives the least sustainable rate for every protection capacity and probe
+allowance. With four protections available and a price $\lambda$ per
+reading, the optimum is $\min(11,\max(8+\lambda,4+7\lambda/2))$,
+including irrational prices.
+\end{abstract}
+
+\section{Credit and imperfect information}
+The objective is to avoid a violation on every feasible history. The
+long-run rate matters because a finite reserve cannot absorb a persistent
+deficit. Related frameworks include games of incomplete information
+\cite{reif} and energy games \cite{energy}. We use a direct potential
+argument for visible payments and verify the pricing calculation on a
+fully specified example.
+
+Let $x$ be the true finite state and $a$ an action. Nature selects
+$y\in T(x,a)$ and the operator receives $o=g(a,y)$. Every admissible
+action has at least one successor. With public initial possibilities $H_0$,
+the update is
+\[
+ U(H,a,o)=\{y:g(a,y)=o,\ \exists x\in H,\ y\in T(x,a)\}.
+\]
+A simple induction shows that each retained state has a complete physical
+history consistent with all previous reports. Conversely, every consistent
+state is retained. Thus an operator at $H$ must choose one action valid
+for all $x\in H$ and cover every nonempty successor set. Constraints on
+the shock sequence must be included in the true state for this reasoning
+to apply. The update never grants the operator a free observation of $x$.
+
+Consider the resulting finite decision graph with public states $p$,
+including any required memory. A move at $p$ offers a finite nonempty
+set of possible outcomes $(c,p')$, where $c\ge0$ is the visible cost.
+This also allows a move to be a complete adaptive observation tree.
+Each period adds $R$ before payment, and unused balance carries forward.
+Every state must be safe and every realized balance nonnegative.
+A violation has a finite witness. Since branching is finite, histories
+consistent at every depth also admit an infinite physical realization
+by successively choosing children with arbitrarily long extensions.
+
+\begin{theorem}\label{reserve}
+For integer $c,R$ and integer starting credit, let $D$ be the states
+sustainable forever with some finite credit. At each $p\in D$ write
+$h(p)$ for its least such credit. There is one move at each $p$ with
+every outcome satisfying
+\[
+ p'\in D,\qquad c+h(p')\le R+h(p).
+\]
+Conversely any such nonnegative potential on a safe domain suffices.
+If $|D|\le N$ and $c-R\le W$ for an integer $W\ge0$, then
+$\max_{p\in D} h(p)\le(N-1)W$ for nonempty $D$. The bound is sharp.
+\end{theorem}
+\begin{proof}
+From minimal initial credit a winning first move leaves enough for
+each successor. Conversely the displayed inequality maintains the
+credit invariant by induction. For the bound let $v>0$ be an attained
+credit level. If no smaller attained level lies within $W$ of $v$,
+decrease every potential at least $v$ by one. Transitions within the
+high set lose one on both sides, transitions into it from below become
+easier, and transitions down have slack at least one by integrality.
+The resulting certificate contradicts minimality. Thus from every
+positive level one can descend by at most $W$ until zero, in at most
+$N-1$ decreases. A chain with $N-1$ moves of cost $R+W$ leading to
+a self-loop of cost $R$ attains the bound.
+\end{proof}
+
+Taking $N$ to count all public states, one can cap the balance at
+$K=(N-1)W$ initially and after every payment without losing feasibility.
+The winning invariant survives every truncation. In the truncated graph
+iteratively delete state-credit pairs lacking a move whose every outcome
+remains safe and affordable. At most $N(K+1)$ strict deletion rounds
+are possible. Thus testing this many periods in the capped graph suffices.
+Credit magnitudes and the size of the public state space may be large.
+
+For real rates a complementary lower certificate is useful. Suppose a
+bounded function $z$ on a domain satisfies, for every admissible move,
+the existence of some outcome with
+\[
+ c+z(p')\ge r+z(p).
+\]
+If the domain contains all indefinitely viable moves and their relevant
+successors, nature can force $n$-period expenditure of at least
+$nr+z(p_0)-\max z$. Thus no replenishment $R<r$ suffices from any
+finite credit. When restricting to a viability domain, an operator leaving
+it on a possible outcome has already lost the infinite guarantee.
+
+\section{The shock and protection model}
+Start with seven active sites. The natural update is
+$F_i(x)=\mathbf1\{(Ax)_i\ge\theta_i\}$, where
+\[
+ A=\begin{pmatrix}
+ 1&0&3&0&0&2&2\\0&3&0&3&3&1&1\\1&1&3&3&0&0&0\\
+ 1&1&0&0&3&0&2\\0&2&1&3&0&1&0\\1&0&1&0&0&3&0\\2&1&3&0&3&0&1
+ \end{pmatrix},
+ \qquad\theta=(6,6,7,6,6,4,4)^\top.
+\]
+The controller first queries individual bits of $x$ adaptively and
+then chooses a set $a$ of at most $k$ sites. Nature may turn off at
+most one output of $F(x)$, after which all sites in $a$ are set to one.
+Protection costs $C(a)$, the sum of corresponding entries of
+$(3,4,4,4,4,4,1)$. At least six sites must be active after every step.
+
+Let $B$ be the set of zeros in $F(x)$. An action is safe against all
+shocks exactly when $B\subseteq a$ or at most one site is unprotected.
+Otherwise an unprotected natural zero and a second unprotected site
+can both be made zero. For any safe action, every unprotected site can
+be the unique missing site next period, by targeting it when needed.
+The all-active state is possible exactly when $B\subseteq a$.
+
+Write $p$ for the last protection set, initially all sites. Retain
+the all-active possibility plus every singleton absence $j\notin p$.
+The only potentially extraneous all-active state occurs with exactly
+one site unprotected and certainly absent. Including it does not change
+feasibility. Indeed a plan for the known singleton can omit queries and
+use its action also on the healthy state, where that action is safe.
+Every safe successor has the same list of possible singleton absences,
+and induction on the remaining horizon proves the assertion, starting
+from the common zero-step safety test. For perpetual safety one may use
+the same lifting recursively, following the singleton plan whenever
+the two possibilities cannot be distinguished. For $k\le5$ the
+information set is exact without this convention.
+
+\begin{lemma}\label{query}
+For a cap of $s$ free probes per period, put $L_a$ equal to the set
+of singleton absences on which action $a$ is unsafe, and let
+$w_a=C(a)+v(a)$ include any continuation value. The minimum worst
+payment plus continuation at $p$ is
+\[
+ \mathcal T v(p)=\max\left\{
+  \min_{a:\,|L_a\setminus p|\le s} w_a,\quad
+  \max_{j\notin p}\min_{a:\,j\notin L_a} w_a
+ \right\}.
+\]
+Only permitted actions are included. Empty minima are infinite and
+the empty outer maximum over $j$ may be omitted.
+\end{lemma}
+\begin{proof}
+Follow the all-active answers to the default action. Every missed
+singleton on which it fails must have been queried. Each possible
+singleton also needs some safe action. Conversely select a minimizing
+default, ask only about its failed singleton cases, and switch to a
+corresponding minimizing action when one is found. At most one can be
+absent. This realizes the bound.
+\end{proof}
+
+\section{Exact sustainable rates}
+\begin{theorem}[Finite calculation]\label{rates}
+With free queries the minimum sustainable replenishments are as follows.
+Each finite rate is attainable with zero startup credit. An entry $F_j$
+means no strategy guarantees safety through update $j$ even with unlimited
+credit, while $j-1$ updates can be secured.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Protection capacity $k$ & $s=0$ & $s=1$ & $2\le s\le7$\\
+\midrule
+1 & $F_2$ & $F_2$ & $F_2$\\
+2 & $F_2$ & $F_3$ & 8\\
+3 & $F_5$ & 9 & 8\\
+4 or 5 & 11 & 9 & 8\\
+6 or 7 & $21/2$ & 9 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+The accompanying \texttt{check.py} enumerates all eight safe physical
+states, all 128 masks and all eight shocks to verify the safe-action
+test and successor sets. For each of the 56 parameter pairs start
+with every allowed previous mask and the initial full set. Apply
+Lemma~\ref{query} with zero continuation inside the current domain,
+infinity elsewhere. Repeatedly discard infinite values to obtain
+either the first failure date or the maximal safe domain. This is the
+finite-horizon recursion without cost restrictions.
+
+For each surviving domain use the proposed rate $r$ and double all
+monetary quantities. The script computes integer vectors by iterating
+from zero the two operators
+\[
+ h\mapsto(\mathcal T h-r)_+,\qquad
+ z\mapsto\min(z,\mathcal T z-r).
+\]
+It checks $h\ge0$, $h(p_0)=0$, replays a witness query policy against
+every physical state for the upper inequality, and checks
+$\mathcal T z\ge r+z$ for the lower inequality. These finite checks
+certify optimality independently of the speed of the iterations.
+\end{proof}
+
+For $k=s=2$ a first payment of at least 4 is necessary even though all
+sites initially work. Protecting site 2 is in the viability domain while
+an empty first protection is outside it. With replenishment 7 and zero
+initial reserve the credit recursion permits five updates and fails
+at the sixth. These statements concern safety on every path.
+
+\section{The value of a paid probe}
+Now take $k=4$ with cost $\lambda\ge0$ per actual query and no count cap.
+A period must finish with a decision. A repeated or predetermined query
+can be removed. After a zero answer the state is known. Thus a tree of
+depth at most seven suffices.
+\begin{theorem}[Continuous price curve]
+The least rate from any finite startup credit is
+\[
+ r(\lambda)=\min\{11,\max(8+\lambda,4+7\lambda/2)\}.
+\]
+At that rate zero initial credit suffices from the healthy state.
+\end{theorem}
+\begin{proof}
+There are $1+\sum_{j=0}^4\binom7j=100$ possible period roots.
+A leaf reached at depth $d$ and choosing $a$ costs $C(a)+d\lambda$
+and leads to root $a$. The verifier constructs endpoint vectors at
+$0,3/2,8/5,2$, in units of $1/40$. For each consecutive endpoint
+pair $t_0,t_1$ and every root $p$ it checks the following two statements.
+\begin{enumerate}
+\item Some tree has every leaf satisfying at both endpoints
+$C(a)+dt_i+h_i(a)\le r(t_i)+h_i(p)$, with $h_i\ge0$ and
+$h_i(p_0)=0$.
+\item Every safe tree has some leaf satisfying at both endpoints
+$C(a)+dt_i+z_i(a)\ge r(t_i)+z_i(p)$.
+\end{enumerate}
+For reproducibility the tree check recurses over the currently known
+healthy set. Stopping allows every action safe on every remaining
+absence. Reading an untested $j$ either identifies that absence or
+adds $j$ to the healthy set. The first test takes existence over choices
+and universality over replies. The second reverses these quantifiers.
+In particular the second test uses a single reply witnessing both
+endpoint inequalities. Joining avoiding subtrees would otherwise give
+an avoiding tree. Each leaf corresponds to a genuine possible state,
+and that state can be produced by the preceding shock because $k=4$.
+The search for endpoint potentials uses the same finite minimization
+of worst bill plus continuation, now accounting for per-query fees.
+At $8/5$ the lower certificate can differ between adjacent intervals.
+
+Linear interpolation of each endpoint vector preserves both inequalities
+since the tree or witness leaf is common and $r$ is affine on each
+interval. Telescoping the lower certificate and maintaining the upper
+reserve prove the statement for every real price through 2.
+Beyond 2 monotonicity preserves the lower bound 11. Alternating masks
+$\{3,5,7\}$ and $\{3,5,6,7\}$ is safe without any readings and costs
+9 then 13, sustainable at 11 with balances 2 and 0.
+\end{proof}
+
+This pricing result depends on measuring before protection and applying
+protection last. A per-installed-sensor fee, correlated shocks or a
+different order of events changes the game. The slopes of the optimum
+describe sensitivity of a worst-case rate and need not count probes on
+a particular physical trajectory.
+
+\begin{thebibliography}{9}
+\bibitem{reif} J. H. Reif. The complexity of two-player games of incomplete
+information. \emph{Journal of Computer and System Sciences} 29 (1984), 274--301.
+\bibitem{energy} L. Brim, J. Chaloupka, L. Doyen, R. Gentilini and J.-F. Raskin.
+Faster algorithms for mean-payoff games.
+\emph{Formal Methods in System Design} 38 (2011), 97--118.
+\end{thebibliography}
+\end{document}

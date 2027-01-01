@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{One Message for Every Future Mean on a Hundred-Million-Cell Ring}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sender sees a complete ternary ring and transmits a fixed-length address. For each positive time requested afterwards the receiver must report the spatial mean with absolute error at most $0.01$. For a pair of complementary monotone rules and $10^8$ cells we give independently checkable bounds of 84 necessary and 399 sufficient bits. The lower bound uses an explicit family of guarded segments with space reserved for later insertions. The upper bound uses an auxiliary pattern count to control the increments of a scalar signal. Integer sampling constraints reduce the number of possible headers. The two bounds leave the optimum open.
+\end{abstract}
+
+\section{Uniform prediction}
+Fix $N=100\,000\,000$. Each cell takes values in $\{0,1,2\}$ on a periodic ring. The synchronous update reads the sum of the left, central and right cells and uses the seven outputs $0000122$ in increasing order (rule 2025). The alternative fixed rule $0012222$ (2169) is its conjugate by $x\mapsto2-x$. Let $S_t$ be the sum in frame $t$.
+
+\begin{theorem}
+For either public rule, let $b_*$ be the minimum number of bits sent once after full observation of the initial word, so that a deterministic receiver can report $S_t/N$ within $0.01$ for every initial word and every positive integer $t$. Then
+\[
+                            84\le b_*\le399 .
+\]
+\end{theorem}
+
+Addresses select real-valued trajectories. The tolerance in sum units is $E=10^6$, and $W=2E$. Two words whose sums ever differ by more than $W$ cannot share an address. Conversely, if an address class has diameter at most $W$ at every time, coordinatewise midpoints give a valid answer. This is the elementary covering criterion for the uniform metric \cite{entropy}. We present an explicit construction and finite certificates distilled from the project calculations \cite{project}. The query time need not be known at encoding. Costs of observation, computation and storage are separate. It suffices to work with rule 2025, since complementing a decoded mean $c$ gives $2-c$.
+
+\section{A family separated at different times}
+Two adjacent zeros are permanent. We concatenate blocks with one zero at each end, and pad with zeros. The intervening interiors evolve independently. Let $C(d)=2(12)^d$ for nonnegative integers $d$, with parentheses indicating repetition. For a list $\mathbf d$ concatenate the $C(d)$ in order and add one 2 at either end. Call the resulting interior length $H$. For even $H$ its contribution in frame $s$ is
+\begin{equation}\label{seg}
+                 2(H-s)_+-\sum_{d\in\mathbf d}(d-s)_+ .
+\end{equation}
+To check this, updating a chunk between external twos replaces its index zero by zero and its positive index $d$ by the list $(0,d-1,0)$. Indeed the isolated ones between twos become twos and the internal twos between ones become ones. The list substitution preserves length and reduces every positive index by one apart from added zeros. On the first update the outer twos become ones. When $H\ge4$ the substituted list has a zero at both ends because the original nonempty list has an even number of entries. On the next update the outer ones become zeros, while the neighboring twos remain twos. Removing the two outer cells gives a new interior of length $H-2$ with indices reduced twice, discarding the two padding indices. The base $H=2$ evolves $22\to11\to00$. Counting the surviving ones at even times and at the intervening first updates proves \eqref{seg}.
+
+Start a block of height $H$ with $H-2$ unused zero indices, representing pure twos. Replacing $2d+1$ of these indices by a single $d$ preserves height. By \eqref{seg} the effect is exactly $-(d-s)_+$ at time $s$. For a collection of such blocks with unused counts $f_l$, let
+\[
+                 A_d=\sum_l(f_l-2d)_+ .
+\]
+If $A_d>0$ an insertion of index $d$ is possible. It decreases each $A_e$ by at most $2d+1$. Thus $n$ insertions are possible if $A_d\ge n(2d+1)$.
+
+\subsection{A decreasing sequence of deadlines}
+The 74 rows in \texttt{tiers.txt} give $(t,p,n,w,h,c,k)$ in order of strictly decreasing deadline $t$. Denote the next deadline by $v$, using 1 for the last. Each tier admits zero, positive or negative integer choices. One positive unit normally adds $p$ fresh blocks of height $t$ at cost $w$ in a length budget of 997. The checker verifies
+\[
+             t\equiv0\pmod2,\qquad 997p(t+2)\le wN,\qquad
+             2p(t-v)>2\,000\,030
+\]
+for $t>26$. This increases the sum at $v$ by more than the required separation while leaving all frames from $t$ on unchanged.
+
+For $t\le26$ one positive unit instead concatenates $p$ copies of the corresponding word from \texttt{seeds.txt} inside one guarded block. On the periodic word the checker verifies sum $a$ at $v$ and zero at $t$, with $v$ smaller than the period length $l$ of the supplied representation. Clipping to a guarded block cannot increase any cell by monotonicity. The interior $p-2$ copies agree with the periodic evolution through $v$ by radius-one locality. The verified inequalities $997(pl+2)\le wN$ and $(p-2)a>2\,000\,030$ suffice. No credit is assigned to these short blocks.
+
+A negative unit inserts $n$ indices $t$ into older blocks, at cost $h$ from a second integer budget of at most 247. When such a purchase is allowed the checker verifies
+\[
+             247n(2t+1)\le hN,\qquad n(t-v)>2\,000\,030 .
+\]
+Thus all nonzero choices at a tier, counted in units along either direction, differ from each adjacent choice by more than $2\,000\,030$ at $v$. Subsequent tiers have deadline at most $v$ and cannot alter that comparison. Distinct leaves are therefore separated at their first different choice.
+
+\subsection{Certifying room for insertions}
+Write $(b,s)$ for remaining length units and available insertion credits. Initially $(b,s)=(997,0)$. The first $k$ positive units of the current tier can earn $c$ credits apiece. To ensure that these credits refer to usable space, use a state $m$ initially zero and maintain, for all current and future deadlines $d$,
+\[
+                        sN\le247 A_d+R_m(d).
+\]
+The numbers $R_m(d)$ are initially zero. If the number of credited units is $a$, the next state is
+\[
+ \tau(m,a)=\min(4,(m-1)_++a)
+\]
+at zero-based tiers 36 through 62, and zero elsewhere. For every next state take the maximum over all sources and $0\le a\le k$ of
+\[
+     R_m(d)+a\big(cN-247p(t-2-2d)_+\big)_+ ,
+\]
+using zero for an empty maximum. This suffices because each credited unit adds $p(t-2-2d)_+$ usable room. Extra uncredited units only help. Put $g_m=\lceil R_m(t)/N\rceil$. A purchase of $q$ negative units is allowed only if $qh+g_m\le s$. Then
+$247 A_t\ge qhN\ge247qn(2t+1)$, so these insertions are possible and their payment preserves the invariant at every subsequent deadline. This proves physical realizability inductively. The length prices limit total physical space to $N$.
+
+Let $X$ denote the next tier's tables, each identically one after the final tier. The current count is
+\begin{align*}
+ Y_m(b,s)={}&
+ \sum_{\substack{q\ge0,\ qw\le b\\s+a_qc\le247}}
+        X_{\tau(m,a_q)}(b-qw,s+a_qc)\\
+ &+\sum_{\substack{q\ge1\\qh+g_m\le s}}
+        X_{\tau(m,0)}(b,s-qh),\qquad a_q=\min(q,k).
+\end{align*}
+Only the first sum includes zero. The supplied integer recurrence gives
+\[
+        Y_0(997,0)=10\,019\,238\,758\,016\,811\,979\,166\,675>2^{83}.
+\]
+For reproducibility, \texttt{replay} first sums the unrestricted positive axis in strides $w$ using the state for $k$ credits. For each $a=k-1,\ldots,0$, it replaces the table by the term with $a$ credits plus the prior table shifted by $(-w,c)$, omitting out-of-range cells. This is the first sum by splitting off its first term. The second sum uses strides $h$ starting at the reserve. Python arbitrary-precision integers are used in all 182 tables. This proves necessity.
+
+\section{A pair of monotone quantities}
+First, the sum stabilizes by time $N$. A word with a zero is bounded above by the corresponding single-zero word in a sea of twos. The latter produces the local strings $111$, $101$, $000$ with all other cells still twos. Between permanent zeros a run of $l\ge4$ twos shrinks by two twos in two updates. Runs of lengths 1, 2 and 3 vanish in 1, 2 and 3 updates respectively. Thus the original word vanishes by $N$. An initial $111$ is dominated by frame one of the same comparison. With neither zeros nor $111$, a cyclic occurrence of $1121$ or $1211$ produces $111$ after one update and is covered by the same frame-one comparison. Otherwise every $11$ has at least two twos on either side and persists. Isolated ones produce a new one precisely at the central two of $121$. Each finite alternating chain loses one isolated one per step, without merging. A strictly alternating ring flips with constant sum.
+
+Let $P_t$ count centers of $212$ and $Q_t=S_t+P_t$. Then $P_t\le N/2$ and $Q_t\le2N$. The only five-symbol preimage of $212$ is $21212$. Thus chains of markers spaced two sites apart shrink by one marker per step, except for full alternation, which keeps its count. In particular $c_t=P_t-P_{t+1}$ is nonnegative and nonincreasing.
+
+\begin{lemma}\label{drop}
+For $j\ge i\ge2$, the losses $d_i=Q_i-Q_{i+1}$ satisfy $0\le d_j\le 2d_i$.
+\end{lemma}
+\begin{proof}
+Here we give an integer certificate with local weights rather than assuming regularity of the observed means. Start with all six-letter words. Twice replace the current set by the six-letter images of eight-letter words whose three consecutive six-letter subwords belong to the set. These sets decrease and include the true windows at the corresponding times. From time two onward the last set of 297 words suffices. There are 1,505 admitted eight-letter words.
+
+Use the explicit six-letter function $b$ in \texttt{WEIGHT} in the checker, with unlisted entries zero. For each admitted eight-letter word take its inner six letters $x$ and its six-letter update $y$. Set $q(x)=x_2+\mathbf1_{\{x_1x_2x_3=212\}}$ with indices from one, and $d=q(x)-q(y)$. Treat the first and last seven letters as vertices of a directed edge. For each of the three weights
+\[
+              2d-b(x),\qquad b(x)-4d,\qquad b(y)-b(x)
+\]
+the checker verifies an integer vertex potential with weight bounded by terminal minus initial potential on every edge. It generates potentials by raising each terminal value to the maximum of itself and incoming initial values plus edge weights, starting from zero, then tests all inequalities. Summing on the ring cancels potentials. With $B_i$ the sum of $b$ over frame $i$ we get $2d_i\le B_i\le4d_i$ and $B_{i+1}\le B_i$. The lemma follows.
+\end{proof}
+
+\section{Tracking a signal with a binary word}
+Apply the following construction to $A_i=Q_{i+2}$ with $(f,D)=(2,1388889)$ and to $A_i=P_{i+2}$ with $(f,D)=(1,675676)$. Write $\delta_i=A_i-A_{i+1}$, so $\delta_j\le f\delta_i$ for $j\ge i\ge0$. Define, for $0\le j<27$,
+\[
+ H_j=\max_{2^j\le i\le2^{27}}\delta_i,\qquad
+ x_j=\left\lfloor\frac{2^j H_j}{2fD}\right\rfloor,\qquad x_{27}=0.
+\]
+On $2^j\le i<2^{j+1}$ each loss lies between $Dx_{j+1}/2^j$ and $2fD(x_j+1)/2^j$. The next peak and the loss inequality give the lower bound. Sum these constant rates to define cumulative lower and upper functions $L_A,U_A$, starting at frame 3 and ending at frame $2^{27}+2$. The public headers are the two sample lists.
+
+At each frame define
+\[
+       T=U_Q+U_P-L_Q-L_P,\qquad Y=U_P-L_Q-S.
+\]
+The bounds on the two losses imply $0\le\Delta Y\le\Delta T$. Regard $Y$ as a function of $T$ by linear interpolation, identifying equal clock readings. Quantize each of $S_1,S_2,S_3$ by the integer bin $\lfloor S_i/(W+1)\rfloor$ with center $(W+1)\lfloor S_i/(W+1)\rfloor+E$. Start the estimate of $Y$ at the negative third center. In each clock interval of length $W$ (the last may be shorter) keep the estimate fixed unless the true endpoint exceeds the current estimate by more than $E$. In that case increase the estimate with slope one throughout the interval. If the starting error is at most $E$, the ending error is also at most $E$ since the increment of $Y$ is between zero and the interval length, at most $2E$. The signed error is monotone on the interval, so the bound holds at every intermediate time. Inverting the formula for $Y$ yields the desired estimates, extending the frame-$N$ answer indefinitely.
+
+\subsection{Charging the direction word}
+Let $m$ be the number of intervals, $k$ the number of rises, and $w=m+3k$. At the terminal clock $mW<T+W$. If there is a last rise, the preceding $k-1$ rises were full and the switching inequality implies $kW<Y_{\rm end}-Y_{\rm start}+W$. The same bound holds for zero rises. Thus using $S_{\rm end}\ge0$,
+\[
+ Ww<U_Q-4L_Q+3Q_3+4U_P-L_P-3P_3+4W ,
+\]
+where all cumulative rates on the right are at the terminal point.
+
+Set $A=2N-Q_2$, $B=N/2-P_2$, $C=Q_2-Q_3$, $c=P_2-P_3$. The first Q sample satisfies $Dx_0\le C/2$ and the first P sample $Dx_0\le c/2$. Each $Dx_j$ for $j>0$ is bounded by the sum of losses on $[2^{j-1},2^j)$ via the peak inequality. Hence $D\sum x_j\le A_0$ in either construction. For Q all internal samples cancel in the budget expression, giving
+\[
+ U_Q-4L_Q+3Q_3=4D(27+x_0)+3Q_3
+                    \le750\,000\,012-3A-C.
+\]
+For P use $2c\le B$ from the two preceding marker losses. Then
+\[
+ \begin{split}
+ 4U_P-L_P-3P_3&\le216D+Dx_0+7P_2-3P_3\\
+              &\le345\,946\,016-9B/4.
+ \end{split}
+\]
+Multiplying the strict budget inequality by four and using integrality gives
+\begin{equation}\label{charge}
+      12A+9B+4C\le R(w)=4\,415\,784\,111-8\,000\,000 w .
+\end{equation}
+In particular $w\le551$.
+
+\section{Counting one common address}
+For each header, $x_{j+1}\le2x_j+1$ since $H_j$ is nonincreasing. Its sample sum is at most 143 for Q and 73 for P. At index $j$, admit $i$ only if the half-open interval $[2fDi,2fD(i+1))$ contains a multiple of $2^j$, because $H_j$ is integral. Let $V_j(h,b)$ count remaining sequences with first entry at most $h$ and sum at most $b$. Then $V_{27}=1$ and
+\[
+ V_j(h,b)=\sum_{\text{admitted }0\le i\le\min(h,b)}
+                         V_{j+1}(2i+1,b-i).
+\]
+Starting $h=b$ at the corresponding budget gives capacities
+\[
+ 521\,377\,663\,230\,599\,430\,853\,584,\qquad
+ 213\,647\,596\,609\,979\,234 .
+\]
+Both headers fix $m$. Direction words with weight at most $b$ cost at most $F(b)$ addresses, where $F(0)=\cdots=F(3)=1$ and $F(b)=F(b-1)+F(b-4)$ for $b\ge4$. Indeed pad a word of known length with trailing zeros to exact weight $b$ and count by its first bit of weight one or four. Recover the original by keeping its first $m$ bits.
+
+Subtract $3N/2$ from each of the first three sums and denote the results by $u,y,z$ in that order. The weight bound constrains their bins. With $R=R(w)$ we use
+\[
+\begin{gathered}
+ -12y\le R,\quad 9y\le R,\quad
+ 51y-R\le70u,\quad 42u\le33y+R,\\
+ \max(13y,-8y)-R\le4z,\qquad 42z\le54y+R .
+\end{gathered}
+\]
+For a direct certificate first replace $R$ by the smaller $12A+9B+4C$ of \eqref{charge}. Write each left-minus-right difference as a sum of local contributions. A nine-cell initial window determines the central cell in frames 1 through 3 and both marker indicators in frames 2 and 3. Distribute each constant proportional to $N$ uniformly over the sites. Double to clear halves. Treat each of the $3^9$ windows as an edge from its first to last eight cells. The routine \texttt{slopes} checks seven potential inequalities exactly as in Lemma \ref{drop}. This certifies all the displayed bounds by telescoping.
+
+Divide weights into consecutive groups. Use $R$ at the smallest weight of the group and intersect the middle bin with $[-R/12,R/9]$. For integer implementation retain a lower endpoint rounded down and an upper endpoint rounded down after testing intersection. If these are $l,h$, bound $70u$ below by $51l-R$, $42u$ above by $33h+R$, $4z$ below by $\max(13l,-8h)-R$ and $42z$ above by $54h+R$. Count the resulting first and third bin ranges by products and sum over middle bins. Keep every triple for the first group. The exact counts are
+\[
+\begin{array}{c|rrrrrrr}
+\text{last weight}&515&530&536&542&545&548&551\\\hline
+\text{triples}&1\,000\,000&5066&1288&565&179&82&27 .
+\end{array}
+\]
+Multiplying each count by $F$ at that group's last weight, summing, and multiplying by both header capacities gives a number below $2^{399}$. Lexicographic numbering within each finite set and concatenating the disjoint groups by cumulative sizes gives one fixed-length address. This proves sufficiency.
+
+\section{Reproduction and limits}
+Run \texttt{python3 -B check.py} with NumPy available. The checker uses Python integers, including object arrays for the large recurrence. It verifies the physical tier conditions, computes the lower count, constructs and checks the local potentials, and verifies the upper counts. The bounds address uniform precision throughout a deterministic trajectory. They neither identify the optimal bit count nor assert comparable requirements for a preannounced time, other rules or partial observations.
+\begin{thebibliography}{9}
+\bibitem{entropy} A. N. Kolmogorov and V. M. Tikhomirov.
+$\varepsilon$-entropy and $\varepsilon$-capacity of sets in function spaces.
+\emph{Uspekhi Matematicheskikh Nauk} 14(2), 1959, 3--86.
+\bibitem{project} SimonkingCat. \emph{Full-horizon prediction on ternary rings}, project calculations on local certificates, trajectory separation and integer sampling, December 2026. All required numerical inputs are supplied here.
+\end{thebibliography}
+\end{document}

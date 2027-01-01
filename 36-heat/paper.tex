@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\title{Three Information Scales for a Heat Ring\\with a Chaotic Readout}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A nearest-neighbour heat average is observed through a small
+additive field of quartic Chebyshev iterates. At diffusive time
+and window length proportional to $N^2$ on a ring of $N$ sites,
+the readout is uniformly within $N^{-1}+O(N^{-2})$ of a continuum
+heat solution. Yet a single message reproducing the entire window
+to accuracy $\alpha/N$ requires three different orders of bits.
+For $\alpha>1$ the cost is asymptotic to a specified constant
+times $(\ln N)^{3/2}$. It is of order $(N^3\ln N)^{3/5}$ at
+$\alpha=1$ and $N^3$ for $\alpha<1$. The equality case uses
+paired sites and oppositely ordered excursions near the endpoints
+of the chaotic coordinate.
+\end{abstract}
+
+\section{Dynamics and prediction}
+
+Let $N\ge3$, index sites modulo $N$, and put
+\[
+ (Hu)_j=(u_{j-1}+2u_j+u_{j+1})/4,\qquad
+ P(z)=8z^4-8z^2+1.
+\]
+Apply $P$ componentwise. With amplitude $\eta>0$ the observed
+field $x$ and internal field $z$ update by
+\[
+ z'=P(z),\qquad x'=Hx+\eta(P(z)-Hz).
+\]
+Initial data range over $|z_j|\le1$ and $|x_j-\eta z_j|\le1$.
+The exact coordinate change $u=x-\eta z$ gives $u'=Hu$ and
+$x=u+\eta z$. The initial $u,z$ range independently in the cube.
+Since $H$ is stochastic and $P(\cos\theta)=\cos(4\theta)$, the
+domain is invariant. This specific decomposition is an assumption
+of the model.
+
+An encoder knows the full initial state. One fixed-length message
+must allow a decoder to report every site of $x$ at times
+$m,\ldots,m+T-1$, with maximum absolute error at most $e$ for
+every allowed initial state. Let $M$ be the minimum number of
+messages and $B=\lceil\log_2 M\rceil$. This is a covering problem
+of the type used in metric entropy \cite{entropy}, in the maximum
+norm with unrestricted real reconstruction tables. Any set of
+trajectories separated pairwise by strictly more than $2e$ gives
+a lower bound on $M$. Computation and precision inside the
+encoder are uncharged. We make no priority claim for the
+underlying covering or Fourier methods.
+
+\begin{theorem}\label{main}
+Fix $t,c,\alpha>0$ and set
+\[
+ m=\lceil tN^2\rceil,\qquad T=\lceil cN^2\rceil,\qquad
+ \eta=1/N,\qquad e=\alpha/N .
+\]
+As $N\to\infty$ the optimal bit budget satisfies
+\[
+\begin{array}{c|l}
+ \alpha>1 & B\sim \dfrac{4}{3\pi\sqrt t\,\ln2}(\ln N)^{3/2}\\[5pt]
+ \alpha=1 & B=\Theta_{t,c}((N^3\ln N)^{3/5})\\
+ 0<\alpha<1 & B=\Theta_{\alpha,t,c}(N^3).
+\end{array}
+\]
+In particular, if $1/2<\alpha<1/\sqrt2$, then
+$NT\le B\le NT+O_\alpha(N\log N)$.
+\end{theorem}
+
+\section{The heat approximation and its coding cost}
+
+Set the initial value of the periodic continuum heat equation
+$\partial_s U=\tfrac14\partial_{rr} U$ on the unit circle to
+$u_j(0)$ on each cell of width $1/N$ centred at $j/N$.
+For the Fourier solution on a circle see \cite{heat}.
+Uniformly over all these initial data and all $l\ge m$,
+\begin{equation}\label{macro}
+ \max_j|x_j(l)-U(l/N^2,j/N)|\le\eta+O_t(N^{-2}).
+\end{equation}
+Indeed, let $s=l/N^2$ and $\theta=\pi k/N$ for frequency $k$.
+The normalized discrete Fourier coefficients have modulus at most
+one. Integrating the step function over each cell shows that its
+continuous coefficient at $k$ is the corresponding discrete
+coefficient times $\sin\theta/\theta$, interpreted as one at
+zero. The continuum multiplier is $e^{-\pi^2sk^2}$ and the discrete
+one on the principal frequency band is $\cos^{2l}\theta$.
+The latter is at most the former, by $\tan y\ge y$ on the
+positive half of the band. Take a single Nyquist representative
+when $N$ is even.
+
+For $|\theta|\le\pi/4$ one has
+$0\le-2\ln\cos\theta-\theta^2\le 2\theta^4/3$,
+by integrating $\tan^2 y\le4y^2$ and then $2(\tan y-y)$.
+Including the step-function factor, the multiplier difference is
+bounded by $C\theta^2(1+\pi^2 s k^2)e^{-\pi^2 s k^2}$.
+Summing over these frequencies costs $O_t(N^{-2})$ since
+$(1+a)e^{-a}\le C e^{-a/2}$. All remaining continuous and
+discrete terms have Gaussian tails at $|k|>N/4$ and cost at most
+the same order. Adding the internal field proves \eqref{macro}.
+
+\subsection{Covering the heat field}
+
+Write $r_k=\cos^{2m}(\pi k/N)\le e^{-\pi^2 t k^2}$ for the
+attenuation by time $m$. Use a real orthonormal Fourier basis
+under the site-average inner product, with basis elements bounded
+by $\sqrt2$. Real coefficients of an initial field have absolute
+value at most one. Retain frequencies through $K$, using
+$D=\min(2K+1,N)$ real coordinates with their multiplicities.
+
+When $\Delta=e-\eta>0$, discard the internal field and cover
+the heat field at time $m$ to accuracy $\Delta$. Propagating that
+approximation by $H$ never increases the error. Choose $K$ so the
+omitted complex tail $2\sum_{k>K}e^{-\pi^2 t k^2}$ is at most
+$\Delta/2$, or keep all frequencies. Quantize each real
+coefficient in $[-r_k,r_k]$ to radius $\Delta/(4D)$.
+The reconstructed field has error at most $\Delta$. Conversely,
+hold the internal trajectory fixed. Independent initial real
+coefficients in $[-1/(2D),1/(2D)]$ on the retained modes give
+valid initial fields. A maximum-norm error at most $e$ in the first
+reported frame implies coefficient errors at most $e$ by
+Cauchy--Schwarz. Comparing box volumes, using only coordinates with
+a lower ratio exceeding one, gives
+\begin{equation}\label{volume}
+ \prod_k\max\{1,r_k/(2De)\}\ \le M\le\
+ \prod_k\max\{1,\lceil4D r_k/\Delta\rceil\}.
+\end{equation}
+The products count real multiplicity. This comparison allows
+arbitrary decoder centres.
+
+For $\alpha>1$ put $L=\ln(1/e)$ and take
+$K=O_{t,\alpha}(\sqrt L)$ large enough for the tail and to contain
+every mode with $\pi^2tk^2\le L$. Uniformly on those retained,
+$\ln r_k=-\pi^2tk^2+O_t((k^2+k^4)/N^2)$ by the preceding expansion.
+Since $\Delta/e$ is a positive constant, taking logarithms in
+\eqref{volume} gives
+\[
+ \ln M=\sum_{k\in\mathbb Z}(L-\pi^2tk^2)_+
+ +O_{t,\alpha}\left(\sqrt L\ln(L+2)+L^{5/2}/N^2\right)
+ \sim\frac{4L^{3/2}}{3\pi\sqrt t}.
+\]
+Here $y_+=\max(y,0)$. The logarithmic factors in the error come
+from $D$, rounding and fixed ratios. The sum is asymptotic to
+the integral of the positive part of the parabola by rescaling.
+This proves the first line of Theorem~\ref{main}. We will also
+use the upper construction alone. Covering the heat field to
+accuracy $0<\Delta<1/2$ costs
+$O_t((1+\ln(1/\Delta))^{3/2})$ bits, uniformly in $N,T$,
+by taking $K=O_t(\sqrt{1+\ln(1/\Delta)})$ or all modes.
+
+\section{Endpoint visits and the fine side}
+
+Write $z=\cos(\pi s)$, $0\le s\le1$. For a specified next phase
+$s'$ choose either inverse branch $s=s'/4$ or $s=1-s'/4$.
+Call the choices positive and negative. Every finite sign word
+can be realized by working backwards from terminal phase zero,
+including an arbitrary prefix before time $m$. If a sign has
+at least $k-1$ positive signs following it consecutively, then its
+value is within $5\cdot16^{-k}$ of the corresponding endpoint,
+by $1-\cos y\le y^2/2$. Terminal phase zero permits arbitrary
+positive padding.
+
+Take a block of length $h+k$. In its first $h$ positions place
+at most one negative sign, leaving the rest positive. Order the
+$h+1$ choices by absence first and then by increasing position.
+For two different choices, at the later negative position the
+earlier choice has a positive sign and the later choice a negative
+one. Both have at least $k-1$ following positives. If the earlier
+choice has no negative, use the negative of the other choice.
+These statements concern the same site.
+
+For $\alpha<1$, fix $u(0)=0$ and choose $k$ with
+$5\cdot16^{-k}<1-\alpha$. Independent choices across sites and
+complete blocks give
+$M\ge(h+1)^{N\lfloor T/(h+k)\rfloor}$ by strict separation.
+Taking $h=1$ gives $\Omega_\alpha(NT)$ bits. Quantizing the
+initial heat field to $e/2$ and the chaotic contributions to
+$e/2$ at each site and time costs $O_\alpha(N\log N+NT)$ bits.
+For $1/2<\alpha<1/\sqrt2$, every unrestricted binary word is
+separated, since both branches have $|z|\ge1/\sqrt2$.
+One bit per site per time suffices for the sign with representative
+$\pm\eta/2$, plus a heat code at accuracy $e-\eta/2$.
+This proves the fine regime.
+
+\section{Critical upper bound}
+
+For integer $k\ge1$ put $d=16^{-k}$ and mark times with
+$z<-1+d$ at each site. Both endpoints map to one and $|P'|\le16$
+on the interval, so the following $k$ values are nonnegative.
+In each block of $k+1$ positions one need only specify a single
+mark position or its absence. Use representatives $-1+d/2$ and
+$d/2$ for marked and unmarked values. The internal-coordinate
+error is at most $1-d/2$. At $e=\eta$ this leaves
+$\Delta=\eta d/2$ for heat.
+Put
+\[
+ k=\lceil(N^3\ln N)^{2/5}\rceil .
+\]
+The heat bound and the mark count give
+\[
+ B\le O_t((k+\ln N)^{3/2})+
+ N\left\lceil T/(k+1)\right\rceil\log_2(k+2)+1
+ =O_{t,c}(k^{3/2}).
+\]
+
+\section{Critical lower bound}
+
+The equality case requires two different sources of variation to
+reinforce each other. We first choose many heat fields that stay
+distinguishable at nearly all sites. Then we place chaotic endpoint
+visits on adjacent sites in opposite time orders. This makes the
+argument work for either sign of a local heat difference.
+
+\subsection{Many separated heat fields}
+
+Keep the preceding $k$ and take $d=\lfloor\gamma\sqrt k\rfloor$
+with a small fixed $\gamma>0$. Use the initial fields
+\[
+ u_j(0)=\sum_{v=1}^d a_v\cos(2\pi vj/N),\qquad
+ a_v\in[0,1/d]\cap 2^{-k}\mathbb Z .
+\]
+They satisfy the amplitude bound and number at least $2^{kd/2}$
+for large $N$, since $2^k/d\ge 2^{k/2}$. Every retained frequency
+throughout the reporting window has attenuation at least $2^{-k}$.
+Indeed $d=o(N)$, $m+T\le(t+c+2)N^2$ and
+$-2\ln\cos y\le2y^2$ for small $y$. Choose
+$2\pi^2(t+c+2)\gamma^2<\ln2$.
+
+For two distinct fields let $D_j(l)$ be their heat difference at
+site $j$ and time $l$. At each report time at least one complex
+Fourier coefficient has modulus at least $2^{-2k-1}$. Put
+$a=2^{-3k}$. At most $2d$ sites have $|D_j(l)|\le a$.
+Otherwise multiply the trigonometric polynomial by the $d$th
+power of its unit-circle variable, producing a polynomial of
+degree at most $2d$. Interpolate at $2d+1$ such sites. The
+distance between distinct $N$th roots of unity is at least $4/N$.
+Each Lagrange numerator has coefficient absolute sum at most
+$2^{2d}$. Hence every coefficient has modulus at most
+\[
+ (2d+1)a(N/2)^{2d}<2^{-2k-1},
+\]
+since $d\ln N=o(k)$. This is a contradiction.
+
+\subsection{Common signs on most paired blocks}
+
+Pair sites $(0,1),(2,3),\ldots$ and discard a possible singleton.
+Split the window into $q=\lfloor T/(2k)\rfloor$ full time blocks
+of length $2k$, ignoring the remainder. A pair and a block are
+good for the given two fields if on both sites throughout the
+block the heat difference has one common sign and magnitude
+greater than $a$.
+
+At each block start at most $2d$ pairs contain a site of magnitude
+at most $a$, and at most $2d$ further pairs straddle a spatial
+zero by the degree bound for a nonzero trigonometric polynomial.
+For a fixed site, extend time continuously by real powers of
+the positive retained eigenvalues. Each of
+$D_j(l)\pm a$ is a sum of at most $d+1$ real exponentials with
+distinct exponents and nonzero constant term. Such a sum has at
+most $d$ distinct zeros. Divide by the lowest exponential and
+differentiate to remove a term, then induct by Rolle's theorem.
+Thus across all blocks at most $2Nd$ additional pair-block
+combinations can encounter either threshold. We use disjoint time
+intervals from the first to the last reported sample of each
+block. The number of good combinations is at least
+\[
+ G=(\lfloor N/2\rfloor-4d)q-2Nd\ \ge\ NT/(16k)
+\]
+for large $N$, since $d/N\to0$ and $dk/T\to0$.
+
+\subsection{A simultaneous packing}
+
+Select $J=\lfloor\exp(\beta k^{3/2})\rfloor$ distinct initial
+heat fields, with $\beta>0$ small enough that $J\le2^{kd/2}$.
+For each field and each pair-block combination independently,
+draw a uniform index $r\in\{0,\ldots,k-1\}$. Place a negative
+branch at position $r$ in the first site and $k-1-r$ in the
+second. All other branches are positive. Backward construction
+gives genuine trajectories.
+
+If two fields have different indices on a good combination,
+the field with higher heat there has its negative visit earlier
+at one of the sites. At that site's later negative visit, its own
+chaotic coordinate is close to the positive endpoint and the
+other to the negative endpoint. The reading difference exceeds
+$2\eta$ because
+$a=2^{-3k}>10\eta16^{-k}$ for large $N$. Thus the probability
+that the pair fails to separate is at most $k^{-G}$. Since
+$NT\ln k/k=\Theta_c(k^{3/2})$, decreasing $\beta$ if necessary
+gives $J^2 k^{-G}<1$. A union bound produces one deterministic
+choice separating every pair, whence
+$B\ge\log_2 J=\Omega_{t,c}(k^{3/2})$.
+This completes the proof of Theorem~\ref{main}.
+
+\section{Interpretation and reproducibility}
+
+The continuum estimate compares each discrete input with its own
+step-function heat solution. It is uniform in the initial data
+after the specified diffusive delay. Such convergence alone cannot
+determine the number of messages when the requested tolerance
+shrinks with the amplitude. The critical lower bound uses the
+available low-frequency heat modes and the freedom to choose
+chaotic initial conditions independently site by site. It gives
+an order of growth and no leading constant at equality. Fixed
+ring size and increasing window length are a different limit.
+
+The accompanying verifier checks the coordinate identity, finite
+symbol constructions and an exact sparse-mark count on small
+instances. The existence argument and asymptotic estimates are
+the mathematical proof above. There is no claim of an efficient
+algorithm for finding the simultaneous packing.
+
+\begin{thebibliography}{9}
+\bibitem{entropy} Encyclopedia of Mathematics.
+\href{https://encyclopediaofmath.org/wiki/Epsilon-entropy}{Epsilon-entropy}.
+\bibitem{heat} A. Peirce. Introductory lecture notes on partial
+differential equations, Lecture 12, University of British Columbia.
+\href{https://www.math.ubc.ca/~ward/teaching/m316/lecture12.pdf}{Periodic heat equation}.
+\end{thebibliography}
+\end{document}

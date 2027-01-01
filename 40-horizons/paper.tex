@@ -1,0 +1,372 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\title{How Far Ahead Must an Observation List Be Tested?\\[3pt]\large Finite Markov forecasts and sharp stability thresholds for five votes}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A forecaster knows a public record and may retain a fixed subset
+of labelled observations of a finite initial state. We characterize
+the shortest prefix of forecasts whose error test is sufficient
+for every subset. The answer depends on the first appearances of
+inclusion-minimal sets of observations that distinguish conflicting
+states. We give exact tests for zero error and for kernels with
+positive row overlap, and arbitrarily accurate bounds for general
+finite rational kernels. For a five-voter model the first forecast
+alone decides feasibility under a specified range of heterogeneous
+perturbations. Two sharp radii distinguish when a single observation
+is guaranteed to suffice and when the total alone can first suffice.
+A larger perturbation can delay failure until the fourth forecast.
+\end{abstract}
+
+\section{The finite observation problem}
+
+Let $P$ be a known stochastic matrix on $M$ states $X$.
+The first forecast is a real column $q_1$ and subsequent ones
+are $q_{t+1}=Pq_t$. For a one-step-ahead conditional expectation
+of $f$, use $q_1=Pf$. A forecast need not predict a realized
+sample of the process. At the initial state $x$ the observer knows
+a public record $c(x)$ and observes $v_i(x)$ for $i$ in a fixed
+list $S\subseteq I$, where $I$ is finite. This list is chosen
+after the model is specified, before any initial observations.
+A decoder may use the entire record and time index for each
+forecast, without additional measurements. The model therefore
+has no message-size or decoding cost constraint.
+
+Finite-horizon equality relates to the linear algebra behind
+probabilistic automaton equivalence \cite{tzeng}. Contraction of
+the range of a column is the classical Dobrushin estimate
+\cite{gaubert}. We give direct proofs of the forms used here.
+Our focus is the shortest horizon that correctly decides every
+fixed observation list at a given tolerance. No claim of priority
+is made for the general linear algebra or contraction techniques.
+
+Write $x\sim_S y$ when the public record and the readings on $S$
+coincide. At tolerance $e\ge0$ the optimal error through horizon
+$k$, allowing $k=\infty$, is
+\begin{equation}\label{risk}
+ E_k(S)=\tfrac12\max_{x\sim_S y}\sup_{1\le t\le k}
+ |q_t(x)-q_t(y)|.
+\end{equation}
+Indeed, every common answer has error at least half the distance
+between two compatible inputs. At each time, the midpoint of the
+minimum and maximum over a record attains the bound. We take
+$E_0=0$. A list passes the test if $E_k(S)\le e$.
+
+\section{The shortest simultaneous horizon}
+
+Set $D(x,y)=\{i\in I:v_i(x)\ne v_i(y)\}$. Let $\mathcal F_k$ consist
+of the sets $D(x,y)$ of pairs with equal public record and
+$|q_t(x)-q_t(y)|>2e$ at some $1\le t\le k$. A list passes
+precisely when it intersects every member of $\mathcal F_k$.
+This convention accommodates the empty set as a conflict, in
+which case no list passes. Equalities at $2e$ are allowed.
+
+\begin{theorem}\label{time}
+A horizon $k$ decides every list correctly for the entire future
+if and only if each $D\in\mathcal F_\infty$ contains some
+$B\in\mathcal F_k$. The smallest such $k$ is
+\[
+ k_*=\max_{D\in\min_{\subseteq}\mathcal F_\infty}
+          \min\{t:D\in\mathcal F_t\},
+\]
+where the maximum of an empty family is zero.
+\end{theorem}
+\begin{proof}
+Hitting a subset suffices to hit its superset. Conversely, if $D$
+contains no earlier conflict, $I\setminus D$ hits every earlier
+one but fails on $D$. The entire family is finite, so every
+member contains a minimal one. A minimal member can itself be
+covered only by that same set, proving the formula.
+\end{proof}
+
+The necessity uses the availability of every subset of $I$.
+If exact cardinality, legal groupings or adaptive inspections
+are imposed, the complement witness may cease to be admissible.
+Also, the theorem decides passage of a threshold. The observed
+prefix need not realize every list's largest future error.
+
+\section{Obtaining finite tests from the dynamics}
+
+\begin{proposition}\label{zero}
+At zero tolerance the first $M-1$ columns suffice for equality
+of all pairs, and this worst-case bound is sharp.
+\end{proposition}
+\begin{proof}
+Consider $\mathbf1,q_1,q_2,\ldots$. There is a first column
+$q_j$ in the span of its predecessors, with $j\le M$.
+That span is $P$-invariant since $P\mathbf1=\mathbf1$.
+Therefore pairs equal on the first $M-1$ forecasts agree forever.
+For sharpness let $M\ge2$ and let the states $0,\ldots,M-1$
+advance cyclically by one. Forecast the probability of being
+at state zero from step one onward. States 0 and 1 first differ
+at step $M-1$. Giving them the same public record and every other
+state a separate record makes this obstruction apply to the
+empty observation list. For $M=1$ no test is required.
+\end{proof}
+
+For a column $f$ set $\operatorname{osc}(f)=\max f-\min f$ and
+\[
+ c_*=\min_{x,y}\sum_z\min(P_{xz},P_{yz}).
+\]
+Removing the common mass of two rows leaves equal residual
+masses of at most $1-c_*$. Bounding each residual average between
+the two extremes gives
+\begin{equation}\label{overlap}
+ \operatorname{osc}(Pf)\le(1-c_*)\operatorname{osc}(f).
+\end{equation}
+In particular a first column $q_{n+1}$ with oscillation at most
+$2e$ certifies that no conflict first arises after $n$. The
+observed certificate works even if $c_*=0$. Positive overlap and
+positive tolerance guarantee termination by geometric decay.
+
+\begin{proposition}\label{uniform}
+If $c_*>0$, one finite prefix suffices to compute all errors
+$E_\infty(S)$ exactly, hence the passage test for all tolerances.
+\end{proposition}
+\begin{proof}
+Among the first $M-1$ columns take $\beta$ to be the smallest
+strictly positive pair difference in absolute value, or one if
+there are none. Continue to $n\ge M-1$ with
+$\operatorname{osc}(q_{n+1})\le\beta$, possible by
+\eqref{overlap}. Each pair either agrees forever by
+Proposition~\ref{zero} or has reached at least $\beta$ in the
+prefix. No later column can improve the maximum for that pair.
+Apply \eqref{risk}.
+\end{proof}
+
+\subsection{Arbitrary reducible or periodic kernels}
+
+For arbitrary stochastic matrices an approximate certificate
+avoids an assumption of global mixing. Write
+$D_\infty(x,y)=\sup_{j\ge0}|(P^jq_1)(x)-(P^jq_1)(y)|$.
+Here $D_\infty$ denotes a numerical distance, distinct from the
+observation set $D(x,y)$.
+
+\begin{theorem}\label{approx}
+For rational $P,q_1$ and rational $\alpha>0$, one can find by
+finite rational operations a common prefix whose pairwise maximum
+distances underestimate $D_\infty$ by at most $2\alpha$.
+Consequently its error underestimates $E_\infty(S)$ by at most
+$\alpha$ for every list.
+\end{theorem}
+\begin{proof}
+Let $B$ be the positive support relation of $P$. Find $L\ge1$
+with $B^{2L}=B^L$ by enumeration. Such $L$ exists, since powers
+of a finite relation are eventually periodic and a sufficiently
+large multiple of the period works. The support of $Q=P^L$
+equals $B^L$ and is transitive. Every state has an edge to some
+terminal strongly connected component. Indeed, a path to such
+a component collapses to a single edge by transitivity. Each
+terminal component contains all its internal edges including
+loops, by strong connectivity, transitivity and the absence of
+zero rows.
+
+Let $k=mL$, $u=P^k q_1$. On each terminal component set $l,h$
+equal respectively to the minimum and maximum of $u$ on that
+component. On the remaining states use its global minimum and
+maximum. Then
+\[
+ l\le u\le h,\qquad l\le Ql,\qquad Qh\le h .
+\]
+Consequently for $0\le r<L$ and $j\ge0$,
+\[
+ P^{k+r}l\le P^{2k+r+jL}q_1\le P^{k+r}h .
+\]
+This also includes $j=0$. The interval widths are bounded by
+$\Delta=\|P^k(h-l)\|_\infty$, since applying $P^r$ cannot
+increase the maximum norm. A later column is thus within $\Delta$
+of its phase representative among powers $0,\ldots,2k+L-1$.
+Pair differences change by at most $2\Delta$.
+
+Within each terminal block of $Q$, the overlap in \eqref{overlap}
+is positive. Let $\rho<1$ be the largest contraction factor
+over the blocks and $p>0$ the smallest row probability of
+entering their union under $Q$. At time $m$ in this chain,
+the mass outside that union is at most $(1-p)^m$. Inside a block
+the width $h-l$ is at most $\rho^m\operatorname{osc}(q_1)$.
+It follows that
+$\Delta\le(\rho^m+(1-p)^m)\operatorname{osc}(q_1)$.
+Increasing $m$ until $\Delta\le\alpha$ therefore terminates.
+\end{proof}
+
+An interval containing the tolerance need not decide exact
+feasibility. The theorem makes no general equality decision in
+this case, nor a small bound on the cost of support enumeration.
+
+\section{A robust one-step test with five heterogeneous voters}
+
+Write a state as five bits $(A,B,C,D,E)$, with $h=A+B+C$ and
+public total $T=h+D+E$. Set
+\[
+ p=(27,55,107,135)/162 .
+\]
+Each voter independently redraws a bit conditional on the
+current state $x$, with probabilities $r_i(x)\in[0,1]$ satisfying
+$|r_i(x)-p_{h(x)}|\le\eta$. The actual five probability functions
+are known and time homogeneous. They may depend on all the bits
+and may differ across voters. The target is
+$q_t=P^t(T/5)$ for $t\ge1$, and the tolerance is $1/5$.
+Thus $q_1(x)$ is the mean of the five given probabilities.
+Put
+\[
+ a=16/405,\qquad b=19/405.
+\]
+
+\begin{theorem}\label{five}
+For $\eta\le b$, a fixed list passes the first-step test exactly
+when it passes the all-future test. For every mechanism with
+$\eta\le a$, the only shortest lists are the singletons $D$ and
+$E$. For every $\eta>a$ there is an admissible mechanism for
+which no singleton works. The smallest radius at which some
+admissible mechanism allows the empty list is $b$.
+\end{theorem}
+
+\begin{proof}
+For a nondecreasing four-vector $v$ define
+\[
+ (\mathcal Bv)(z)=\sum_{j=0}^3\binom3j z^j(1-z)^{3-j}v(j).
+\]
+Let $u_1=p+b\mathbf1$ and choose nondecreasing columns
+$u_{t+1}(i)\ge(\mathcal Bu_t)(p_i+b)$.
+Inductively $q_t(x)\le u_t(h(x))$. Indeed, compare the three
+updated core bits to independent bits of probability $p_{h(x)}+b$
+by drawing the same uniforms for the two sets of bits. The
+comparison is coordinatewise and the upper column is nondecreasing.
+Since $1-p_i=p_{3-i}$, complementing all bits produces another
+admissible mechanism, giving $1-q_t(x)\le u_t(3-h(x))$ as well.
+No monotonicity or symmetry of the actual mechanism was assumed.
+
+The following integers give $1000u_t(i)$ for valid upper columns.
+The final column is $1000\max_{i+j\le4}(u_t(i)+u_t(j))$.
+Each entry is checked by the displayed four-term binomial sum
+using the preceding rounded row, with
+$u_1=(173,313,573,713)/810$.
+\[
+\begin{array}{c|rrrr|r}
+t&0&1&2&3&\text{maximum sum}\\ \hline
+2&342&464&698&813&1396\\
+3&434&521&688&767&1376\\
+4&500&561&680&736&1360\\
+5&546&590&674&714&1348\\
+6&579&611&670&698&1340
+\end{array}
+\]
+From step six onward the full span is at most $.396$, by
+\eqref{overlap}. For core counts $i,j$ differing by at most one,
+the directed bound $u_t(i)+u_t(3-j)-1$ and its reverse are
+below $.4$ from steps two to five by the last column.
+
+With equal public totals the remaining case is a core difference
+of two. Orient it with $i=j+2$. At step one the high minus low
+difference is at least $40/81-2\eta$, strictly greater than $.4$
+for $\eta<b$. At $\eta=b$ a pair that passes must attain equality,
+so each high-state probability equals $p_i-b$ and each low-state
+probability equals $p_j+b$. The forward directed bound for
+$t=2,\ldots,5$ consequently improves to
+\[
+ (\mathcal Bu_{t-1})(497/810)+
+ (\mathcal Bu_{t-1})(637/810)-1<.4 .
+\]
+The arguments are $p_i-b$ and $1-p_j-b$ in either order,
+according to whether $(i,j)$ is $(2,0)$ or $(3,1)$.
+The four strict inequalities follow by substitution. The reverse
+bound already follows from $j+3-i\le4$. This proves the
+one-step assertion including its endpoint.
+
+Reading $D$ or $E$ in addition to the total limits the difference
+of core counts to one. Its first-step half-difference is at most
+$13/81+\eta$, at most $1/5$ precisely for $\eta\le a$.
+The empty list and any singleton in the core allow the two
+other core members to vote one versus both outer members voting
+one, with all other bits zero. These states have equal totals
+and core difference two, excluding such lists for $\eta<b$.
+
+For sharpness take $a<z<\min(\eta,b)$ and let every probability
+equal $p_h+z$ for $h\ge2$, $p_h-z$ otherwise. With $D$ read,
+compare votes for $A,B$ to votes for $A,E$, all remaining bits
+zero. Their half-difference is $13/81+z>1/5$. Interchange $D,E$
+for the other outer singleton. The mechanism actually lies within
+radius $z<b$, so the core singletons also fail.
+Finally, at radius $b$ choose all probabilities equal to the
+entries of $(173,313,497,637)/810$ according to $h$.
+The maximum first-step difference at fixed total is exactly
+$2/5$. The one-step assertion verifies the empty list there.
+\end{proof}
+
+The two thresholds have different quantifiers. The first concerns
+a guarantee for every known mechanism. The second concerns the
+existence of a favorable one. Each comparison in the proof uses
+two initial states under the same mechanism.
+
+\section{A failure hidden until step four}
+
+Index $A,B,C,D,E$ by weights $1,2,4,8,16$, and use the sum of the
+weights of the ones as a state or observation mask. For a specified
+radius $z$ and set of exceptions $J$, let every redraw probability
+equal $p_h+z$ when $T\ge2$ and the state mask is outside $J$,
+and $p_h-z$ otherwise. At $z=.14885$ and $J=\{18\}$, states
+17 and 18 have identical outer votes and total. For this pair
+the half-difference passes at the first three steps, but
+\[
+ .20000231 < |q_4(17)-q_4(18)|/2 < .20000232 .
+\]
+In fact the entire list $\{D,E\}$ passes through step three and
+fails at step four.
+
+The following additional finite details give the shortest common
+horizon $k_*$ and the first step $t_{\rm span}$ at which the
+global span is at most $.4$. The last column contains every
+minimum-cardinality passing list in mask notation.
+\[
+\begin{array}{c|l|r|r|l}
+ z&J&k_*&t_{\rm span}&\text{optimal masks}\\ \hline
+ .14885&18&4&55&18\\
+ .15027&18,12&4&63&13,19\\
+ .15316&18,12,9,17&4&85&15,23,27,29,30
+\end{array}
+\]
+For reproducibility, reduce the common probabilities to integers
+$u_x$ over one denominator $d$. With $T(y)$ the count of set
+bits, the exact transition numerator is
+$W_{xy}=u_x^{T(y)}(d-u_x)^{5-T(y)}$. Start the forecast numerator
+at $u$ and denominator at $d$. At each step multiply the numerator
+column by $W$ and the denominator by $d^5$. Until the global span
+passes, for every equal-total pair record the first strict failure
+against twice the tolerance under its bitwise difference mask.
+The minimal masks under inclusion give $k_*$ by
+Theorem~\ref{time}. Testing intersection against all 32 candidate
+lists gives the last column. The accompanying \texttt{check.py}
+uses this integer procedure and verifies the rational envelope
+inequalities in Theorem~\ref{five}.
+
+The examples show why waiting for global contraction and testing
+list feasibility can require very different lengths. They give
+no assertion that $b$ is the largest possible radius for which
+one step always suffices. The proofs do not estimate an unknown
+kernel from sampled data or compare expected costs of adaptive
+measurements.
+
+\begin{thebibliography}{9}
+\bibitem{tzeng} W.-G. Tzeng. A polynomial-time algorithm for the
+equivalence of probabilistic automata.
+\emph{SIAM Journal on Computing} 21 (1992).
+\href{https://doi.org/10.1137/0221017}{doi:10.1137/0221017}.
+\bibitem{gaubert} S. Gaubert and Z. Qu.
+Dobrushin's ergodicity coefficient for Markov operators on cones.
+\href{https://arxiv.org/abs/1307.4649}{arXiv:1307.4649}.
+\end{thebibliography}
+\end{document}

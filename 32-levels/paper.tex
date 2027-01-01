@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,pdfauthor={SimonkingCat}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\raggedbottom
+\begin{document}
+\title{A Quadratic Offset Penalty in Uniform Chebyshev Forecasts}
+\maketitle
+\begin{abstract}
+Consider a trajectory of the fourth Chebyshev polynomial translated by one unknown constant. A single message must reproduce all $T$ coordinates to within one half. We prove that the minimum table size is of order $2^T\min(N,T^2)$ for a grid of order $N$ offsets, including the continuum limit. The lower bound allows arbitrary real rows. Three distinct values per row suffice. On a sufficiently dense grid a positive fraction of every constant-factor optimal table must actually use at least three values. The main estimate controls the average number of labeled orbits a row can serve across a shared offset.
+\end{abstract}
+\section{A table shared across offsets}
+Put $P(x)=8x^4-8x^2+1$, $X_t=P^t(z)$, $0\le t<T$. The sender knows $z\in[-1,1]$ and $u\in U$ independently. One address selects a vector $c\in\R^T$ with
+$\max_t|c_t-u-X_t|\le1/2$. There is no restriction on how that address is found. Write $M_b$ for the minimum number of rows when each row may have up to $b$ distinct entries, chosen separately in each row. For integer $N\ge7$ assume
+\[
+ \{q/N:0\le q\le\lfloor N/4\rfloor,\ q\in\mathbb Z\}\subset U\subset[-1,1],
+ \qquad |U|\le 2N .
+\]
+For $N=\infty$ take $U=[-1,1]$ and use $1/N=0$.
+\begin{theorem}\label{grow}
+Uniformly for all $T\ge1$,
+\[
+ \frac{2^T\min(N,T^2)}{196\cdot8192^2}\le M_\infty\le M_3
+ \le32\sqrt e\,2^T\min(N,T^2).
+\]
+Consequently either fixed-length cost is $T+\min(\log_2 N,2\log_2 T)+O(1)$ bits.
+\end{theorem}
+The dependence on $N$ matters. Encoding an exact finite offset followed by $T$ signs costs at most $2N\,2^T$ rows, with values $u\pm1/2$. In contrast, a continuum of offsets cannot be sent exactly. We now bound the extra cost despite overlap between sets of inputs served by different rows.
+
+\section{A three-value construction}
+Let $d=\max(1,\lceil\log_2 T\rceil)$, $w=1/(2\cdot4^d)$. Bin $u$ in intervals of length $w$ and midpoint $v$. Label $X_t$ by the intervals $[-1,-w],(-w,w),[w,1]$ and use $v-(1+w)/2,v,v+(1+w)/2$ respectively. The two error bounds are $(1-w)/2+w/2$ and $3w/2$.
+
+Each middle symbol forces the next $d$ symbols, if present, to be positive outer symbols. Indeed $P^j(x)=\cos(4^j\arcsin x)$ for $j\ge1$, and for $|x|<w$, $j\le d$ the argument has magnitude at most $\pi/4$. Thus the number of admissible words satisfies
+\[
+ a_0=1,\qquad a_n\le2a_{n-1}+a_{\max(0,n-d-1)}.
+\]
+The running maximum of $a_n/2^n$ is below two through $d$, then grows by a factor at most $1+2^{-d-1}$ per step. This gives $a_T\le2\sqrt e\,2^T$. There are at most $16T^2$ bins. This proves the upper estimates.
+
+\section{A multiscale family of actual orbits}
+Given successor $y$, set $\theta=\arccos(y)/4$. Choose predecessors $\pm\cos\theta$ (outer) or $\pm\sin\theta$ (inner). With terminal value $\pm1$ and only outer choices, every sign word occurs and two words differ by at least $\sqrt2$ in a coordinate. Thus $2^T$ rows are necessary already at $u=0$.
+
+Take a positive integer $p$ with $2^p\le N$, $8192\cdot2^{p/2}\le T$. Split $p$ from right to left in pieces $2,3,4,\ldots$, truncating the last piece to the remaining positive amount. In left-to-right order denote them by $b_1,\ldots,b_L$. For level $i$ set
+\[
+ r=L-i,\quad B_i=\sum_{j\le i} b_j,\quad
+ m_i=2^{b_i+1},\quad Q_i=2^{B_i}=\prod_{j\le i}(m_j/2),
+ \quad d_i=\lceil(B_i+r)/2\rceil,\quad e_i=4^{-d_i}.
+\]
+We have $b_i\le r+2$, $p-B_i=r(r+3)/2$, $\sum_i Q_i e_i\le2$ and $\sum_i Q_i/N\le2$ by geometric summation. Give each level a disjoint consecutive block of $n_i=64m_i2^{d_i}+d_i+1$ places. These fit since
+\[
+ \sum_i n_i\le65\cdot 2^{p/2}\sum_{r\ge0}2^{7/2+3r/2-r(r+3)/4}
+ <8192\cdot2^{p/2}.
+\]
+The first six terms sum to less than 64, and the tail starts at $1/2$ with ratios at most $1/4$.
+
+\subsection{Choosing sites without reading their own signs}
+Use fair independent signs for counting. Within each block suppress subscripts. A site qualifies if immediately followed within the block by $d$ pluses then a minus. The qualifying count $Z$ has mean $32m$ and variance at most $32m$, as distances one to $d$ give mutually exclusive tests and larger distances give disjoint tests. Scan from right to left, marking qualifying sites and skipping the next $d+1$ sites to the left after each mark. Stop at $m$ marks. At most one qualifying site is skipped per mark. Failure implies $Z<2m$ and has probability at most $32/(900m)<1/(28m)$. Since $\sum_i1/m_i\le1/2$ (the truncated piece contributes at most $1/4$), at least half of all words succeed in all blocks.
+
+Erase the marked signs. Every filling produces exactly the same marks, since a mark's sign was never read by the scan. Hence two distinct resulting templates have opposite signs at a common ordinary site. Otherwise they admit a common filling, contradicting determinism.
+
+\subsection{Generating the orbit}
+For each successful word choose one mark per block to be inner, with every other site outer. Work backwards from the signed terminal unit. This gives at least $2^{T-1}\prod_i m_i$ labeled choices, counted with multiplicity. The signs following each mark through the qualifying minus are ordinary. At a mark $t$ the angle is $\arccos(X_{t+d_i+1})/4^{d_i+1}$, between $\pi e_i/8$ and $\pi e_i/4$. Thus
+\[
+ e_i/4\le |X_t^{\rm in}|\le e_i,\qquad
+ 1-e_i^2/2\le |X_t^{\rm out}|\le 1.
+\]
+These bounds follow from $2a/\pi\le\sin a\le a$ on the first quadrant and $\cos a\ge1-a^2/2$. Opposite outer signs are separated by more than one. So are opposite inner and outer signs because $e_i\le1/4$.
+
+\section{Capacity with one common offset}
+Average $u$ uniformly on $[0,1/4]$ or on the displayed test grid. Each row meets at most one template since even after translation distinct templates are separated by at least $\sqrt2-1/4>1$ in an ordinary coordinate.
+
+Fix a row and offset. If a mark admits both an outer and an inner possibility, they have the same sign and
+\[
+   \min_{\sigma=\pm1}|c_t-u-\sigma/2|\le e_i .
+\]
+For example, with positive sign $c_t-u$ lies between $1/2-e_i^2/2$ and $1/2+e_i$. Write $J_i$ for the number of marks in this band. Each mark yields two intervals of length at most $2e_i$, containing together at most $4e_iN+2$ grid points in the finite case. Hence $\E J_i\le m_i(16e_i+8/N)$.
+
+At level $i$ the row admits at most $D_i=\max(2,J_i)$ labeled choices. If some mark has no outer option, it must be the single inner site with at most two signs. Otherwise all outer signs are fixed, and the inner choice must agree in sign and be in the band. The capacity at fixed offset is bounded by $\prod_i D_i$. Classifying by the last level with $J_i>2$ gives the pointwise bound
+\[
+ 2^{-L}\prod_i D_i\le1+\sum_i\left(\prod_{j<i}m_j/2\right)J_i/2 ,
+\]
+where the product denotes $\prod_{j<i}(m_j/2)$. Thus the mean capacity is at most
+$2^L[1+\sum_iQ_i(16e_i+8/N)]\le49\cdot2^L$, without any independence assumption across levels. Each label needs unit mass of offset coverage. Division yields $M_\infty\ge 2^T 2^p/98$. Taking $p=\lfloor\log_2\min(N,(T/8192)^2)\rfloor$ when positive and using $2^T$ otherwise proves Theorem~\ref{grow}.
+
+\section{How many rows must use a third value?}
+\begin{theorem}
+Fix $C_0>0$ and $A=\max(1,6336 C_0)$. If $N\ge A^2T^2$, then for all sufficiently large $T$ any successful table of at most $C_0T^22^T$ rows contains at least $c(C_0)T^22^T$ rows using three or more distinct values.
+\end{theorem}
+\begin{proof}
+Apply the preceding blocks to the first $T'=\lfloor T/2\rfloor$ positions using $p=\lfloor\log_2((T'/8192)^2)\rfloor$. Split the rest as evenly as possible into three blocks, each of length at least $T/7$. Write $d_*=\lceil\log_2(AT)\rceil$, $e_*=4^{-d_*}$, $h=\lceil d_*/2\rceil+1$. Generate the entire orbit backwards as before, with the following tail conditions.
+
+In the first two tail blocks require respectively a plus and a minus followed by $h$ pluses, using only outer sites. Disjoint windows of length $h+1$ give a mean number of successes at least $\lfloor T/(7(h+1))\rfloor2^{-h-1}$ tending to infinity. Each event thus has probability at least $1/2$ for large $T$. The two indicated values are within $e_*/8$ of $+1,-1$, by the bound $1-\cos(\pi/4^{h+1})<e_*/8$.
+
+In the last block choose the rightmost mark followed by $d_*$ pluses and a minus. Use it as an inner site, all others outer. Its existence has probability at least $1/(33A)$, since the count has mean $\mu\ge (T/8)2^{-d_*-1}\ge1/(32A)$ and variance at most $\mu$, so Cauchy--Schwarz gives probability at least $\mu/(1+\mu)$. The mark ignores its own sign. By independence across blocks the total test mass is at least
+$2^T\prod_i m_i/(264A)$. The earlier capacity bound gains at most a factor two for the sign of the special mark. Thus each unrestricted row serves at most $98\cdot2^L$.
+
+Every coordinate has magnitude at least $e_*/4$ since $B_i+r\le p$ and $d_i\le d_*$. Every positive value is more than one away from the negative extreme, and conversely. A two-value row therefore determines the entire sign word by assigning its larger value to all positive signs. There are at most $\prod_i m_i$ remaining inner-site choices. For each resulting orbit the special mark and the same-sign extreme share one value despite separation at least $1-2e_*$. The allowed offsets have interval length at most $2e_*$ and probability at most $8e_*+4/N\le12/(A^2T^2)$. Thus all two-value rows together carry at most $12 C_0 2^T\prod_i m_i/A^2$, at most half the test mass. The remaining rows number at least $2^T2^p/(528A\cdot98)$. Now $2^p\ge T^2/(18\cdot8192^2)$ for large $T$.
+\end{proof}
+
+\section{Scope and checks}
+These asymptotic constants are loose. At eight steps the simple lower bound here is only 256. The finite certificates in the companion papers on eight-column coding address a different question. The accompanying integer checks test the block inequalities and exhaustive small scans, including invariance under filling the marks. The proofs supply the uniform estimates. This paper develops the project's December 2026 notes on three output levels.
+\end{document}

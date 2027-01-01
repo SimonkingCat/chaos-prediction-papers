@@ -1,0 +1,4 @@
+Endpoint envelopes and both rational thresholds passed.
+radius 2977/20000 shortest window 4 first globally safe column 55 optimal masks [18]
+radius 15027/100000 shortest window 4 first globally safe column 63 optimal masks [13, 19]
+radius 3829/25000 shortest window 4 first globally safe column 85 optimal masks [15, 23, 27, 29, 30]

@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\title{When a Short Forecast Message Requires Extra Gates\\[3pt]\large Weight-layer obstructions and a one-bit error threshold}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A forecast encoder computes two-input Boolean gates and sends a
+limited number of wires to an unrestricted decoder. We give a
+four-pattern criterion for saving the first wire, including the
+exact smallest attainable error for a prescribed pair of inputs.
+Conflicts between entire weight layers give a lower bound for
+every output width, before synthesizing a circuit. For one
+stochastic update, parity and an interior count threshold have
+the same raw read requirement and one-bit information budget, yet
+their one-bit encoder costs differ by at least $n-2$ gates. In
+a second family of scalar forecasts the optimal one-bit error
+drops from $3/8$ to $3/16$ exactly at gate $n+1$.
+\end{abstract}
+
+\section{Cost model}
+
+Let $X$ be a finite set of possible initial states with binary
+sensor signals. An encoder may compute arbitrary Boolean functions
+of two available wires, appending one new wire per gate. Inputs
+and computed wires may be reused, with unrestricted fan-out.
+Constants and negations can be absorbed in gate tables or in the
+decoder. At most $b$ bits are sent by selecting wires. The decoder
+may use any function of those bits. Only encoder gates are charged,
+excluding acquisition, offline design and decoding.
+
+For a bounded collection of real target columns $q_t$ and uniform
+absolute tolerance $e$, put an edge between $x,y$ if some
+$|q_t(x)-q_t(y)|>2e$. One example is $q_t=P^tf$, $t\ge1$, for a
+known stochastic matrix $P$. A message is feasible exactly when
+it distinguishes every edge. Necessity is the triangle inequality.
+For sufficiency take the midpoint of the extremes in each column
+for every group sharing a message. This permits independent scalar
+answers and need not hold under joint normalization constraints.
+
+More generally take an arbitrary specified conflict graph whose
+edges are distinguished by the full sensor list. Let $K$ be the
+smallest number of raw wires separating every edge, $I$ the
+fewest message bits with unrestricted computation, and $G(b)$
+the fewest gates allowing at most $b$ output bits. Infeasibility
+means $G(b)=\infty$. Removing the last gate costs at most one
+extra output bit. If its output was sent, transmit its two parents
+instead and reconstruct it in the decoder. Otherwise delete the
+gate. Thus
+\begin{equation}\label{basic}
+ G(b)\ge (K-b)_+,\qquad y_+=\max(0,y).
+\end{equation}
+
+The arguments below use classical gate elimination. In particular,
+the numerical single-output bound $2n-3$ is associated with
+Schnorr's method, as presented in Buss's notes \cite{buss}.
+For limitations of this technique see Golovnev et al. \cite{limits}.
+We make no novelty claim for that bound. Our focus is the
+multi-output separation problem with a free decoder, a tolerance
+threshold, and edges that may be witnessed by different forecasts.
+
+\section{A one-gate test before circuit search}
+
+Retain a list $S$ of raw wires and consider merging signals
+$u,v$ into one bit. For patterns $a,b\in\{00,01,10,11\}$ let
+$D_{ab}$ be the supremum of $|q_t(x)-q_t(y)|$ over targets and
+states that agree on $S$ and have $(u,v)$ patterns $a,b$.
+Use zero if no such pair exists. Different pairs may agree on
+different values of $S$. Diagonal entries need not vanish.
+
+\begin{theorem}\label{triangle}
+The minimum error when sending $S$ and one function of $u,v$ is
+\[
+ e_*=\frac12\max_{a,b,c}\min\{D_{ab},D_{bc},D_{ac}\},
+\]
+where repeated indices are allowed. Equivalently one takes half
+the maximum among the four diagonal entries and the smallest edge
+weight of each of the four triangles.
+\end{theorem}
+\begin{proof}
+At tolerance $e$, connect two patterns if their distance exceeds
+$2e$. A single truth table is required in every context. Its
+output must be a proper two-coloring of this graph. Conversely
+any such coloring separates all conflicts among states agreeing
+on $S$. A four-vertex graph admits a two-coloring precisely when
+there is no loop or triangle, because a longer simple odd cycle
+would require at least five vertices. This gives the formula,
+including equality at the threshold. Repeated indices contribute
+at most a diagonal term and all diagonals are included.
+\end{proof}
+
+The formula is stable to an additive error $\eta$ in all entries,
+since maximum and minimum are nonexpansive in the maximum norm
+and the final result is divided by two.
+
+\begin{corollary}
+For $K\ge2$, one gate reduces the required width to $K-1$ exactly
+when some shortest raw list contains a pair with a triangle-free
+pattern graph while retaining the other $K-2$ wires. If no such
+pair exists, $G(b)\ge K-b+1$ for every $b<K$.
+\end{corollary}
+\begin{proof}
+A successful one-gate circuit must send the gate output. Replace
+that output by its parents. This gives a raw separating list of
+at most $K$ positions. Minimality forces exactly $K$ distinct
+positions, so both parents are present and no other occurrence
+of them was sent. The one-gate test applies and no loop can arise
+on a separating list. Conversely a valid coloring gives the gate.
+A circuit with $K-b$ gates could be reduced to one gate by
+removing its final $K-b-1$ gates at an extra bit each, proving
+the last assertion.
+\end{proof}
+
+\section{Restrictions that force repeated extra cost}
+
+For this section the signals are $n$ distinct coordinate wires
+and all binary strings occur. One may also use a selected
+representative for each string in a larger state space, taking
+only conflicts between those representatives and assuming no
+additional sensors. A lower bound for that restricted problem
+holds for the original one. A coordinate is essential if a
+conflicting pair differs only there.
+
+We use a recursive condition of depth $r$. At depth zero all
+coordinates must be essential. At positive depth all remain
+essential, every pair of wires has a triangle obstruction while
+the others are retained, and for every coordinate there exists
+a value such that fixing the coordinate to this value and
+removing it leaves the condition at depth $r-1$. It need not
+hold for both values of the chosen coordinate.
+
+\begin{lemma}\label{depth}
+Under the condition of depth $r$,
+\[
+ G(b)\ge d+\min\{r,d\},\qquad d=(n-b)_+ .
+\]
+\end{lemma}
+\begin{proof}
+The base follows from essentiality and \eqref{basic}. Assume
+$r>0$ and $b<n$, since the other case is trivial. Consider an
+optimal feasible circuit using $g$ gates and $o\le b$ actual
+outputs. It has a first gate with two distinct raw inputs.
+Useless gates, unary gates and repeated outputs may be removed.
+
+At least one parent $z$ of the first gate must be used elsewhere,
+as another gate input or as an output. Otherwise the other $n-2$
+raw wires together with this first gate would suffice to reconstruct
+the message, contradicting the triangle obstruction. Fix $z$ to the
+value from the recursive condition. The first gate now has at
+most one variable and can be removed. If $z$ also fed another
+gate, that gate too is a unary function of its remaining input
+or constant and can be removed. If $z$ was transmitted, that bit
+can be dropped. In each case the restricted circuit separates
+the remaining edges with $g'$ gates and $o'$ outputs satisfying
+\[
+ g'\le g-1,\qquad o'\le o,\qquad g'+o'\le g+o-2 .
+\]
+Free unary substitutions are valid even if the affected wire
+has multiple consumers, by changing each consumer's truth table.
+By induction $g'+o'\ge n-1+\min(r-1,n-1-o')$.
+Since $n-1-o'\ge d-1$, adding two gives
+$g+b\ge n+\min(r,d)$.
+\end{proof}
+
+For weights $i,j$ write $H(i,j)$ if every representative with
+$i$ ones conflicts with every representative with $j$ ones.
+Each pair's conflict may have its own witnessing time or target.
+
+\begin{theorem}\label{weight}
+Suppose $[s,s+w]\subseteq[0,n]$ is an integer interval with
+$w\ge2$. For each of the three offsets
+$(i,j)\in\{(0,1),(1,2),(0,2)\}$ suppose there is an integer
+$k\in[s,s+w-2]$ such that $H(k+i,k+j)$ holds. Then
+\[
+ \boxed{G(b)\ge d+\min\{n-w+1,d\},\qquad d=(n-b)_+.}
+\]
+In particular the two conditions $H(s,s+2)$ and $H(s+1,s+2)$
+with $0\le s\le n-3$ imply $G(1)\ge2n-3$.
+\end{theorem}
+\begin{proof}
+Suppose a sequence of restrictions has fixed $o$ coordinates
+to one and left $l$ coordinates free, and $[o,o+l]$ still
+contains the specified interval. For any two free positions,
+choose the remaining free bits with weight $k-o$ separately
+for each offset. Their capacity $l-2$ suffices. The patterns
+$00,10,11$ form a conflict triangle across these three contexts.
+The first adjacent-weight comparison also proves every free
+coordinate essential by taking it as the changing position.
+
+When $l>w$ and a coordinate is to be fixed, assign it one if
+$o<s$ and zero otherwise. This keeps the interval covered.
+When $l=w$, fix it to zero. The comparison with offset $(0,1)$
+still fits in the remaining $w-1$ coordinates, so each is
+essential. This gives depth $n-w+1$ in Lemma~\ref{depth}.
+For the last assertion take $w=3$, choosing backgrounds of weight
+$s+1,s,s$ in the order of the listed offsets.
+\end{proof}
+
+\section{Equal read and communication cost, unequal gate budgets}
+
+On the binary cube let one update keep the record with probability
+$3/4$, replace it by all zeros with probability $1/8$ and by all
+ones otherwise. For every scalar column $f$,
+\[
+ (P^t f)(x)-(P^t f)(y)=(3/4)^t(f(x)-f(y)),
+\]
+by subtracting the two transition averages and iterating. Forecast
+all $t\ge1$ with tolerance $1/4$. For a Boolean $f$ two records
+conflict exactly when their $f$ values differ.
+
+Take $n\ge3$ and compare parity with
+$f(x)=\mathbf1_{\{|x|\ge h\}}$ for $2\le h\le n-1$.
+Every variable is essential for each function, and each function
+itself is a sufficient bit, giving $K=n$ and $I=1$.
+For parity a chain of $n-1$ exclusive-or gates is optimal by
+\eqref{basic}. For the threshold column the two weight comparisons
+of Theorem~\ref{weight} hold with $s=h-2$. Thus its one-bit cost
+exceeds the parity cost by at least $n-2$ gates. This does not
+determine the exact cost for a general threshold.
+
+\section{The precise gate at which forecast error falls}
+
+Take $n=t+3$ with $t\ge5$ auxiliary bits $x_0,\ldots,x_{t-1}$
+indexed cyclically, and three core bits $z=(a,b,c)$. Let $M(z)$
+denote majority, $z_*=(0,1,0)$, and $e_i$ the auxiliary unit vectors.
+At each step keep the record with probability $3/4$ and otherwise
+clear every bit. Define the scalar
+\[
+ f(x,z)=\begin{cases}
+ M(z),&x=0,\\
+ 1,&z=z_*,\quad x=e_i\ \text{for some }i,\\
+ 0,&z=z_*,\quad x=e_i+e_{i+1}\ \text{for some }i,\\
+ 1/2,&\text{otherwise}.
+ \end{cases}
+\]
+Again all future expectations starting at the next step are
+required. As $f(0,0)=0$, they equal $(3/4)^j f$ at time $j\ge1$.
+
+\begin{lemma}\label{maj}
+Computing three-bit majority with one output bit and free decoding
+requires exactly four binary gates.
+\end{lemma}
+\begin{proof}
+Four suffice by
+$M(x,y,z)=(x\land y)\lor((x\oplus y)\land z)$.
+If three sufficed, removal of the last gate would produce two
+outputs using at most two gates. We rule this out.
+
+An unmodified bit together with one function of the other two
+cannot suffice. As the other two vary, the output as a function
+of the unmodified bit must realize three distinct possibilities,
+constant zero, identity and constant one. Any omitted variable
+is essential. If the two gates are parallel, the only remaining
+case up to relabelling is $p=F(x,y)$ and $q=G(y,z)$. At each fixed
+$y$ both $x,z$ matter, so $(x,z)\mapsto(p,q)$ is bijective.
+A common decoder cannot have exactly one positive pattern for
+$y=0$ and three for $y=1$.
+
+For gates in series let $p=F(x,y)$ and $q=G(p,z)$. The third
+variable must enter the second gate, or it must be sent directly,
+which is the excluded unmodified-bit case. Sending $p$ or $z$
+with $q$ provides no more information than $(p,z)$. It remains
+to send $x$ with $q$, or symmetrically $y$ with $q$. For each fixed
+$x$, $F(x,\cdot)$ must be bijective, and the decoder must be
+bijective in $q$ because the answer is nonconstant. At fixed $z$
+whether the answer varies with $y$ then depends only on
+$G(\cdot,z)$, independently of $x$. For majority at $z=0$ it
+depends on $x$, a contradiction.
+\end{proof}
+
+\begin{theorem}
+For the displayed scalar, the optimum worst absolute error with
+one message bit and at most $g$ gates is
+\[
+ \begin{cases}
+ 3/8,&g<n+1,\\
+ 3/16,&g\ge n+1.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Any error below $3/8$ forces separation of the zero and one
+classes, since their first-step difference is $3/4$.
+One bit then has fixed opposite values on the two classes.
+Every auxiliary input is essential by the pair $(0,z_*),(e_i,z_*)$.
+All three core inputs are essential when $x=0$.
+
+Restrict an encoder to $x=0$. We show it saves at least $t$
+gates. Assign weight one to each wire constant on this slice and
+zero to the rest. Among raw lists separating the two classes the
+minimum total weight is $t$, by essentiality. Append a gate with
+parents $u,v$ and output $w$. In the restricted computation pay
+$j=0$ gates if either input or the output is constant, and pay
+$j=1$ otherwise. For the weights $\gamma$ one has
+$\gamma(u)+\gamma(v)-\gamma(w)\le1-j$, since two constant
+inputs make the output constant. A separating list using the
+new output can be expanded by replacing it with its parents.
+Hence the minimum weight of a separating list decreases by at
+most $1-j$ at this step. The final single output separates the
+classes and is nonconstant on the slice, so at least $t$ gates
+have been saved. The restricted output still computes majority
+up to a decoder, and Lemma~\ref{maj} requires four more gates.
+Thus $g\ge t+4=n+1$.
+
+Conversely use $t$ exclusive-or gates to replace $a$ by
+$a\oplus x_0\oplus\cdots\oplus x_{t-1}$, followed by four gates
+for majority of the resulting triple. On every record with
+$f=0$ or $1$ the output equals $f$, by the parity of the
+designated auxiliary patterns. Decode the two bit values as
+$3/16$ and $9/16$ at step one, scaling by $(3/4)^{j-1}$
+thereafter. Both answers also cover the middle value $f=1/2$.
+Three distinct first-step answers are separated by at least
+$3/8$ pairwise, so below $3/16$ two messages cannot suffice.
+Finally the constant midpoint $3/8$ at the first step, scaled
+thereafter, always attains the looser bound.
+\end{proof}
+
+The verifier checks the four-pattern formula, the two-gate
+obstruction for three-bit majority and the explicit scalar encoder
+on small cubes. The unbounded lower bounds use the restrictions
+above. A gate count here is neither a time bound for circuit design
+nor the cost of acquiring the raw sensors. Decoder cost and
+average input distributions could give different comparisons.
+
+\begin{thebibliography}{9}
+\bibitem{buss} S. Buss et al.
+\emph{Circuit Complexity and Computational Complexity}.
+Math 267AB lecture notes, University of California, San Diego,
+1992, Theorem 47.
+\href{https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math267_1992WS/wholecourse.pdf}{Lecture notes}.
+\bibitem{limits} A. Golovnev, E. A. Hirsch, A. Knop and S. I. Kulikov.
+On the limits of gate elimination. \emph{Journal of Computer and
+System Sciences} (2018).
+\href{https://doi.org/10.1016/j.jcss.2018.04.005}{doi:10.1016/j.jcss.2018.04.005}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,pdfauthor={SimonkingCat}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\raggedbottom
+\begin{document}
+\title{The Cost of Requiring a Forecast to Be a True Orbit}
+\maketitle
+\begin{abstract}
+For the real component of a point undergoing repeated squaring on the unit circle, every positive uniform error below one admits a fixed-length communication rate strictly between zero and one bit per time. We bound the loss from one bit above and below by constant multiples of the tolerance. At sufficiently coarse tolerance a separate constraint changes the leading rate. Requiring the forecast itself to be a true orbit costs a positive number of additional bits per time.
+\end{abstract}
+
+\section{Coding the folded readout}
+Write $y_i=\operatorname{Re}(z^{2^i})$ with $|z|=1$. The sequence obeys $y_{i+1}=f(y_i)=2y_i^2-1$. For $0<e<1$, an encoder knowing $z$ sends one index to reproduce $y_0,\ldots,y_{n-1}$ with maximum absolute error at most $e$. Let $M_n$ be the least size of such a table with arbitrary real rows, and $M_n^{\rm orb}$ its counterpart requiring each row to follow $f$ from a point of $[-1,1]$. The unrestricted limit $R=\lim n^{-1}\log_2 M_n$ exists. Indeed $M_{n+m}\le M_n M_m$ by separately encoding the two segments, and all counts are finite by scalar quantization. Decomposing into equal blocks and a bounded remainder proves convergence to the infimum.
+\begin{theorem}
+For $0<e<1$,
+\[
+ 0<R<1,\qquad e/17 <1-R<16e/3.
+\]
+Furthermore for $1-4^{-32}\le e<1$,
+\[
+ R\le(\log_2 33)/32<1/5\le\liminf_n n^{-1}\log_2 M_n^{\rm orb}.
+\]
+\end{theorem}
+
+\section{Deleting a word during backward decoding}
+Use the tent coordinate $t=\arccos(y)/\pi$ with inverse branches $W_0(u)=u/2$ and $W_1(u)=1-u/2$. Write $H=n-1$ and $t_i=W_{a_i}(t_{i+1})$. Choose the smallest $r\ge2$ with $(22/7)/(2^r-1)\le e$. Send the midpoint bin of $t_H$ from $2^{r-1}$ equal bins and build a word $c$ from right to left. If the already constructed next $r$ digits are $10^{r-1}$, put $c_i=0$. Otherwise copy $a_i$. The resulting word avoids $110^{r-1}$.
+
+Reconstruct backwards from the bin midpoint. At a change $\hat t_{i+1}=1-2^{-r}\hat t_{i+r+1}$, so the two branch choices at this reconstructed successor differ by at most $2^{-r}$. The error is bounded recursively by half the next error plus $2^{-r}$ at each change. Changes are at least $r$ positions apart, since a new change requires a one immediately to its right. The last change is at least $r+1$ places from the terminal bin error of at most $2^{-r}$. Summing gives
+\[
+ |t_i-\hat t_i|\le (2^r-1)^{-1},\qquad |y_i-\cos(\pi\hat t_i)|<e .
+\]
+The reconstruction is a true orbit. Let $A_j$ count allowed words of length $j$. The forbidden word has no proper nonempty border, so appending a digit excludes exactly one extension per allowed prefix of length $j-r-1$.
+\[
+ A_j=2^j\ (0\le j\le r),\qquad A_j=2A_{j-1}-A_{j-r-1}\ (j>r).
+\]
+Let $\lambda_s$ solve $\sum_{i=1}^s\lambda_s^{-i}=1$ on $[1,2)$. Set $A_{-1}=0$. The differences $b_j=A_j-A_{j-1}$ satisfy $b_0=1$ and $b_j=\sum_{i=1}^{\min(r,j)} b_{j-i}$, hence $b_j\le\lambda_r^j$. Enumerating the $A_H$ allowed words plus the bin gives $R\le\log_2\lambda_r<1$.
+\section{Two families that must be separated}
+Choose the smallest $b\ge2$ such that $1-8/4^b\ge e$. Put a free branch bit every $b$ steps, filling each intervening run with zeros, extending beyond the record if needed. At different free bits the phases lie in opposite endpoint intervals of width $2^{-b}$. The readout gap is at least $2\cos(\pi 2^{-b})>2e$, proving $R\ge1/b$.
+
+When possible choose the largest $d\ge1$ with $3\cdot2^{-d-2}\ge e$. Use all length-$n$ words avoiding $0^d$ and extend with ones, corresponding to a fixed tail phase $2/3$. Every $d$-digit segment contains a one, so $t_i\ge 2^{-d}$ and $t_i\le1-2^{-d-1}$ by applying the inverse branches. Hence each phase stays at least $2^{-d-2}$ from $1/2$. A differing bit gives a gap at least $2\sin(\pi 2^{-d-2})>2e$ by concavity and $\sin(\pi/8)>3/8$. The word count is $2^j$ up to lengths $j<d$ and thereafter the sum of the previous $d$ counts by the position of the first one. Thus $R\ge\log_2\lambda_d$.
+
+The identity $(2-\lambda_s)\lambda_s^s=1$ gives $2-2^{1-s}\le\lambda_s<2$. Indeed for $s\ge2$ substitution of $a=2-2^{1-s}$ gives $(2-a)a^s=2(1-2^{-s})^s\ge1$, and $s=1$ is immediate. Using $x<-\log_2(1-x)\le 2x$ for $0<x\le1/2$ gives
+$2^{-s-1}<1-\log_2\lambda_s\le 2^{1-s}$. Since $r\ge3$, its minimality implies $2^{-r-1}>e/[4(22/7+e)]>e/17$. Maximality gives $2^{1-d}<16e/3$ when $d$ exists. Otherwise $e>3/8$ suffices.
+\section{When the decoder has to obey the dynamics}
+Assume $1-4^{-32}\le e<1$. In a 32-step block label the first time $y_i<-1+2\cdot4^{-32}$ or its absence. Before that time every coordinate spans at most $2(1-4^{-32})$. Starting at the specified time the diameter is at most $2\cdot4^{-32}4^{31}=1/2$ by the derivative bound. Coordinate midpoints suffice, giving at most 33 free rows, with $33^5<2^{32}$.
+
+For the orbit constraint take the tent interval $[4/32,5/32]$ and its reflection about $1/2$. Each maps onto the unit interval in five steps by the two affine branches. At block starts the readouts lie in $[7/8,15/16]$ or its negative by $\cos(5\pi/32)>7/8$ and $\cos(\pi/8)<15/16$. Concatenating $p$ choices gives $2^p$ trajectories. A single orbit covering opposite choices must start that block with $|v|\le1/8$. Since $f^2(v)=1-8v^2+8v^4$, it has $f^2(v)\ge7/8$ and $f^3(v)\ge17/32$. But at either true block start $y$, monotonicity in $y^2$ on the specified range gives $|f^2(y)|\le1/2$, hence $f^3(y)\le-1/2$. The discrepancy is at least $33/32$. Taking $p=\lfloor n/5\rfloor$ proves the lower limit bound.
+
+\section{Checks and limits}
+For $e=1/8$ we obtain $d=2,r=5$. The verifier computes integer counts for 1,001 reports and tests backward reconstructions against the phase error bound. These results combine the project's scalar folding calculation with its separate decoder obstruction. The strict gap proof concerns only the stated coarse tolerance range. It makes no strict gap claim at $1/8$.
+\end{document}

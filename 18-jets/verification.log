@@ -1,0 +1,3 @@
+Inverse Vandermonde row norms ['1', '2', '8', '54', '1024/3', '6250/3', '14112', '4571504/45', '2097152/3']
+Verified 64 clock coefficients, 20 critical orders, endpoint secants,
+2277 cubic identities and 192 tuned fifth-order pairs

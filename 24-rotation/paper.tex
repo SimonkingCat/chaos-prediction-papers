@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,pdfauthor={SimonkingCat}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\raggedbottom
+\begin{document}
+\title{One Extra Message Bit Can Save Ten Bits of Running Memory}
+\maketitle
+\begin{abstract}
+We distinguish the size of an initial message from the number of states needed by an autonomous decoder. For an irrational rotation at the exact covering budget, the receiver must have a different state for every message and every reporting date. With spare messages, repeated states constrain rational approximations to the rotation. We use this constraint and explicit cyclic machines to determine the complete budget curve for one million unit-spaced forecasts of a nonlinear oscillator at tolerance one sixteenth of a turn.
+\end{abstract}
+
+\section{Messages and autonomous states}
+Let $X$ be a set of inputs with targets $y_i(t)$ at $0\le t<N$. The encoder knows $i$ exactly and sends one symbol from an alphabet of size at most $B$. The receiver initializes $s_0$ from this symbol and uses fixed maps
+\[
+ s_{t+1}=F(s_t),\qquad \widehat y(t)=g(s_t).
+\]
+No time index is supplied. The cost $S(B,N)$ counts all distinct internal states needed to achieve the prescribed error for every input and date. Tables and the cost of designing the encoder are excluded. The maps may be chosen anew for a given horizon. If a clock were free, the receiver could use the message and date to look up an arbitrary prediction.
+
+For finite inputs and vector outputs in maximum norm, an exact formulation is to partition occurrences $(i,t)$. Each part must have output diameter at most twice the tolerance in each coordinate. All nonterminal occurrences in a part must have their successors in the same part as one another. At most $B$ parts can meet the initial time slice. The minimum part count is exactly the smallest machine size. Necessity follows by grouping equal states. For sufficiency take the coordinatewise midranges in each part and use its common successor or an arbitrary transition if none is required. This formulation is related to compatibility in finite-state minimization \cite{moore}. It does not require matching the label that would be assigned if the physical system were measured again.
+
+If $M$ messages are necessary and sufficient with free time, then $M\le S(M,N)\le MN$. An initial state is a message and the pair of a message and a counter is a machine. Both ends can be attained. Constant separated target values give the first. The rotation below gives the second even with continuous initial data.
+
+\section{The phase model}
+Consider the polynomial oscillator
+\[
+ \dot x=(1-r^2)x-2\pi\alpha y,\qquad
+ \dot y=(1-r^2)y+2\pi\alpha x,\qquad r^2=x^2+y^2.
+\]
+For $1/2\le r(0)\le1$, $\dot r=r(1-r^2)$ keeps the radius positive. The phase in turns has derivative $\alpha$. The target is $(\phi+t\alpha)\bmod 1$ at integer dates with arbitrary $\phi\in\R/\mathbb Z$. Error is distance to the nearest integer of the phase difference. Fix tolerance $\delta=1/(2M)$, $M\ge5$. This rotation is an exactly soluble comparison for predicting more complicated systems. It has no chaotic separation of phases.
+
+\begin{theorem}\label{tight}
+For irrational $\alpha$, $B<M$ is infeasible and $S(M,N)=MN$.
+\end{theorem}
+\begin{proof}
+Each admissible initial output covers at most an arc of length $1/M$. Exactly $M$ such arcs can cover only by tiling, with equally spaced centers. The interior of each arc is assigned to its own start. At every later time its translated interior must still fit in a tolerance arc of exactly that length. The readout is forced to be the translated center. If two readouts agree then $(t-t')\alpha+(j-j')/M$ is integral. Irrationality forces both indices to coincide. The machine with a counter suffices.
+\end{proof}
+
+\section{A necessary return inequality}
+Write $\|u\|_{\mathbb T}=\dist(u,\mathbb Z)$.
+\begin{lemma}\label{return}
+If $m<N$ states suffice, for some $1\le q\le m$,
+\[
+ \frac1{\min(m,B)}+\left\lceil\frac{N-m}{q}\right\rceil\|q\alpha\|_{\mathbb T}
+ \le 2\delta .
+\]
+\end{lemma}
+\begin{proof}
+For each actual starting state there are equal states at dates $t,t+q$ with $t+q\le m$. The machine repeats that output at $t+kq$ for $0\le k\le L=\lfloor(N-1-t)/q\rfloor$ and $Lq\ge N-m$. Lift the errors into $[-\delta,\delta]$. All increments are congruent to $q\alpha$ modulo one and have magnitude at most $2\delta<1/2$. Thus they equal the same signed nearest residue $d$. Every admissible first lifted error $v$ at date $t$ satisfies $v,v+Ld\in[-\delta,\delta]$. The initial phases leading to this start fit inside an arc of length at most $2\delta-L|d|$. At most $\min(m,B)$ such arcs cover the circle, so at least one has length at least $1/\min(m,B)$. This argument allows different transients and cycles at different starts and arbitrary encoder fibers.
+\end{proof}
+
+Let $a/b<\alpha<c/d$ with $bc-ad=1$ and $Q=b+d$. No fraction with positive denominator below $Q$ is strictly between these neighbors. Indeed $q=d(bp-aq)+b(cq-dp)\ge b+d$ for such a fraction $p/q$. If $m<Q$ then the drift term in Lemma~\ref{return} is at least
+\[
+ (N-Q+1)\min(\alpha-a/b,c/d-\alpha).
+\]
+
+\section{Sharp integer budgets}
+\begin{theorem}
+For $\alpha=(\sqrt5-1)/2$, $M=8$ and $N=10^6$, the exact budget curve is
+\[
+\begin{array}{c|rrrr}
+ B&8&9\text{--}10&11\text{--}17&18\text{ or more}\\ \hline
+ S(B,N)&8000000&6765&4181&2584\\
+ \lceil\log_2 S(B,N)\rceil&23&13&13&12 .
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+The first column is Theorem~\ref{tight}. The three rows below exclude $m<Q$. The drift bounds in the fourth column are strict lower bounds.
+\[
+\begin{array}{ccccc}
+ B& a/b,\ c/d&Q&\text{drift exceeds}&\text{allowed at most}\\ \hline
+ \le10&2584/4181,\ 1597/2584&6765&0.025410&1/40\\
+ \le17&987/1597,\ 1597/2584&4181&0.066697&9/136\\
+ \text{all}&987/1597,\ 610/987&2584&0.174896&1/8
+\end{array}
+\]
+For the converse put $P=2^{128}$, $A=\lfloor P\alpha\rfloor$. Use $q$ states indexed modulo $q$. Permit starts $\lfloor jq/r\rfloor$ for $0\le j<r=\min(q,B)$ and choose the closest start point on the circle divided by $q$. Update by addition of $p$ modulo $q$. At state $s$ read
+\[
+ \left(\frac{s}{q}+\frac{N-1}{2}\left(\frac AP-\frac pq\right)\right)\bmod 1 .
+\]
+The initial spacing is at most $\lceil q/r\rceil/q$. Centering the drift at the midpoint date and accounting for $|\alpha-A/P|<1/P$ gives error at most
+\[
+ \frac{\lceil q/r\rceil}{2q}+\frac{(N-1)(|qA-pP|+2q)}{2Pq}.
+\]
+For $(B,q,p)=(9,6765,4181),(11,4181,2584),(18,2584,1597)$ this is respectively below $0.060467,0.058355,0.061353$. All are below $1/16$. The inequalities in both tables use only the rational enclosure $A/P<\alpha<(A+1)/P$ verified in the supplement.
+\end{proof}
+
+A three-bit message permits eight starts. Four bits permit sixteen and hence 4181 states. The saving is ten running bits. This is a finite-horizon tradeoff at a fixed tolerance. Rounding the readout constants without controlling the remaining tolerance can change feasibility.
+\begin{thebibliography}{9}
+\bibitem{moore} E. F. Moore, Gedanken-experiments on sequential machines, in \emph{Automata Studies}, Princeton University Press (1956), 129--153.
+\end{thebibliography}
+\end{document}

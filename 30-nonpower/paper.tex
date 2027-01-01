@@ -1,0 +1,376 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{SimonkingCat}
+\date{1 January 2027\\[4pt]\small AI-assisted research manuscript}
+\setlength{\emergencystretch}{2em}
+\title{Uniform Forecast Accuracy beyond Power Laws\\[3pt]
+\large A geometric criterion and two polynomial counterexamples}
+\begin{document}
+\maketitle
+\begin{abstract}
+A deterministic forecast is initialized by one noisy measurement and
+scored at every future date. We characterize stable continuous outputs
+by a closed relation between indistinguishable histories, and given
+power rates by a chain pseudometric. Two explicit polynomial systems
+illustrate why a single error exponent can be misleading. In the first
+the all-time minimax radius decreases as an inverse power of the logarithm
+even though the late-time radius has a power law. In the second the
+logarithmic slope has an interval of accumulation points with rigorously
+enclosed endpoints. Both examples allow fixed parameter errors and
+time-dependent disturbances.
+\end{abstract}
+
+\section{From indistinguishable histories to a rate criterion}
+Let $X$ be compact metric, $F:X\to X$ continuous, and $h,g$ continuous
+finite-dimensional initial measurement and target maps. Vector norms
+are maximum norms. At budget $\varepsilon>0$ the only measurement is
+$y=h(x_0)+e$, $\|e\|\le\varepsilon$. All starts are possible.
+Admissible histories are nested as the budget increases, include all
+nominal trajectories, and can always be extended. Their single-step
+deviation from $F$ tends uniformly to zero with the budget. A parameter
+declared fixed must have the same value at every date of one history.
+
+At each date $t$ a forecast may be any function of $y,t$. Denote the
+least worst error by $E_t$, and the least error uniform in time by
+$E(\varepsilon)$. Let $C_\varepsilon$ consist of pairs of endpoints
+of two admissible histories at the same date with a common initial
+measurement, allowing all dates. Then
+\[
+ E(\varepsilon)=\sup_{t\ge0}E_t
+ =\tfrac12\max_{(x,x')\in\overline{C_\varepsilon}}
+      \|g(x)-g(x')\|.
+\]
+The lower bound follows from the triangle inequality. For the reverse
+bound take coordinatewise midpoints of the possible output ranges
+at each observation and date. The same argument applies with suprema
+and infima when ranges are not closed.
+
+\begin{theorem}\label{geometry}
+Let $\mathcal R=\bigcap_{\varepsilon>0}\overline{C_\varepsilon}$.
+The limit of $E(\varepsilon)$ as $\varepsilon\downarrow0$ is half
+the maximum output separation on $\mathcal R$. Stable continuous
+outputs, meaning those with vanishing limit, are exactly the continuous
+functions factoring through the quotient by the smallest closed
+equivalence relation containing $\mathcal R$. The quotient has an
+autonomous continuous nominal update and a continuous initializer on
+$h(X)$.
+\end{theorem}
+\begin{proof}
+Take maximizing pairs at $\varepsilon=1/j$ and a convergent subsequence.
+Nested compactness puts its limit in every closure. Equality of a
+continuous output is itself a closed equivalence relation, proving the
+factorization by the definition of quotient topology \cite{munkres}.
+A pair in $\mathcal R$ can be approached by actual common-measurement
+pairs with budgets tending to zero. Extend each physical history once,
+retaining its original fixed parameters. Vanishing step errors imply
+that the new limit is the nominal image pair. Thus $\mathcal R$ is
+forward invariant. The inverse image of the generated closed equivalence
+under $F\times F$ is a closed equivalence containing $\mathcal R$ and
+hence contains the generated relation. This gives the induced continuous
+update. At time zero equal measurements already give pairs in
+$\mathcal R$. The quotient map is therefore constant on fibers of
+$h$, a continuous surjection onto $h(X)$ from a compact space to a
+Hausdorff space, giving a continuous factor there.
+\end{proof}
+
+For $\alpha>0$ set
+\[
+ c(x,y)=\min\{1,\inf\{\varepsilon>0:(x,y)\in\overline{C_\varepsilon}\}\},
+ \quad
+ d_\alpha(x,y)=\inf_{x=x_0,\ldots,x_n=y}
+       \sum_{i=1}^n c(x_{i-1},x_i)^\alpha .
+\]
+An empty inner set for $c$ has infinite infimum. All finite chains are
+allowed. This is the largest pseudometric dominated by $c^\alpha$,
+by concatenating chains and using the triangle inequality. It is
+continuous since $c(x,y)\le\|h(x)-h(y)\|/2$ from date zero.
+\begin{proposition}
+$E(\varepsilon)=O(\varepsilon^\alpha)$ exactly when
+$\|g(x)-g(y)\|\le Kd_\alpha(x,y)$ for some finite $K$ and all pairs.
+\end{proposition}
+\begin{proof}
+A rate bound first gives the corresponding inequality for a single
+edge by taking the infimum over budgets and increasing the constant
+using boundedness for large costs. Sum along chains and take the
+infimum. Conversely a single edge suffices on every
+$\overline{C_\varepsilon}$. Thus whenever $d_\alpha$ is nonzero,
+distance to a suitable point witnesses a nonconstant output of this rate.
+\end{proof}
+
+The largest exponent in the sense of a supremum is
+$\liminf_{\varepsilon\downarrow0}\log E/\log\varepsilon$, with
+infinite value for eventually zero error. This follows by dividing
+logarithms by the negative denominator and testing each smaller positive
+exponent. The endpoint rate itself requires the preceding criterion.
+
+\section{Uniform stability slower than every power}
+For positive integers $m,q$ and $0<a<1/(m+1)$ consider
+\[
+ x^+=x-ax^{m+1}+u_x(1-x),\qquad
+ z^+=(2-u_z)z^2-1,\qquad g=x^qz
+\]
+on $[0,1]\times[-1,1]$. In both examples each $u_j=p_j+w_{j,t}$
+has independent components in $[0,\varepsilon]$, meaning each
+$p_j$ and each $w_{j,t}$ takes any value in that interval. The
+$p_j$ are fixed within a trajectory. Here $h$ is the identity.
+For $0<2\varepsilon<1-a(m+1)$ the $x$ map increases with slope at
+most one, and both coordinates stay in their intervals. At zero
+disturbance $x_t\to0$ and $z_0=\cos\theta$ gives
+$z_t=\cos(2^t\theta)$. Dyadic multiples of $2\pi$ are dense and
+eventually give $z_t=1$, so every continuous nominal invariant is
+constant by continuity.
+
+\begin{theorem}\label{log}
+Write $N=\log_4(1/\varepsilon)$ and let $U$ solve
+$aU^{m+1}=2\varepsilon(1-U)$ in $(0,1)$. Then
+\[
+ E(\varepsilon)\sim(amN)^{-q/m},\qquad
+ \lim_{t\to\infty}E_t=U^q\sim(2\varepsilon/a)^{q/(m+1)}.
+\]
+The time limit is taken first in the second formula.
+\end{theorem}
+\begin{proof}
+Set $X_0=1$ and $X_{t+1}=X_t-aX_t^{m+1}+2\varepsilon(1-X_t)$.
+Then $X_t$ decreases strictly to $U$ and bounds all $x_t$ above,
+so $E_t\le X_t^q$. For each $t\ge T=\lceil N\rceil+1$ choose this
+maximal trajectory, zero disturbance in $z$, and initial $z$ values
+$1,\cos(\pi/2^t)$. Their distance is at most $\pi^2/(2\cdot4^t)
+\le2\varepsilon$, so they have a common measurement. At date $t$
+their outputs are $\pm X_t^q$. Consequently
+\[
+ E_t=X_t^q\ (t\ge T),\qquad
+ E=\max(E_0,\ldots,E_{T-1},X_T^q).
+\]
+Different dates may use different pairs. The fixed-point equation
+gives the late-time equivalent.
+
+Let $B_t$ be the undisturbed $x$ orbit from 1. Since
+$B_{t+1}^{-m}-B_t^{-m}\to ma$ we have $B_t\sim(amt)^{-1/m}$.
+Nonexpansion gives $0\le X_t-B_t\le2t\varepsilon$. Thus for
+$t\sim N$, $X_t\sim(amN)^{-1/m}$, proving the required lower bound.
+For any two compatible histories,
+\[
+ |\Delta x_t|\le2(t+1)\varepsilon,\qquad
+ |\Delta z_t|\le(8/3)4^t\varepsilon
+\]
+by the one-step bounds $1,4$ and input discrepancy at most
+$2\varepsilon$. For $C>q/m$ put $L=\lfloor N-C\log_4 N\rfloor$.
+Through $L$ the product difference is at most
+$2q(t+1)\varepsilon+(8/3)4^t\varepsilon=o(N^{-q/m})$.
+Later the bound $X_L^q$ suffices.
+\end{proof}
+
+\paragraph{Continuous memory.}
+Two continuous real coordinates attain the optimum. For fixed
+$\varepsilon$ take finitely many disjoint copies of the measurement
+rectangle translated by $4t$ along the first coordinate for $0\le t\le T$.
+Advance one copy per update and stay at the last. Report the conditional
+midpoint through date $T-1$, then zero. Midpoints are continuous
+because clipped initial intervals vary continuously and the remaining
+parameter boxes are fixed. Parametrizing the intervals by a common
+unit cube gives continuity of finite-time extrema by uniform continuity.
+
+One continuous real coordinate cannot attain the optimum at sufficiently
+small noise. On the nominal zero-error subfamily set $s=x^qz$.
+The first two outputs are $(s,G_s(x))$ with
+\[
+ G_s(x)=2s^2(x^{-1}-ax^{m-1})^q-(x-ax^{m+1})^q .
+\]
+This is strictly decreasing on $[1/4,1]$. Put
+$A=(1-a)^q$, $B=(1/4-a(1/4)^{m+1})^q$.
+For sufficiently small $0<S\le4^{-q}$, $A(1-2S^2)>B$.
+The rectangle $[-S,S]\times[-A(1-2S^2),-B]$ has a continuous
+section into initial states by this monotonicity and compactness.
+Take its centered square of half-side $r=\min(S,(A(1-2S^2)-B)/2)$.
+On its boundary any continuous scalar initializer has equal values
+on some antipodal pair by the intermediate value theorem applied to
+the difference. Such outputs are $2r$ apart in maximum norm, so any
+subsequent prediction from that state has error at least $r$.
+For $E<r$ this proves minimal dimension two, counting real coordinates
+and excluding any external memory.
+
+\section{A stable polynomial model without a limiting slope}
+On $s\in[0,1/16]$, $x,y,z\in[-1,1]$, $v\in[0,1]$, put
+$R=x^2+y^2$, $b=1/2-2R$, $A(x)=1/2+x/4$. With
+$0<\varepsilon\le1/32$ define
+\[
+ \begin{aligned}
+ s^+&=s-s^2+u_s(1/16-s),\\
+ x^+&=(1-u_x)((1+sb)x-sy),\\
+ y^+&=(1-u_y)((1+sb)y+sx),\\
+ v^+&=A(x)v+u_v(1-v),\qquad z^+=(2-u_z)z^2-1 .
+ \end{aligned}
+\]
+The target is $vz$. The measurement is
+\[
+ (s,x,y,v,(1-z)^{16},H(1-z)),\qquad
+ H=(s-1/16)^2+(x-1/2)^2+y^2 .
+\]
+This sensor is injective before noise. The fifth coordinate has
+a degenerate inverse at $z=1$, while the last channel localizes this
+difficulty near one start. The box is invariant. Indeed the $x$
+bracket increases in $x$ since $1+s(1/2-6x^2-2y^2)>0$, with inward
+values on both faces because $b\le-3/2$ there. The $y$ argument is
+identical and the scalar equations preserve their intervals directly.
+
+\begin{lemma}\label{product}
+Use stars for the nominal orbit from $(s,x,y)=(1/16,1/2,0)$ and set
+\[
+ V_t=\prod_{j<t}A(x_j^*),\qquad
+ N=\log_4(1/\varepsilon),\qquad T=\lceil N/16\rceil+2 .
+\]
+Then $V_T\le E(\varepsilon)\le C V_T$ for a constant independent
+of $\varepsilon$.
+\end{lemma}
+\begin{proof}
+Since $4^{-T}\le V_T\le(3/4)^T$, $V_T\ge\varepsilon^{1/16}/64$.
+Take the starred start with $v_0=1$, zero inputs, and initial $z$
+values $1,\cos(\pi/2^T)$. The sixth channel vanishes and
+$1-\cos(\pi/2^T)\le(\pi^2/32)\varepsilon^{1/16}$, so the fifth
+channels differ by at most $2\varepsilon$. The outputs at $T$ are
+$\pm V_T$.
+
+If the initial $s,x,y,v$ differences are at most $\rho\ge\varepsilon$,
+then $|\Delta s_t|\le\rho+2t\varepsilon$ and the remaining three
+differences are $O(2^t\rho)$. Indeed for fixed $s$ the maximum
+absolute row sum for the planar coordinates in $x,y$ is bounded
+by $1+5.5s<3/2$. Their derivatives in $s$ are bounded. The $v$
+row sum in $x,v$ is at most one. Thus the maximum discrepancy obeys
+$d_{t+1}\le(3/2)d_t+C(t+1)\rho$. The same proof for $s,x,y$
+ignores $v$. Also $|\Delta z_t|\le4^t(|\Delta z_0|+2\varepsilon)$.
+
+If either initial $H\ge\varepsilon^{1/2}$, then $|\Delta H|=O(\varepsilon)$
+and the last measurement implies $|\Delta z_0|=O(\varepsilon^{1/2})$.
+Through $N/3$ the target discrepancy is $O(\varepsilon^{1/6})$
+by the preceding estimates. Later use $v_t\le(3/4)^t+8\varepsilon$
+and $\log_4(4/3)/3>1/16$.
+
+Otherwise both starts have planar and $s$ distances to the starred
+start bounded by $\varepsilon^{1/4}$. Through $T$ the total
+$\sum_{j<T}|x_j-x_j^*|=O(2^T\varepsilon^{1/4})=o(1)$.
+Since $\log A$ is Lipschitz, each prefix product is at most a
+constant times $V_t$. Thus $v_t\le C V_t+8\varepsilon$.
+The fifth channel gives $|\Delta z_0|\le(2\varepsilon)^{1/16}$.
+Using $V_t\le4^{T-t}V_T$ and $4^T\varepsilon^{1/16}\le64$,
+\[
+ |\Delta g_t|\le C2^t\varepsilon+C V_t4^t\varepsilon^{1/16}
+ +16\varepsilon=O(V_T)\qquad(t\le T).
+\]
+For later dates scalar contraction of $v$ maintains the bound.
+\end{proof}
+
+\begin{theorem}\label{slope}
+The all-time radius tends to zero. Its logarithmic slope
+$\log E(\varepsilon)/\log\varepsilon$ has as accumulation set the
+range of the continuous periodic function
+\[
+ \frac{\log2-B(\theta)}{16\log4},\qquad
+ B(\theta)=\int_0^\infty e^{-u}\log(1+\cos(\theta-u)/4)\,du .
+\]
+This is a nondegenerate closed interval.
+\end{theorem}
+\begin{proof}
+Work along the starred orbit, dropping stars. The reciprocal increments
+$1/s_{t+1}-1/s_t=1/(1-s_t)\to1$ give $s_t\sim1/t$.
+Summing $\log(s_t/s_{t+1})=s_t+O(s_t^2)$ gives
+$\sum_{j<t}s_j=\log t+c+o(1)$.
+Put $D=R-1/4$. Expansion yields
+\[
+ D^+=D(1-4sR+4s^2RD)+s^2R.
+\]
+For $D\ge0$ the coefficient lies in $[0,1-s/2]$ since $s\le1/16$
+and $1/4\le R\le2$. Starting at zero we have $D_t\ge0$ and
+$D_t\to0$. Any finite prefix is damped by a product tending to
+zero since $\sum s_t=\infty$, and the forcing tail is bounded by
+the tail of $\sum 2s_t^2$. The angle increments equal
+$\arctan(s/(1-2sD))=s+O(s^2)$. Thus
+$x_t=\frac12\cos(\log t+\phi)+o(1)$ for a constant $\phi$.
+
+Let $f(\theta)=\log(1+\cos\theta/4)$. Replacing the orbit in the
+mean of $\log A$ incurs $o(1)$ error. Replacing the sum of
+$f(\log j+\phi)$ by the integral from 1 to $T$ costs $O(1+\log T)$
+before averaging, since the derivative is $O(1/t)$.
+Extend to $(0,T]$ and substitute $t=Te^{-u}$. This gives
+\[
+ T^{-1}\log V_T=-\log2+B(\log T+\phi)+o(1).
+\]
+By Lemma~\ref{product} the log error differs by $O(1)$ from
+$\log V_T$ and $\log\varepsilon=-16T\log4+O(1)$.
+All phases occur in the limit by taking $T$ the nearest integer
+to $\exp(2k\pi+\theta-\phi)$ and
+$\varepsilon=4^{-16(T-2)}$. Also $V_T\le(3/4)^T\to0$.
+
+Integration by parts gives $B'=f-B$, so $B'(0)>0$ and $B'(\pi)<0$
+because $B$ strictly averages a nonconstant function. On each open
+semicircle $(e^\theta B')'=e^\theta f'$ has one strict sign.
+Hence $B$ has exactly one maximum and one minimum per period.
+This proves the nondegeneracy and identifies the extrema by $B=f$.
+\end{proof}
+
+\section{Reproducible bounds}
+For Theorem~\ref{log} choose $a=1/4$, $m=q=1$ and
+$\varepsilon=2^{-2n}$. At date $n-1$ the earlier difference bound on
+$z$ is $2/3$. If $d=|z-z'|$ then $|z+z'|\le2-d$, so
+$|\Delta z_n|\le16/9+2\varepsilon$. Using this bound at $n$ and
+the original one earlier, denoted $D_t$, gives
+$E_t\le X_tD_t/2+(t+1)\varepsilon$ for $t\le n$.
+The accompanying integer verifier encloses $X_t$ outward and checks
+strict separation of this entire prefix from $X_{n+1}$.
+All later radii decrease by Theorem~\ref{log}. Here the square
+argument uses $S=r=1/5$ and both listed peaks are below it.
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+$2n$ & Unique peak date & All-time radius enclosure\\ \midrule
+64&33&$[0.101446604466386195,0.101446604466386196]$\\
+2048&1025&$[0.003865819768942708,0.003865819768942709]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For Theorem~\ref{slope} put $q_0=4-\sqrt{15}<1/7$.
+The identity $1+\cos\theta/4=|1+q_0e^{i\theta}|^2/(1+q_0^2)$
+gives by the absolutely convergent logarithm expansion and convolution
+\[
+ B'(\theta)=2\sum_{n\ge1}(-1)^{n+1}q_0^n
+ \frac{n\cos(n\theta)-\sin(n\theta)}{1+n^2}.
+\]
+The verifier uses 34 terms and a dyadic upper approximation to $q_0$
+within $2^{-180}$. Since the trigonometric fraction has magnitude
+at most $1/n$, the total error is at most
+$2((1/7)^{35}/35+2^{-180})/(1-1/7)$.
+Parametrize each semicircle by
+$(\cos\theta,\sin\theta)=\pm(a^2-b^2,2ab)/(a^2+b^2)$,
+$a=1-t,b=t$, $0\le t\le1$.
+Seventy rational bisections with certified derivative signs enclose
+each extremal cosine $c$. At the extremum the slope is
+$\log(8/(4+c))/(16\log4)$. For $x\ge1$ use the first 62 terms
+of $2\operatorname{arctanh}w$ with $w=(x-1)/(x+1)$ and remainder
+at most $2w^{125}/(125(1-w^2))$. The certified endpoints satisfy
+\[
+ \begin{aligned}
+ 0.024150871384212838&<\liminf\frac{\log E}{\log\varepsilon}
+                         <0.024150871384212839,\\
+ 0.040375679657056344&<\limsup\frac{\log E}{\log\varepsilon}
+                         <0.040375679657056345 .
+ \end{aligned}
+\]
+The second example uses a nonlinear, nonuniformly invertible sensor and
+directional uncertainty. It makes no claim about the same oscillation
+under direct equal-precision measurement of every physical coordinate.
+The rates describe forecast error as uncertainty shrinks, without a
+claim about algorithmic running time.
+
+\begin{thebibliography}{9}
+\bibitem{munkres} J. R. Munkres. \emph{Topology}. Second edition,
+Prentice Hall, 2000.
+\end{thebibliography}
+\end{document}

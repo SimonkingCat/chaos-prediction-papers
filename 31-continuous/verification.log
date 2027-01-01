@@ -1,0 +1,9 @@
+weighted graph, components 2533 required rows 2959
+anchor groups 4069 28 required rows 4097
+grid coverage PASS
+low q=75/90/95/100 [156, 82, 112, 58] rows 1942
+middle q=75/90/95/100 [0, 0, 0, 408] rows 2448
+high-left q=75/90/95/100 [78, 30, 46, 15] rows 782
+high-right q=75/90/95/100 [78, 101, 26, 34] rows 1151
+high-center q=75/90/95/100 [0, 0, 0, 169] rows 1014
+continuous upper bound 7337

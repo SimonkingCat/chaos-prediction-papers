@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\title{Five Observations for Majority and First-Reversal Forecasts\\[3pt]\large Exact read and message budgets in a hidden count process}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A binary history records the majority of nine interacting signs
+after each update. A reader can query positions in this history
+and send one message. We require conditional majority probabilities
+and cumulative first-reversal probabilities to within $0.01$ at
+every requested horizon, uniformly over hidden initial counts and
+histories. With eight or more recorded updates, five queries and
+twelve messages are simultaneously necessary and sufficient for
+all future horizons. With six or seven records, extending the
+forecast from two to three steps increases both minima. Exact
+one-step forecasting still has no bounded raw suffix, even from a
+known all-positive start. The proof reduces infinitely many
+horizons and record lengths to finite integer comparisons.
+\end{abstract}
+
+\section{Observations and targets}
+
+Filter stability in hidden Markov models concerns the decay of the
+effect of the initial distribution, as in Shue, Anderson and Dey
+\cite{filter}. Our question is more specific. For a fixed positive
+kernel and fixed absolute tolerance, how few positions of the
+observed history must be accessed, and how many distinct messages
+are needed to report two families of probabilities? The number of
+positions available, the number queried and the number of bits
+transmitted are separate quantities. The results below are exact
+finite-model calculations with analytic extensions in time. We
+make no claim of priority for the filtering machinery.
+
+There are nine signs. At current positive count $i$, set
+\[
+ p_i=729+8i^2(27-2i),\qquad p=p_i/7290 .
+\]
+The next signs are conditionally independent with positive
+probability $p$ each. Equivalently
+$p=1/10+(4/5)(3x^2-2x^3)$ with $x=i/9$. This mechanism can be
+realized deterministically by independent initial phases uniform
+on $[0,1)$ conditional on the starting signs. Each phase $u<p$
+generates a positive sign and is replaced by $u/p$. Otherwise it
+generates a negative sign and becomes $(u-p)/(1-p)$. Given the
+complete sign history, each branch maps its conditioning interval
+linearly onto $[0,1)$, retaining independent uniform phases.
+The count transition matrix is $Q/D$ with
+\[
+ D=7290^9,\qquad
+ Q_{ij}=\binom9j p_i^j(7290-p_i)^{9-j}.
+\]
+All entries are positive and $Q_{ij}=Q_{9-i,9-j}$.
+
+Let $K_j$ be the count and $Z_j=\mathbf1_{\{K_j\ge5\}}$.
+The recorded word is $w=Z_1\cdots Z_L$, from oldest to newest,
+after $L$ updates. The prior on $K_0$ is arbitrary, unknown to
+both parties. With $b=Z_L$ and $\tau=\inf\{j\ge1: Z_{L+j}\ne b\}$,
+the required outputs for $1\le t\le H$ are
+\[
+ q_t=\Pr(Z_{L+t}=1\mid w),\qquad
+ F_t=\Pr(\tau\le t\mid w).
+\]
+These probabilities are defined using the actual prior. The same
+protocol must succeed for every prior. The target conditions on
+the full word, including its unqueried positions. $H$ may equal
+infinity. The reader may deterministically adapt each query to
+previous replies, then send one message. The decoder knows $L,H$
+and the model. No later measurements are allowed. Both errors at
+every horizon must be at most $1/100$ in absolute value.
+
+\begin{theorem}\label{th}
+The following minima for the worst number of queried positions
+and for the number of possible messages hold simultaneously.
+\[
+\begin{array}{c|c|c|c}
+ L&H&\text{queries}&\text{messages}\\ \hline
+ 5&1&5&12\\
+ 5&\ge2&\multicolumn{2}{c}{\text{infeasible even with the full word}}\\
+ \ge6&1&5&10\\
+ \ge6&2&5&12\\
+ 6,7&\ge3&6&14\\
+ \ge8&\ge3&5&12
+\end{array}
+\]
+Each lower bound leaves the other resource unrestricted. Each
+feasible case needs exactly four fixed-length message bits.
+\end{theorem}
+
+\section{Posterior intervals and unbounded horizons}
+
+For a suffix $v$ and starting count $i$, start with row vector
+$e_i$ and for each successive bit multiply by $Q$ then set to
+zero every component whose majority differs from that bit.
+Normalize at the end. This gives the posterior from the specified
+starting count because the common powers of $D$ cancel. A general
+starting law gives a convex combination of these posteriors, with
+weights proportional to the prior masses times the suffix
+likelihoods. This includes the posterior induced by any earlier
+prefix. Once a suffix bound holds at all ten starting counts, it
+therefore holds with every preceding history.
+
+Reflect both signs and counts when $b=0$ to orient the word to end
+in one. Denote the oriented posterior by $u$ on counts $5,\ldots,9$.
+For $0\le i,j\le4$ set
+\[
+ B_{ij}=Q_{5+i,5+j},\quad A_{ij}=B_{ij}-Q_{5+i,4-j},
+ \qquad G_t=(A/D)^t\mathbf1,\quad S_t=(B/D)^t\mathbf1 .
+\]
+Reflection preserves the odd subspace of functions of the count.
+The signed terminal majority has odd initial column $2Z-1$.
+In contrast, survival on the positive half discards every path
+on its first exit. Thus
+\begin{equation}\label{targets}
+ q_t=\tfrac12(1+(2b-1)uG_t),\qquad F_t=1-uS_t .
+\end{equation}
+
+Write $u\preceq v$ if each upper-tail sum of $u$ is at most that
+of $v$. For any nonnegative nondecreasing column $f$, expanding
+it as a nonnegative combination of upper-tail indicators shows
+$(v-u)f\ge0$.
+
+\begin{lemma}\label{tail}
+For two ordered posterior endpoints, their $G_t$ expectation gap
+cannot increase after time 4 and their $S_t$ gap cannot increase
+after time 5.
+\end{lemma}
+\begin{proof}
+The following finite tests use only the displayed $Q$. For each
+of $A,B$, the five vectors of row sums over columns $k,\ldots,4$,
+$0\le k\le4$, are nonnegative and nondecreasing down the rows.
+Both matrices consequently preserve the cone of nonnegative
+nondecreasing columns. Moreover
+\[
+ DA^4\mathbf1-A^5\mathbf1,\qquad
+ DB^5\mathbf1-B^6\mathbf1
+\]
+are in the cone, by integer multiplication. Applying further powers
+gives the property for every subsequent difference. Take the
+ordered expectation gap to conclude. The function
+\texttt{trajectories} in the verifier performs these tests.
+\end{proof}
+
+\section{One message for the entire forecast}
+
+Let $d$ be the length of suffix used to certify a decoder, $r$
+the read cap and $k$ half the number of messages. In the oriented
+word let $m$ be the number of trailing ones, truncated at $r$.
+When $k=5$, use row $c=m-1$. Otherwise use $c=m$ for $m\ge2$,
+and for $m=1$ use the third-last oriented bit as $c$.
+Send $bk+c$. Orientation requires only comparisons with the most
+recent bit. Reading backwards through the first mismatch or until
+$r$ positions have been seen, with the additional third-last
+query when needed, uses at most $r$ queries.
+
+Among oriented words of length $d$ giving a row $c$, take the
+lexicographically first with starting count 0 and the last with
+starting count 9. Their normalized posteriors are denoted by
+$u_-$ and $u_+$. Use their arithmetic mean in \eqref{targets}.
+This is a probability-based decoder for the whole sequence, so in
+particular its cumulative estimates are nondecreasing.
+
+\begin{lemma}\label{upper}
+The table gives valid uniform upper bounds, rounded up in
+millionths. The column $h$ gives the last horizon explicitly
+checked. A check through 5 covers all future times.
+\[
+\begin{array}{ccc|r|r}
+d&r&k&h&10^6\text{ times error bound}\\ \hline
+5&5&6&1&8652\\
+6&5&5&1&9889\\
+6&5&6&2&9956\\
+6&6&7&5&7019\\
+8&5&6&5&9897
+\end{array}
+\]
+\end{lemma}
+\begin{proof}[Finite verification and extension]
+For each row enumerate all $2^{d-1}$ oriented suffixes. At each of
+the ten starts verify $u_-\preceq u\preceq u_+$ by comparing
+unnormalized tails after cross multiplication by the respective
+positive total masses. For the $k$ endpoint pairs compute the
+maximum over $1\le t\le h$ of
+\[
+ \max\{(u_+-u_-)G_t/4,\ (u_+-u_-)S_t/2\}.
+\]
+These are exactly the integer and rational tests in
+\texttt{upper}. Their upward roundings are displayed above.
+The cone property in Lemma~\ref{tail} bounds every intermediate
+posterior by the endpoints. The denominators 4 and 2 account
+for midpoint decoding and the factor in \eqref{targets}.
+The same lemma bounds the remaining horizons for $h=5$.
+Mixtures handle arbitrary priors and prefixes. The protocol
+therefore works whenever $L\ge d$ for the stated horizons.
+\end{proof}
+
+\section{Why fewer messages or queries fail}
+
+If a single coordinate differs by more than $1/50$ between two
+possible inputs, no common answer succeeds. This includes a fixed
+word under two different priors. For $11111$ the $F_2$ values
+from counts 0 and 9 are respectively above $0.107$ and below
+$0.083$. Hence five recorded updates cannot cover two horizons.
+
+We give explicit finite separation tests. Words below are written
+in decimal, padded on the left to the stated binary length.
+For any coordinate $f$, let $I_f(w)$ be its interval between the
+smallest and largest values over the ten starting counts.
+Compute both endpoints by the posterior recurrence. When using
+lengths below eight, a pair of words is incompatible if a value
+in one interval and a value in the other differ by more than
+$1/50$. The words must work for all priors and the encoder sees
+only the word. For length eight we check the stronger condition
+that the entire two intervals are more than $1/50$ apart, so
+arbitrary earlier prefixes preserve separation.
+
+For $q_1$ alone the following lists are pairwise incompatible.
+\[
+\begin{array}{c|l}
+L&\text{words}\\ \hline
+5&0,16,8,4,2,30,1,29,3,7,15,31\\
+6&0,16,8,4,2,1,3,7,15,63\\
+7&0,16,8,4,2,1,3,7,15,127\\
+8&0,16,8,4,2,1,3,7,15,127
+\end{array}
+\]
+The verifier reconstructs these lists by sorting point values
+for lengths below eight and sorting intervals by right endpoint
+at eight. It accepts a new interval when its left endpoint exceeds
+the preceding accepted right endpoint by more than $1/50$.
+Only the exhibited separation is needed.
+
+For the following lists also include all bitwise complements at
+the specified length. For equal terminal bits use the listed
+coordinate and for opposite bits use $q_1$.
+\[
+\begin{array}{c|c|l}
+ L&\text{coordinate}&\text{words before complementation}\\ \hline
+ 6,7&F_2&1,5,3,7,15,63\\
+ 6&F_3&1,5,3,7,15,31,63\\
+ 7&F_3&1,5,3,7,15,31,127\\
+ 8&F_2&1,29,3,7,15,63
+\end{array}
+\]
+The function \texttt{joint\_clique} checks every pair. For example
+the first two positive length-eight words have survival probabilities
+at time two in $[.63817,.63956]$ and $[.65974,.65977]$, respectively.
+The disjoint ranges allow the length-eight list to be extended
+to any larger common length. These counts prove all message bounds.
+
+For queries, run a deterministic reader on an all-one word. Flip
+each of the last five positions separately. At lengths five to
+seven the next-majority probabilities differ by more than $1/50$
+in each comparison even from the common start 9. At length eight
+the whole intervals are separated by more than $1/50$, covering
+longer words. Any unread flipped position leaves the entire
+sequence of queries and replies unchanged by induction, an
+impossibility. For $L=6,7$ an additional comparison uses word
+31 with starting count 0 and the all-one word with starting
+count 9. The $F_3$ difference exceeds $1/50$. Since these words
+agree in their final five positions, at least one earlier query
+is necessary on the all-one path. These comparisons, checked at
+the end of \texttt{check.py}, complete the proof of
+Theorem~\ref{th}.
+
+\section{Why exact suffix prediction differs}
+
+Even from the known start 9 there is no fixed suffix length
+sufficient for exact $q_1$. Compare histories starting with 0 and
+1 and then continuing with identical negative majorities.
+For rows $i<j$ the ratio $Q_{jk}/Q_{ik}$ strictly increases in
+$k$, since $p_j>p_i$. Thus every ordered two-by-two minor is
+positive. For nonnegative row weights $u,v$ and two ordered columns
+$f,g$ the identity
+\[
+ (uf)(vg)-(ug)(vf)=\sum_{i<j}(u_iv_j-u_jv_i)(f_i g_j-f_jg_i)
+\]
+shows that ordered weights with at least one strict pair give a
+strictly ordered pair of outputs. After the first distinct bits,
+the supports lie in strictly ordered halves. Conditioning on
+each subsequent common negative bit retains the first five
+columns of $Q$ and hence preserves strict ordering there.
+For the final prediction take $f,g$ to be the negative and positive
+column sums. Their ordered minors are positive by summing the
+corresponding minors of $Q$. The two positive-majority odds,
+and therefore probabilities, differ for every common suffix length.
+
+This final obstruction concerns raw suffixes. A recursively
+maintained count posterior can still give exact probabilities.
+The error guarantee in the main theorem concerns conditional
+probabilities, and says nothing about the fraction of realized
+directions guessed correctly, the full joint law of future paths
+or learning an unknown kernel.
+
+\begin{thebibliography}{9}
+\bibitem{filter} L. Shue, B. D. O. Anderson and S. Dey.
+Exponential stability of filters and smoothers for hidden Markov
+models. \emph{IEEE Transactions on Signal Processing} 46 (1998),
+2180--2194.
+\end{thebibliography}
+\end{document}

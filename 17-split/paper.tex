@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,pdfauthor={SimonkingCat}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\raggedbottom
+\begin{document}
+\title{When an Extra Measurement Bit Changes an Exit Decision}
+\maketitle
+\begin{abstract}
+In a two-exit base-four map every other extra bit of an aligned instrument has zero value. We study a shifted parent cell under one independent uniform error. For noise half-width up to one fine cell, the error reduction from splitting the parent is exactly the positive part of the signed mass of its right child. The transition occurs at half a fine cell of shift throughout this range. The gain varies with noise.
+\end{abstract}
+\section{Exit labels and aligned bits}
+Let $X$ be uniform on $[0,1)$. Read its base-four digits until the first zero or three, and set $f(X)=+1$ for zero (A) or $-1$ for three (B). Use terminating expansions when available. The unresolved probability after $n$ digits is $2^{-n}$, so any assignment to nonexit points makes no difference. The expected label is zero by reflection. Under zero-one loss the minimum error contributed by a measurement cell is the smaller joint mass of its two labels.
+
+\begin{theorem}
+With no noise and the first $k$ binary digits, the optimal average error is $2^{-1-\lceil k/2\rceil}$.
+\end{theorem}
+\begin{proof}
+After $2n$ bits the unresolved cells each contain a full copy of the original map. Their conditional error is $1/2$. With one further bit one learns whether the next digit is in $\{0,1\}$ or $\{2,3\}$. In either half, one digit fixes an exit and one continues with a fair label. The minority fraction is $1/4$. Multiplying by $2^{-n}$ gives the formula in both cases.
+\end{proof}
+
+\section{A moving central cell}
+Write $\ell=1/16$. Observe the cell of $Y=X+U$ where $U$ is independent uniform on $[-\sigma,\sigma]$, $0<\sigma\le\ell$. Fix $0\le t\le1$. Consider splitting $I=I_6\cup I_7$ with $I_j=[(j+t)\ell,(j+1+t)\ell)$. Both partitions use the same realization of the report. There is no wrapping. Write $S_j=\E[f(X){\bf1}_{Y\in I_j}]$. A cell's minimum error equals half its mass minus half the absolute signed mass. The unconditional reduction is therefore
+\[
+ \Delta=(|S_6|+|S_7|-|S_6+S_7|)/2.
+\]
+\begin{theorem}
+For the stated parent and all allowed half-widths,
+\[
+ \Delta=\max(S_7,0),\qquad \Delta>0\quad\Longleftrightarrow\quad t>1/2 .
+\]
+\end{theorem}
+\begin{proof}
+Set $D(v)=\int_0^v f(x)\,dx$ for $0\le v\le1$. Reflection gives $D(1-v)=D(v)$. On the outer quarters $D(v)=\min(v,1-v)$, and
+$D((j+s)/4)=(1+D(s))/4$ for $j=1,2$ and $0\le s\le1$. These formulas imply $D\ge0$ (a negative minimum is impossible) and $D\ge1/4$ on the two middle quarters.
+
+Write $a=\sigma/\ell$ and
+\[
+ W_j(q)=\ell^{-1}\int_{(j+q)\ell}^{(j+1+q)\ell}f(x)\,dx,
+ \qquad S_j=\frac{\ell}{2a}\int_{t-a}^{t+a}W_j(q)\,dq .
+\]
+The second equality conditions on the noise and changes variables to $q=t-U/\ell$. The five consecutive intervals with first two base-four digits $11,12,13,20,21$ have profiles $f,f,-1,+1,f$ in their respective unit coordinates. Splitting each window at the intervening grid line and using reflection gives, for $g(s)=1-s+D(s)$,
+\[
+\begin{array}{c|cc}
+ q&W_6(q)&W_7(q)\\ \hline
+ [-1,0]&0&-g(-q)\\
+ {[0,1]}&-q-D(q)&2q-1\\
+ 1+s,\ 0\le s\le1&2s-1&g(s)
+\end{array}
+\]
+The right column is odd about $1/2$ and strictly positive on $(1/2,2)$, so by cancellation $S_7$ has the sign of $t-1/2$. The left column is strictly negative on $(0,1]$. The integration interval always meets $(0,1)$ in positive length. If it extends beyond one, its extra portion has integral $b^2-b\le0$ for $b=t+a-1\le1$. Thus $S_6<0$.
+
+For the parent, $\ell(W_6+W_7)=F(q)=D((8+q)/16)-D((6+q)/16)$. On $[-1,1]$ the first term is $(4+|q|)/16$ and the second is $(1+D((2+q)/4))/4\ge5/16$. Hence $F\le0$ there. Reflection gives $F(1+s)=-F(1-s)$, so a portion above one cancels with its reflected portion inside the window, since $t\le1$. This proves $S_6+S_7\le0$. Substitution proves the formula.
+\end{proof}
+
+\section{Two kinds of tie}
+At $\sigma=\ell$ and $t=1/2$ the right child is tied and both partitions have error contribution $85/1792$. At $t=1$ the parent is tied but splitting it lowers its contribution from $1/16$ to $9/224$, a gain of $5/224$. This gain is measured against all samples. Conditioning on the parent divides by its probability $1/8$.
+
+For reproducibility put $J(x)=\int_0^x D(s)\,ds$. The two outer quarters contribute $1/16$ together and the middle quarters contribute $(1+J(1))/8$, so $J(1)=3/14$. Integrating the affine copies gives exact rational values at dyadic arguments. In the checker the signed mass of a cell $[b,c)$ is obtained directly as
+\[
+ \frac{J(c+\sigma)-J(c-\sigma)-J(b+\sigma)+J(b-\sigma)}{2\sigma}.
+\]
+This global calculation tests the local argument over 4,160 parameter pairs. The continuum result rests on the proof. This paper consolidates the project's earlier aligned-bit and central-cell calculations. The fixed physical noise limit under repeated refinements considered in the companion exit-risk work has different scale assumptions.
+\end{document}

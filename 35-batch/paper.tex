@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{Twelve Bits for a Shared Forecast after Twenty Sequential Reads and a Batch of Three}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a 161-cell ternary ring, an observer first reads twenty hidden symbols according to a prescribed balancing rule and then chooses three further sites simultaneously. One public forecast table serves both extinction and persistence. To predict every future mean through time 161 within $0.01$ on at least one percent of each population, the exact fixed message length is twelve bits. We certify a lower bound of 2,119 rows by pricing all reply classes against a common forecast band. A 4,096-row table suffices without observing the symbol that selects the population. The proof includes executable integer enumerations.
+\end{abstract}
+
+\section{A restriction on the last three addresses}
+Take $m=39$, $N=4m+5$, and the periodic word
+\[
+     (b_1 122)\cdots(b_m 122)\,z1122,
+\]
+where the $b_i,z$ are independent uniform on $\{1,2\}$. The neighborhood sum of left neighbor, self and right neighbor indexes the outputs $0000122$ starting at zero, synchronously. Write $S_t$ for the sum. Success means all 161 estimates of $S_t/N$, $1\le t\le161$, have absolute error at most $0.01$.
+
+Expand symbol 1 into one slot $1$ and 2 into two slots $00$. Initially both observed ends of the ordinary list $(b_i)$ are empty. Read the next ordinary symbol at the end with fewer observed slots, choosing left at equality, twenty times. After seeing these replies choose any three distinct remaining ordinary addresses as a batch. All three addresses must be chosen before their replies. The key $z$ is hidden. After observing the replies, the sender transmits one fixed-length row number to a receiver who knows the protocol and the table, with no transcript or addresses. This is a deterministic decision tree \cite{trees} with an additional constraint on its last level of simultaneous queries.
+
+\begin{theorem}
+To attain $D=\lceil2^{39}/100\rceil=5\,497\,558\,139$ hits separately at each value of $z$, the least fixed message length is twelve bits. For a table of $K$ arbitrary real rows the extinction score $N_1$ satisfies
+\[
+                 10N_1\le 38\,768\,617\,718+7\,649\,240K.
+\]
+A specific 4,096-row protocol attains $5\,499\,771\,874$ extinction and $9\,583\,291\,364$ persistence hits.
+\end{theorem}
+
+A bound on reads with an unrestricted table cannot establish a bound on shared rows. Here we account for the ability of one row to serve many prefixes. The certificate specializes the fixed-batch computations in \cite{project}. The exact minimum row count and the eleven-bit case with fully adaptive addressing are outside the theorem.
+
+\section{From physical waves to prediction bands}
+Let $k$ count ordinary ones. The ordinary blocks become $b_i b_i22$ in frame one. If $z=2$ the word then stays fixed with sum $8m+8-2k$. For $z=1$, the tail becomes $10122$ then $00022$, giving $S_1=8m+6-2k$ and $S_2=S_1-2$. Rotate frame two to $000 V(u)$, where $u$ is the expanded ordinary word of length $w=2m-k$ and
+\[
+                 V(u)=22\prod_i ((11)^{u_i}22)
+\]
+uses concatenation. For $u=a v b$ remove $22(11)^a$ on the left and the reversal of $22(11)^b$ on the right, leaving $V(v)$. The outer portions adjoining the zero run obey
+\[
+ 22\to12\to02\to01\to00,\qquad
+ 2211\to1211\to0111\to0001\to0000
+\]
+and their reflections. The two symbols at the interface with the core stay positive until the final update. Thus its end pairs $22$ stay fixed, as do the inner pairs $11$ flanked by twos. Adjacent zeros persist. The final cases of zero or one slot have successive sums $(4,2,0)$, $(8,6,4,2,0)$ and $(10,8,4,0)$ for $V(\varnothing),V(0),V(1)$ respectively. This proves that after frame one the sum decreases by two per step, plus $r_j=u_j+u_{w+1-j}$ at each of times $4j,4j+1$ for $j\le\lceil w/2\rceil$, clipping at zero. In particular extinction is complete by frame $2w+4<N$.
+
+For $j\le d=\lfloor w/2\rfloor$ put $Y_j=\sum_{i=1}^j r_i$. Then
+\[
+                 S_{4j+1}=8m+6-2k-8j-2Y_j.
+\]
+A set of targets shares a real row precisely when the integer sums in each frame have diameter at most $\lfloor2N/100\rfloor=3$, by coordinatewise midpoints. Different populations conflict at the terminal frame. Extinction counts differing by at least two conflict in frame one. For counts $k$ and $k+1$, test $4d+1$ for the smaller count. If $k$ is even the sums are 6 and at most 2. If odd they are 10 or 12 versus 6. Thus each extinction row can serve only one $k$. At fixed $k$ a row exists exactly when every $Y_j$ fits in two consecutive integers $[h_j,h_j+1]$. Necessity follows from the formula. For sufficiency the cumulative extra loss is $2Y_j$ or $Y_{j-1}+Y_j$, extending by $Y_{d+1}=2k-Y_d$ for a center. Each has diameter at most two.
+
+Take $h_0=0$. A band can be enlarged or shifted to retain all its hits with increments $0,1$ from an even lower edge and $0,1,2$ from an odd one. Indeed an odd current height means exactly one end has an unmatched zero, so the next increment is at most one. From even $h$ the maximum next height is therefore $h+2$, and from odd $h$ it is $h+3$. Heights never decrease. Taking the smaller of the desired minimum next height and the largest allowed new lower edge works in either case. This normalization applies to a row across its entire population of hits.
+
+\section{A price for each prefix}
+For a twenty-reply prefix $H$, a triple $T$ and reply $l$, let $m(b,H,T,l)$ count completions accepted by band $b$. Choose a nonnegative integer $p_H$. Let $B(H,T,l)$ bound the maximum mass of a single band in that leaf. Then
+\[
+ 10\max_b m(b,H,T,l)\le
+ \min(p_H,10 B(H,T,l))+
+ \sum_b(10m(b,H,T,l)-p_H)_+ .
+\]
+Here and below a maximum over the actual table allows a zero score. If the cap is active it pays for the best band. Otherwise the excess sum contains the shortfall. Define
+\[
+ P=\sum_H\max_T\sum_l\min(p_H,10B(H,T,l)),\quad
+ M=\max_b\sum_H\max_T\sum_l(10m(b,H,T,l)-p_H)_+ .
+\]
+Summing over leaves, interchanging the band and prefix sums, and optimizing each term independently gives $10N_1\le P+KM$. In $M$ one band must be used across all prefixes. For a fixed band and prefix, if $M_s$ is the maximum sum of the $s$ largest reply counts over all triples, the inner optimum is
+\[
+             \max\big(0,\max_{1\le s\le8}(10M_s-s p_H)\big).
+\]
+This identity follows by choosing precisely the leaves with positive excess. The $s$ selected leaves must share one triple.
+
+\section{Integer certificate for the upper bound on hits}
+The supplied \texttt{check.py} regenerates all tables used below from integer inputs. The prices in \texttt{prices.b64} are Base64-encoded XZ data, expanding to 127,469 little-endian unsigned 16-bit values. Their search history is immaterial. Generate prefixes in depth-first order. When the slot gap is zero and two or more queries remain, branch on $11,22,12$ in that order, giving the last branch double weight. At a tie the two mixed pairs give reflected residual ends and the same closed-pair heights. Reflection until the next tie permutes the free addresses, leaving all maxima unchanged. At gap one branch on $1,2$. With one query left and gap zero also branch on $1,2$. The weights sum to $2^{20}$ and $8\sum_H p_H=39\,107\,920\,576$ including multiplicity.
+
+\paragraph{Capacity term.}
+After twenty balanced queries the slot gap $g$ is 0, 1 or 2. Remove matched known pairs, leaving 19 letters and $g$ known slots. At fixed free count their physical order relative to the free slots is fixed up to reflection. Changing their contents only translates each height by a known amount. Thus a valid leaf cap can be computed using fixed padding $\varnothing,1,00$ respectively. For each free count and gap, \texttt{capacity.cpp} filters all $2^{19}$ words through every normalized band. At a terminal band record for each of $969=\binom{19}3$ triples and its eight replies the maximum number of accepted words. Counts are obtained by inclusion-exclusion on the numbers with designated subsets of the three bits set. Prune a prefix with at most 300 surviving words, since no descendant can gain words. The minima of the computed caps over the 7,752 masks per gap are $454,466,344$, all greater than 300, validating the pruning. Maximizing the eight clipped prices for one common triple and summing over the weighted prefixes gives
+\[
+                            P=38\,768\,617\,718.
+\]
+
+\paragraph{Common suffixes for the excess term.}
+After $j$ closed pairs, write the lower band edge as $2a-d'$ where $d'\in\{0,1\}$. Put $i=20-j-a$ and stop the prefix traversal the first time $i\le1$. The actual height relative to $2a$ is either zero or $1-2d'$. A zero relative height has zero or two unfinished zeros, and an odd one has one. For a full twenty-reply prefix the number of known slots still unpaired, plus the number of ones in those slots, equals $2i$ minus this relative height. Before the cut, both ends have at least one known slot left, since the gap is at most two and a two-slot excess can only be $00$. At the cut $t=2i+d'$ is 1, 2 or 3: a jump from $i=2$ to zero increases $a$ and ends with odd lower edge.
+
+Let $X$ be the expanded word of the 19 free letters. The following table lists the possible remaining strings up to reflection and their starting relative heights. In each entry a solitary 0 is a slot.
+\[
+\begin{array}{c|ccccc}
+ t &1\text{st group}&2\text{nd}&3\text{rd}&4\text{th}&5\text{th}\\\hline
+ 1&(X,0)&-& (X0,-1)&-&-\\
+ 2&(1X,0)&(0X0,0)&(X0,1)&-&(00X,0)\\
+ 3&(1X,0)&(0X0,0)&(1X0,-1)&(00X0,-1)&(00X,0)
+\end{array}
+\]
+These possibilities also follow by listing the two remaining known strings of length difference at most two with the preceding slot-plus-ones identity. The program \texttt{price.cpp} constructs those strings directly, checking the cases by assertions. For $t=3$ with three slots and no ones, the two-slot side is $00$. With two slots and one one, the sides have equal length.
+
+For each type and each $k'=k-2a$ from $-1$ to 20, keep strings whose relative height plus remaining ones equals $k'$. There are $19+i-\lceil k'/2\rceil$ complete pairs to test. Starting from $-d'$, enumerate each normalized continuation simultaneously for all five groups. The program \texttt{frontier.cpp} computes the eight $M_s$ in each group, retaining the resulting 40 entries as one vector. A vector can be discarded if another dominates it componentwise, since all charges are nondecreasing. Before sorting, the total number of survivors in a group bounds all eight entries. Sorting uses a network checked on all 256 binary inputs, which suffices by thresholding any alleged inversion.
+The retained vectors for types 1, 2 and 3 number 56, 111 and 173. An auxiliary type zero is also computed and never used.
+
+For every normalized band prefix, \texttt{price.cpp} keeps only histories whose closed-pair heights fit. At the cut it evaluates every retained vector of that type, assigning each compatible history its group's eight entries and weighting the excess by its multiplicity. This checks 131,072 band prefixes of each used type. The largest charge is $M=7\,649\,240$. Thus 2,048 rows give at most $5\,443\,426\,123$ hits, and $\lceil(10D-P)/M\rceil=2119$ rows are necessary.
+
+\section{A matching bit construction}
+Apply the 976 one-based replacements in \texttt{batch57.txt} to \texttt{bands54.txt}. Each line specifies $k$ and the successive increments of $h$. Use the first 4,095 bands, decoding by midpoints of accepted trajectories, and one constant persistence row $277/161$. The latter accepts $k=21,22$. Empty bands can be assigned arbitrary answers.
+
+At each prefix number the remaining letters from zero starting at the shorter end, using the left at equality. For each triple sum the eight best extinction masses, breaking ties between maximizing triples by the smallest sum of the three powers of two indexed by their positions. Choose an attaining band per reply, breaking ties by index. If its mass is zero send the persistence row instead.
+
+The program \texttt{construct.cpp} expands all compatible nineteen-letter completions by free count and filters by the actual band suffix. Closed known pairs are checked as they form. At a closure the cumulative height equals all observed ones, since in a balanced extension only zeros can be left over from the symbol that closes a pair. Any earlier unpaired one is consumed at that closure. For a residual gap one occupied by a one, its contribution is already included in the observed count and occurs at the first remaining pair. Thus zero padding after subtracting the observed count is valid. Identical residual problems share a cache. Over all $2^{20}$ histories this gives $5\,499\,771\,874$ guaranteed extinction hits and 682,804 replies assigned to persistence. With $j$ observed ones such a reply has $\binom{16}{21-j}+\binom{16}{22-j}$ persistence completions, taking out-of-range terms as zero. The sum is $9\,583\,291\,364$. Both exceed $D$. This proves the theorem.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 -B check.py} with Python 3.10 or later and a C++17 compiler supporting the GNU bit-count builtins. Assertions must remain enabled. This is a computer-assisted proof using finite enumeration. In particular, all claims of optimality concern the specified batching restriction.
+\begin{thebibliography}{9}
+\bibitem{trees} H. Buhrman and R. de Wolf. Complexity measures and decision tree complexity: a survey. \emph{Theoretical Computer Science} 288 (2002), 21--43.
+\bibitem{project} SimonkingCat. \emph{Two-exit prediction and shared forecasts}, project calculations on simultaneous queries, December 2026. The numerical certificates and verification programs are included here.
+\end{thebibliography}
+\end{document}

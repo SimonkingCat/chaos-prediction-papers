@@ -1,0 +1,19 @@
+Capacity 1 verified all eight probe budgets
+Capacity 2 verified all eight probe budgets
+Capacity 3 verified all eight probe budgets
+Capacity 4 verified all eight probe budgets
+Capacity 5 verified all eight probe budgets
+Capacity 6 verified all eight probe budgets
+Capacity 7 verified all eight probe budgets
+Forced opening protection and failure at update six checked
+[0, 3/2] upper and lower verified at all 100 roots
+[3/2, 8/5] upper and lower verified at all 100 roots
+[8/5, 2] upper and lower verified at all 100 roots
+[2, infinity) lower by monotonicity, upper by no-read 9/13 cycle
+fee=0 rate=8 minimum_initial_reserve=0
+fee=1 rate=9 minimum_initial_reserve=0
+fee=3/2 rate=19/2 minimum_initial_reserve=0
+fee=8/5 rate=48/5 minimum_initial_reserve=0
+fee=7/4 rate=81/8 minimum_initial_reserve=0
+fee=2 rate=11 minimum_initial_reserve=0
+fee=3 rate=11 minimum_initial_reserve=0

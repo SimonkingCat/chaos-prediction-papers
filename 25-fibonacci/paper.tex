@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,pdfauthor={SimonkingCat}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\raggedbottom
+\begin{document}
+\title{Three Growth Laws for the Memory of a Logistic Forecast}
+\maketitle
+\begin{abstract}
+We hold two microscopic equations and a uniform absolute tolerance fixed. Changing one output weight gives three distinct growth regimes for the smallest number of forecast messages and autonomous decoding states. At the upper threshold, the exact count is a Fibonacci number even when the unknown initial baseline ranges over an arbitrarily short nondegenerate interval. On an explicit subinterval below the threshold the sharp count is the horizon plus one.
+\end{abstract}
+\section{What the receiver must remember}
+Let $x_0,b_0$ vary independently over $[0,1]$. The system and sensor are
+\[
+ x_{n+1}=4x_n(1-x_n),\quad b_{n+1}=b_n^8,\quad
+ y_n=b_n/8+a s(x_n),\quad s(x)=\min(1,\max(0,10x-15/2)).
+\]
+Take $0\le a\le7/8$. The initial state is known exactly at the encoder. After one transmission the receiver must predict each $y_0,\ldots,y_{N-1}$ with absolute error at most $1/4$. Write $M_N$ for the smallest alphabet when each report can use the date and the initial message. Write $S_N$ for the least number of states when the receiver runs the same deterministic transition and readout at every step with no external clock. The encoder may freely choose a start state. Thus $M_N\le S_N$. We count neither evaluation time nor the storage of a fixed code table. The maximum error requirement gives a basic obstruction. Two paths differing strictly by more than $1/2$ somewhere cannot share a message. At equality, they might.
+
+Let $C_0=1,C_1=2$ and $C_{n+2}=C_{n+1}+C_n$. Thus $C_N=F_{N+2}$, with $F_0=0,F_1=1$. The word count arises from the golden mean shift of symbolic dynamics \cite{lm}. We show that even an arbitrary decoder cannot improve on the word count in the high-weight regime.
+\begin{theorem}
+For every $N\ge1$ the following statements hold.
+\begin{enumerate}
+\item If $a\le3/8$, then $M_N=S_N=1$.
+\item If $3/8<a<1/2$, both counts are $\Theta_a(N)$. In particular, if $219553/524288<a\le7/16$, both equal $N+1$.
+\item If $1/2\le a\le7/8$, then $M_N=S_N=C_N$.
+\end{enumerate}
+\end{theorem}
+
+\section{Two machines}
+If $a\le3/8$, all readings lie between zero and one half. The constant report $1/4$ suffices. For any admissible $a$, mark the dates with $y_n>1/2$. A mark requires $x_n>3/4$, which implies $x_{n+1}<3/4$. Successive marks are impossible. The binary words with no adjacent ones are counted by $C_N$, by splitting at the initial 0 or 10. Encode the entire word. Output $1/4$ on a zero, $3/4$ on a one, and shift with zero padding. This is an autonomous machine of at most $C_N$ states.
+
+For $3/8<a<1/2$, put $t=\min(1/2,4-8a)$ and choose $D\ge0$ integral with $(1-t)^{8^D}\le t$. Let $j$ be the first date where $b_j\le1-t$, capped at $N$. For $n<j$ the range of the sensor lies in
+\[
+ [(1-t)/8,1/8+a]\ \subseteq\ [3/8-t/8-1/4,3/8-t/8+1/4].
+\]
+Use the midpoint of the larger interval until the countdown $j$ reaches zero. Starting then, use the mark word for at most $D$ steps. After those steps $b_n\le t$ and $y_n\le t/8+a\le1/2$. Pad the word by zeros. Thus $S_N\le(N+1)C_D$. When $a\le7/16$ one may take $D=0$. A single counter suffices, with output $5/16$ while positive and $1/4$ thereafter.
+
+\section{Separating trajectories}
+For $a>3/8$ choose $0<c<1$ and an integer $d\ge1$ with
+\[
+ a+\frac{c-c^{8^d}}8>1/2.
+\]
+This is possible by taking $c>4-8a$ and increasing $d$. For each $j=0,d,2d,\ldots<N$ choose a trajectory with $x_j=1$ and $b_j=c$. The logistic map is onto and $b_0=c^{8^{-j}}$ works. After the peak the logistic component stays zero. Include the all-zero path. Comparing two paths at the later peak gives a separation strictly above $1/2$. Consequently
+\[
+ 1+\lceil N/d\rceil\le M_N\le S_N\le\min(C_N,(N+1)C_D)
+\]
+in the middle regime. Taking $c=3/4,d=1$ gives the lower endpoint of the stated exact interval by substitution. The interval is sufficient and is not asserted to be maximal.
+
+For high weights we first realize every admissible word $w$. Append a zero and choose $x_N$ strictly between zero and one half. Starting at the last needed digit and going backwards use
+\[
+ x_i=\frac{1\pm\sqrt{1-x_{i+1}}}{2}
+\]
+with the plus sign for one and the minus sign for zero. All iterates are interior. A zero gives $x_i<1/2$. A one is followed by a zero, so $x_i>(1+1/\sqrt2)/2>17/20$. Hence $s(x_i)=w_i$ exactly. For $a>1/2$ take $b_0=0$ on all paths.
+
+At equality this last choice would allow one constant report. Instead choose any $0\le l<r\le1$, and assign
+\[
+ R(w)=\sum_{i=0}^{N-1}2^i w_i,\qquad
+ b_0(w)=l+(r-l)\frac{R(w)+1}{2^N+1}.
+\]
+If $R(v)>R(w)$, at least one coordinate has $v_i=1,w_i=0$. Strict order persists under every finite iteration of the eighth power on the positive interval. Thus at that coordinate
+\[
+ y_i(v)-y_i(w)=a+\{b_i(v)-b_i(w)\}/8>1/2.
+\]
+This proves the full lower bound at the endpoint, even with the stated narrower baseline domain, and completes the theorem.
+
+\section{Scope}
+The three bit growth rates are zero, $\log_2 N+O_a(1)$, and $N\log_2((1+\sqrt5)/2)+O(1)$. The last one uses strict separation with no uniform excess margin as $N$ grows. At $a=1/2$ and a known zero baseline one state suffices. A baseline taking $K$ known values permits $KN$ states by storing the value index and time and reporting $b_n/8+1/4$. A sensor that coarsely measures a still continuous unknown baseline defines another experiment. The exact rates above refer to a sender with full initial information.
+\begin{thebibliography}{9}
+\bibitem{lm} D. Lind and B. Marcus, \emph{An Introduction to Symbolic Dynamics and Coding}, Cambridge University Press (1995).
+\end{thebibliography}
+\end{document}

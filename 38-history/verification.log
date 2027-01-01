@@ -1,0 +1,15 @@
+Upper 5 5 6 1 worst radius rounded up in millionths 8652
+Upper 6 5 5 1 worst radius rounded up in millionths 9889
+Upper 6 5 6 2 worst radius rounded up in millionths 9956
+Upper 6 6 7 5 worst radius rounded up in millionths 7019
+Upper 8 5 6 5 worst radius rounded up in millionths 9897
+q1 clique 5 [0, 16, 8, 4, 2, 30, 1, 29, 3, 7, 15, 31]
+q1 clique 6 [0, 16, 8, 4, 2, 1, 3, 7, 15, 63]
+q1 clique 7 [0, 16, 8, 4, 2, 1, 3, 7, 15, 127]
+q1 clique 8 [0, 16, 8, 4, 2, 1, 3, 7, 15, 127]
+Joint clique 6 2 12
+Joint clique 6 3 14
+Joint clique 7 2 12
+Joint clique 7 3 14
+Joint clique 8 2 12
+PASS

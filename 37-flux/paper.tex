@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\title{Two Conservative Couplings of Heat and Chaos\\[3pt]\large When an arbitrarily small feedback changes the forecast rate}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare two polynomial heat-ring updates coupled in both
+directions to a chaotic field of amplitude $\eta$. When the
+internal field only changes edge conductances, the fixed-ring
+cost of a length-$T$ forecast at tolerance $\eta$ is of order
+$\sqrt{T\ln T}$ bits. In a second model a conservative source
+of strength $\delta$ can create temperature differences even
+from a uniform field. It changes the heat component by less than
+$9\delta/2$ relative to unforced diffusion, uniformly in time
+and ring size. Yet the communication rate is positive through
+tolerance $\eta+\delta/4$. We give a matching small-perturbation
+rate asymptotic for that band. The argument uses a summable
+discrete kernel and a simultaneous choice of endpoint excursions.
+\end{abstract}
+
+\section{Setup}
+
+On a periodic ring with $N\ge3$ sites, let
+\[
+ (Sv)_i=v_{i-1},\qquad H=(2I+S+S^{-1})/4,\qquad
+ P(y)=8y^4-8y^2+1 .
+\]
+Two fields $(u,z)$ start anywhere in $[-1,1]^{2N}$. We report
+$x_i=u_i+\eta z_i$, $0<\eta\le1$, at times $m,\ldots,m+T-1$
+for a fixed integer $m\ge1$. A single fixed-length message from
+the exact initial state must allow absolute error at most $e>0$
+at every site and time for every initial state. The decoder is
+unrestricted. This is a maximum-norm covering problem in the
+sense of metric entropy \cite{entropy}. Write $M_T(e)$ for the
+minimum number of messages and $B_T(e)=\lceil\log_2 M_T(e)\rceil$.
+Pairwise separation by strictly more than $2e$ at some reported
+entry forces distinct messages.
+
+The set reachable at time $m$ is forward invariant. A code for
+a first block can therefore be concatenated with a code for a
+second block, both computed from the original state. Thus
+$B_{T+U}\le B_T+B_U$, and $R(e)=\lim_T B_T(e)/T$ exists and
+equals the infimum of these ratios, by division into fixed-size
+blocks and a bounded remainder. This rate counts bits per
+whole-ring frame. All estimates concern explicit mathematical
+models. They imply no universal rule for material heat conduction.
+
+A useful common observation is that $P(\cos\theta)=\cos4\theta$,
+$|P'|\le16$ and $P(\pm1)=1$. Both systems below have
+$z_i'=P(h_i(z_i))$, where $h_i$ depends on the present heat and
+is increasing, odd, endpoint preserving and satisfies
+$|h_i(y)|\le |y|$. At a specified next value $z_i'$ a choice of
+outer branch gives
+\begin{equation}\label{inverse}
+ h_i(z_i)=\pm\cos\left(\tfrac14\arccos z_i'\right).
+\end{equation}
+If the next $k-1$ branch choices are positive, the current value
+is within $5\cdot16^{-k}$ of its selected endpoint. Indeed a
+positive inverse divides the angle by at least four, and
+$1-\cos y\le y^2/2$. A final value of one permits arbitrarily
+many positive padding symbols.
+
+\section{Modulated conductances}
+
+Fix $0<b\le1/2$. Define
+\[
+ g_i=u_{i+1}-u_i,\quad w_i=\tfrac14-\tfrac b{16}(2+z_i+z_{i+1}),
+ \qquad h_v(y)=y[1-(2+v)(1-y^2)/16].
+\]
+The first system updates simultaneously by
+\begin{equation}\label{cond}
+ u_i'=u_i+w_i g_i-w_{i-1}g_{i-1},\qquad
+ z_i'=P(h_{u_i}(z_i)).
+\end{equation}
+Here $1/8\le w_i\le1/4$, the heat update is symmetric stochastic,
+and $h_v$ has the properties required in \eqref{inverse}.
+The cube is invariant and the spatial heat average is conserved.
+
+\begin{theorem}\label{fixed}
+At fixed $N,m,\eta,b$, the bit cost for \eqref{cond} satisfies
+\[
+ B_T(e)=
+ \begin{cases}
+ O(1),&e>\eta,\\
+ \Theta(\sqrt{T\ln T}),&e=\eta,\\
+ \Theta(T),&0<e<\eta .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+With $D$ the forward spatial difference, the heat matrix is
+$I-D^\top W D$, $W=\operatorname{diag}(w_i)$. Its spectrum lies
+in $[0,1]$ since $\|D\|_2\le2$. On the zero-mean subspace the
+least singular value of $D$ is $2\sin(\pi/N)\ge4/N$, by the
+Fourier basis. Therefore even under arbitrary switching,
+\[
+ \|u(t)-\bar u\mathbf1\|_\infty\le\sqrt N(1-2/N^2)^t .
+\]
+All frames beyond $O_N(1+\ln(1/r))$ steps can have their heat
+field represented to accuracy $r\in(0,1)$ by the mean quantized
+to $r/2$. Earlier complete readouts can be binned directly at
+accuracy $e$ for a fixed cost per frame. This proves bounded
+cost for $e>\eta$.
+
+For $e=\eta$, take $d=22^{-k}$ with $k\ge1$. The internal map
+has derivative in its own variable bounded by
+$16(1+6/16)=22$ uniformly over heat. Mark times when $z_i<-1+d$.
+Since the endpoints map to one, the next $k$ values are
+nonnegative at that site. Thus each block of $k+1$ times has
+at most one mark. Decode marked entries as $-1+d/2$ and the
+rest as $d/2$. The internal error is at most $1-d/2$. With
+$r=\eta d/2$ for heat the total cost is at most
+\[
+ O_{N,\eta}(k+1)+N\lceil T/(k+1)\rceil\log_2(k+2)+1 .
+\]
+Take $k=\lceil\sqrt{T\ln(T+2)}\rceil$.
+
+For the lower bound any constant heat field stays constant.
+Then \eqref{inverse} independently realizes arbitrary finite
+branch strings at each site, including a prefix before reporting.
+Use blocks of length $k+h$ with at most one negative among their
+first $h$ positions and all other choices positive. Order choices
+by absence first, then by increasing negative position. At the
+later negative position of two different choices, the earlier
+choice has a positive sign and the later one a negative sign.
+When comparing absence to a negative, take the negative position.
+Both values are within $5\cdot16^{-k}$ of the respective endpoints.
+
+Order the strings over all blocks and sites lexicographically.
+Take the first
+\[
+ J=\min\big\{(h+1)^{N\lfloor T/(k+h)\rfloor},
+              \lceil16^k/(5\eta)\rceil\big\}
+\]
+and assign them decreasing equally spaced constant heat fields
+from $1$ to $-1$ if $J>1$. The spacing is greater than
+$10\eta16^{-k}$. At the first differing block and site the heat
+difference reinforces the endpoint difference. The reading gap
+is strictly greater than $2\eta$. Taking $h=k$ as above gives
+the claimed lower order. For $e<\eta$ use a single constant heat
+field, $h=1$ and fixed $k$ with $5\cdot16^{-k}<1-e/\eta$.
+All block choices are then strictly separated. This yields
+linear growth, matched by direct binning.
+\end{proof}
+
+\section{A conservative source}
+
+The second system uses $0<\delta\le1/32$. Define auxiliary
+quantities from the old fields by
+\begin{align*}
+ h_i&=z_i[1-\delta(1-z_i^2)(1+u_i)],&
+ w_i&=P(h_i),\\
+ f_i&=(1-u_i^2)(1-u_{i+1}^2)(w_i-1),&
+ K&=(I-H)(I-S).
+\end{align*}
+Update by
+\begin{equation}\label{source}
+ u'=Hu+\delta K f,\qquad z'=w.
+\end{equation}
+At $\delta=0$ the heat field diffuses independently. For positive
+$\delta$ this source conserves the mean but can generate spatial
+differences even when $u$ is initially constant.
+
+\begin{theorem}\label{shift}
+For \eqref{source} at every time $t$,
+$\|u(t)-H^t u(0)\|_\infty<9\delta/2$.
+The rate $R(e)$ is positive when $e\le\eta+\delta/4$.
+For $e\ge\eta+9\delta/2$, $B_T(e)$ is bounded uniformly in $T$.
+Furthermore, in the positive-rate band define
+\[
+ \zeta=\delta+(\eta-e)_+,\qquad b_*=\log_{16}(\eta/\zeta).
+\]
+Along any sequence with $b_*\to\infty$,
+\[
+ R(e)\sim N\frac{\log_2 b_*}{b_*}.
+\]
+\end{theorem}
+
+\subsection{Invariance and size of the perturbation}
+
+Write $g=(I-S)f$. Since $f_{i-1},f_i\in[-2(1-u_i^2),0]$,
+$|g_i|\le2(1-u_i^2)$, which ensures $u_i\pm\delta g_i\in[-1,1]$.
+The new $u_i$ averages $u_i+\delta g_i$ with its neighbours
+$u_j-\delta g_j$ with weights $1/2,1/4,1/4$. This also proves
+invariance for externally supplied $w\in[-1,1]^N$.
+The internal distortion has derivative at least $1-2\delta$
+and satisfies the properties in \eqref{inverse}. The mean is
+conserved because $K$ has zero column sums. The map differs
+from its $\delta=0$ version by $O(\delta)$ in $C^1$ uniformly
+in ring size, with induced maximum norms. Indeed $|h_i-z_i|\le
+2\delta$, the corresponding derivative difference is at most
+$5\delta$, $|P''|\le80$, and the remaining factors and their
+first derivatives are bounded. Each row uses a fixed number
+of neighbours.
+
+\subsection{Summable heat response}
+
+Let $a_q$ be the absolute sum of the infinite-line kernel of
+$H^qK$. Periodization does not increase the bound for the
+maximum norm. With $D=I-S$, $K=-S^{-1}D^3/4$.
+The kernel of $H^j$ is a translate of $\binom{2j}{l}/4^j$,
+so unimodality gives
+\[
+ \|D H^j\|_1=2\binom{2j}{j}4^{-j}\le 2/\sqrt{3j+1}
+\]
+in the absolute kernel norm. The last inequality follows by
+induction with ratio $(2j+1)/(2j+2)$. Split $q$ into three
+integers differing by at most one and use convolution
+submultiplicativity to get $a_q\le2/(q-1)^{3/2}$ for $q\ge2$.
+The sequence is nonincreasing since $\|H\|_1=1$. Taking third
+differences of the first 19 binomial rows gives
+\[
+ a_0=2,\quad a_1=\tfrac12,\quad
+ \sum_{q=0}^{18}a_q=\frac{29589544235}{8589934592}<\tfrac72,
+ \quad a_6+a_{12}+a_{18}=\frac{210902723}{2147483648}<\tfrac1{10}.
+\]
+The remaining tail is at most $4/\sqrt{17}<1$ by integration.
+The terms at indices $24,30,\ldots$ sum to at most one sixth
+of this tail by grouping six successive decreasing terms. Thus
+\begin{equation}\label{sum}
+ \sum_{q\ge0}a_q\le1+\frac{29589544235}{8589934592}<9/2,
+ \qquad \sum_{r\ge1}a_{6r}<4/15 .
+\end{equation}
+Expand $u(t)-H^tu(0)=\delta\sum_{q<t}H^qK f(t-1-q)$.
+Every kernel in the sum kills constants, and $\|f+\mathbf1\|_\infty
+\le1$. This proves the uniform heat bound in Theorem~\ref{shift}.
+Even at $e=\eta+9\delta/2$ the strict numerical margin allows a
+fixed positive quantization radius for $u(0)$. Evolving the
+quantized field by $H$ and ignoring the internal field proves
+the bounded-cost conclusion.
+
+
+\subsection{Simultaneous endpoint excursions}
+
+We first show that \emph{every} finite array of outer branch
+choices can be realized with $u(0)=0$. Prescribe
+$z(m+T)=\mathbf1$. For any candidate heat path in the finite
+cube, recover the internal path backwards by \eqref{inverse},
+including the prefix of length $m$. Inverting the increasing
+distortion is continuous in the heat and target values by the
+uniform positive derivative bound. Use $w(t)=z(t+1)$ from this
+backward pass as external input to the heat recursion, computing
+$f$ with the newly generated heat values starting at zero.
+This gives a continuous self-map of the heat path cube, by
+invariance for external inputs. Brouwer's fixed point theorem
+\cite{brouwer} yields a consistent path. At this fixed point
+both equations of \eqref{source} hold throughout. This is an
+existence argument. It requires no numerical inversion of a
+long chaotic orbit.
+
+Choose
+\[
+ k=\min\{j\ge2:16^j\zeta\ge160\eta\},\qquad
+ d=\lfloor(N-1)/2\rfloor,\qquad n=\lceil T/6\rceil .
+\]
+Negative symbols are allowed only at times $m+6l$,
+$0\le l<n$. At such a time use an ordered list of possible sites
+\[
+ \sigma_l,\ \sigma_l+2,\ \ldots,\ \sigma_l+2d-2\pmod N.
+\]
+The offsets $\sigma_l$ are shared by all messages. The gap
+between consecutive negatives at the same site must be at least
+$k$ time steps. All other symbols are positive.
+
+\begin{lemma}\label{gain}
+For $0<e\le\eta+\delta/4$, any two distinct such arrays yield
+readout paths separated by strictly more than $2e$.
+\end{lemma}
+\begin{proof}
+Choose the last time $t$ with a difference and the first
+differing site $i$ on its ordered list. Label the two paths
+by the signs $+,-$ there. Both have positive symbols for at
+least the next $k-1$ steps at $i$, counting terminal padding.
+The endpoint errors are at most $5\cdot16^{-k}\le1/50$. Hence
+\[
+ \eta(z_i^+(t)-z_i^-(t))\ge 2\eta-\zeta/16 .
+\]
+
+Compute the heat difference in units of $\delta$. The current
+injection exists since $t\ge1$, and its stencil at site $i$ is
+\[
+ (Kf)_i=(3f_i-3f_{i-1}+f_{i-2}-f_{i+1})/4,\qquad f=f(t-1).
+\]
+All heat values have magnitude at most $9/64$ by \eqref{sum}
+and the zero initial heat. Thus the product multiplying $w_i-1$
+in $f_i$ lies between $24/25$ and one. Since $w_i(t-1)=z_i(t)$,
+the central contribution to the difference is at least
+$\tfrac34[(24/25)(2-1/50)-1/50]$.
+The wrap-around gap of the list is at least three. The site
+$i-2$ is inactive or occurs earlier in the list, so its signs
+agree. For two negatives both source values lie in
+$[-2,-(24/25)(2-1/50)]$, and for two positives they lie in
+$[-1/50,0]$ since the next eligible time is six steps away.
+The difference costs at most $1/40$ after weighting. Neither
+neighbour can be active, so their total cost is bounded by
+$5\cdot16^{-6}$. The estimates still apply to repeated stencil
+indices on small rings, by the triangle inequality.
+
+For an older injection at time $t-q$, write $q=6r+j$ with
+$0\le j\le5$. When $j>0$ the next possible negative is at
+least $j$ steps away. Both values of every component of
+$f(t-q-1)$ are in $[-5\cdot16^{-j},0]$. For $j=0$ use the
+bound two on the absolute difference. By monotonicity of $a_q$
+and \eqref{sum}, all older terms cost at most
+\[
+ a_1\sum_{j\ge1}5\cdot16^{-j}+
+ \sum_{r\ge1}a_{6r}\left(2+\sum_{j\ge1}5\cdot16^{-j}\right)
+ <\frac16+\frac73\frac4{15}.
+\]
+Consequently $u_i^+(t)-u_i^-(t)\ge G\delta$ with
+\[
+ G=\frac34\left[\frac{24}{25}\left(2-\frac1{50}\right)
+ -\frac1{50}\right]-\frac1{40}-\frac5{16^6}
+ -\frac16-\frac73\frac4{15}>\frac12+\frac1{16}.
+\]
+Adding the internal difference gives more than
+$2\eta+\delta/2-(\eta-e)_+/16$, which is at least $2e$
+throughout the stated band.
+\end{proof}
+
+\subsection{Counting and decoding}
+
+Write $A(n,g)$ for the number of length-$n$ binary strings
+with successive ones at least $g\ge1$ positions apart. Set
+$A(n,g)=1$ for $n\le0$. Resolving the first symbol gives
+\[
+ A(n,g)=A(n-1,g)+A(n-g,g)\qquad(n\ge1).
+\]
+With $\sigma_l=0$, each of $d$ sites can independently choose
+a string with gap $\lceil k/6\rceil$. With $\sigma_l=l$, each
+site is eligible at least once in every four successive slots,
+since the cyclic spacings of the offset list are at most four.
+In each complete group of four slots, retain only the first
+eligible slot for each site. Choices in groups $g$ apart have
+time separation at least $24g-18$. Applying Lemma~\ref{gain}
+to the two constructions gives
+\begin{equation}\label{lower}
+ M_T(e)\ge\max\left\{A(n,\lceil k/6\rceil)^d,\
+ A(\lfloor n/4\rfloor,\lceil k/24\rceil+1)^N\right\}.
+\end{equation}
+For example, let $N=4096$, $m=1048576$, $T=1024$,
+$\eta=1/N$, $\delta=1/N^2$. At $e=\eta$ and $e=\eta+\delta/4$
+we have $k=5$. The first bound requires at least
+$2047\cdot171=350037$ bits.
+
+For an upper bound assume $d_0=12\zeta/\eta\le1$. Set
+$L=16(1+4\delta)$ and $j=\lfloor\log_L(1/d_0)\rfloor$.
+For any prescribed heat the internal map has Lipschitz constant
+at most $L$ in its own variable, with both endpoints sent to
+one. After a mark $z_i<-1+d_0$ the next $j$ values are therefore
+nonnegative, by comparing to the endpoint orbit. Decode each
+marked entry by $-1+d_0/2$ and every other entry by $d_0/2$.
+Divide the initial heat interval into $\lceil1/\zeta\rceil$
+equal parts per site and evolve their midpoints using $H$.
+The combined error is at most
+\[
+ \zeta+9\delta/2+\eta(1-d_0/2)\le e.
+\]
+The resulting message count satisfies
+\begin{equation}\label{upper}
+ M_T(e)\le\left[\lceil1/\zeta\rceil A(T,j+1)\right]^N.
+\end{equation}
+
+\subsection{Leading rate and finite windows}
+
+Let $\lambda_g>1$ solve $\lambda_g^{g-1}(\lambda_g-1)=1$.
+The left side is strictly increasing from zero to infinity.
+The recurrence and the initial range $1-g\le n\le0$ give
+\[
+ \lambda_g^n\le A(n,g)\le\lambda_g^{n+g-1}\quad(n\ge0).
+\]
+Also $\ln\lambda_g\sim\ln g/g$ as $g\to\infty$. Substitution
+of $\exp((1\pm\rho)\ln g/g)$ into the defining left side
+gives limits infinity and zero, respectively, for every fixed
+$0<\rho<1$.
+
+At fixed parameters the first term in \eqref{lower} yields
+$R(e)\ge (d/6)\log_2\lambda_{\lceil k/6\rceil}>0$. As
+$b_*\to\infty$, $\delta\to0$, $k=b_*+O(1)$ and $j+1\sim b_*$.
+The second term in \eqref{lower} and the code \eqref{upper}
+give
+\[
+ \frac1{24}\log_2\lambda_{\lceil k/24\rceil+1}
+ \le \frac{R(e)}{N}\le \log_2\lambda_{j+1}.
+\]
+Both sides are asymptotic to $\log_2 b_*/b_*$. This completes
+the proof of Theorem~\ref{shift}.
+
+The same argument gives
+$B_T(e)\sim NT\log_2 b_*/b_*$ if $b_*\to\infty$ and
+$T/(b_*^2+b_*\log_2(1/\zeta))\to\infty$. Indeed the grouped
+lower bound loses only a bounded number of time steps. The
+upper bound adds $O(N(1+\log_2(1/\zeta)+\log_2 b_*))$ bits
+from heat quantization and the initial range in the recurrence.
+For instance, take $\eta=1/N$, $\delta=N^{-p}$ with $p>1$,
+$T=\lceil cN^2\rceil$ for fixed $c>0$ and
+$\eta\le e\le\eta+\delta/4$. Then
+\[
+ B_T(e)\sim\frac{4NT\log_2\log_2 N}{(p-1)\log_2 N}.
+\]
+
+\section{Scope}
+
+The first model retains constant heat profiles exactly. The
+second can reinforce an endpoint difference by a positive
+amount even on a zero initial profile. The third difference in
+its conservative source makes a time-uniform heat bound possible.
+The estimates leave the interval
+$\eta+\delta/4<e<\eta+9\delta/2$ unresolved. The first model's
+fixed-ring theorem supplies no uniform growing-ring constant.
+The message counts also impose no computation or measurement
+budget on the encoder.
+
+\begin{thebibliography}{9}
+\bibitem{entropy} Encyclopedia of Mathematics.
+\href{https://encyclopediaofmath.org/wiki/Epsilon-entropy}{Epsilon-entropy}.
+\bibitem{brouwer} E. W. Weisstein.
+\href{https://mathworld.wolfram.com/BrouwerFixedPointTheorem.html}{Brouwer fixed point theorem}.
+MathWorld, Wolfram Research.
+\end{thebibliography}
+\end{document}

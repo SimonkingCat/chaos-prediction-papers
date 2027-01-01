@@ -1,0 +1,5 @@
+Degree 1 flow False basis excluding constants [x3] closed at 1
+Degree 2 flow False basis excluding constants [x3, x0**2 + x1, x3**2] closed at 0
+Paired successor rank witness 8*x2**4*x3*(x2 - 1)**2*(x2 + 1)**2
+Degree 2 flow True basis excluding constants [x0**2 + 4*x1] closed at 0
+Exact radii 23/256 47/512 1/8 and cubic comparison verified

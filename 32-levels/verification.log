@@ -1,0 +1,3 @@
+Scan and free sign checks 49152
+Block allocations and capacity sums for p=1..256 passed
+Upper code counts for T=1..256 passed

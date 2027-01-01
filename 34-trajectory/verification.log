@@ -1,0 +1,10 @@
+From time 2: 297 six-letter words, 1505 edges
+2 drop Q <= B PASS, max potential 6
+B <= 4 drop Q PASS, max potential 6
+next B <= B PASS, max potential 7
+PASS seven initial inequalities on 19683 arcs
+PASS headers 521377663230599430853584 213647596609979234 bin counts [1000000, 5066, 1288, 565, 179, 82, 27] bits 399
+PASS physical lengths and separations
+74 tiers, 182 tables of 247504 cells, 4100 direct sums PASS
+largest final cell in any table 5853884755047446574077137005 width 93
+root 10019238758016811979166675 necessary bits 84

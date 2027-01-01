@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,pdfauthor={SimonkingCat}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\raggedbottom
+\begin{document}
+\title{Identical Future Observations with Different Minimal Synchronized Dimensions}
+\maketitle
+\begin{abstract}
+Two smooth maps of a rectangle have the same observation sequence at every initial point. One continuous coordinate suffices to forecast either system. Under exact synchronization the minimum dimensions are one and two, respectively. The second map has optimal uniform scalar error exactly one half even allowing arbitrary update and readout functions.
+\end{abstract}
+\section{Forecasting and synchronization}
+Given $F:D\to D$ and $g:D\to\R^3$, an autonomous predictor uses continuous initialization $B:D\to\R^k$, update $G$ and decoder $d$. Its reports are $d(G^n(B(p)))$. Synchronization additionally imposes
+\[
+ B(F(p))=G(B(p))\qquad(p\in D).
+\]
+Thus a restart from any true later state must reproduce the running state. Equal synchronized codes imply equal codes at every later date. The equivalence relation defined by all future observations is itself forward invariant, but a continuous scalar representation of the forecasts may fail this stronger requirement.
+
+\section{Two smooth realizations}
+Put $D=[-2,2]\times[0,1]$ and
+\[
+ \psi(t)=\begin{cases}e^{-1/t}&t>0,\\0&t\le0,\end{cases}
+ \qquad \theta(t)=\frac{\psi(t)}{\psi(t)+\psi(1-t)},\qquad H(z)=\theta(|z|).
+\]
+For $p=(x,y)$ set $s=x(1-2y)$ and
+\[
+ R(z)=(H(z),\theta(z-1),\theta(-z-1)),\qquad g(p)=R(s).
+\]
+Define
+\[
+ F_+(p)=(H(s),0),\qquad
+ F_-(p)=\begin{cases}(H(s),0)&y\le1/2,\\(-H(s),0)&y>1/2.\end{cases}
+\]
+All images lie in $[-1,1]\times\{0\}$. The function $H(z)=\theta(z)+\theta(-z)$ is smooth. Set $u=1-2y$ and $a=x^2+1>|x|$. We have
+\[
+ \mathbf1_{u\ge0}\psi(xu)=\psi(au)\psi\left(\frac{axu}{a-x}\right)
+\]
+by adding exponents on the positive region and checking the remaining zeros. Divide by the positive denominator of $\theta(xu)$, then add the analogous identity with $-x$ in place of $x$. This gives a smooth representation for $\mathbf1_{u\ge0}H(xu)$. Twice this function minus $H(xu)$ gives the first component of $F_-$. Both maps are therefore smooth across the switch.
+
+\begin{theorem}
+For every $p\in D$ and $n\ge0$, $g(F_+^np)=g(F_-^np)$. The minimum forecast dimension is one for both. The minimum synchronized dimension is one for $F_+$ and two for $F_-$. With $F_-$ the least uniform maximum-coordinate error under exact scalar synchronization is $1/2$.
+\end{theorem}
+\begin{proof}
+On the bottom segment $|x|\le1$, $R(x)=(H(x),0,0)$ is even. Thus first updated observations agree. By the second update the two microscopic states coincide. Initialization $z=s(p)$ with update $z\mapsto H(z)$ and readout $R(z)$ works for both and is synchronized for $F_+$. The observation is nonconstant, excluding dimension zero.
+
+Suppose a continuous scalar $B$ synchronizes $F_-$ and some decoder has worst error below $1/2$. Points whose true outputs differ by one in a coordinate must have distinct codes. Write $c=(0,0)$, $p=(1,0)$, $m=(-1,0)$, $Q_\pm(r)=(\pm r,0)$.
+
+\paragraph{The bottom edge.}
+Both $B(p)$ and $B(m)$ differ from $B(c)$ by the first output coordinate. If they were on the same side of $B(c)$, the two outer arms $1\le r\le2$ would stay on that side because their first outputs equal one. Of the two endpoints $Q_\pm(2)$, the one coded closer to $B(c)$ would share a code with some point on the opposite arm from $r=0$ to 2 by the intermediate value theorem. Its second or third output is one and the corresponding opposite output is zero. Hence $B(c)$ lies strictly between $B(p)$ and $B(m)$.
+
+\paragraph{Excluding a crossing.}
+For $0<r<1/2$,
+\[
+ (1-r)/r<1+1/r-1/(1-r)\le\exp(1/r-1/(1-r)),
+\]
+so $\theta(r)<r$. By symmetry $\theta(r)>r$ on $(1/2,1)$. Iterates therefore tend to zero below $1/2$ and to one above it. Suppose $B(Q_\pm(r))=B(Q_\mp(1))$ for $0\le r\le1$. For $r<1/2$ the two physical orbits tend to $c$ and $p$. Equal codes persist at each step, so continuity of $B$ would imply $B(c)=B(p)$. The case $r=1$ is already impossible. For $1/2\le r<1$, continuity along the same arm to $r=1$ forces an $r'>r$ with code $B(c)$. Its orbit tends to $p$, giving the same contradiction.
+
+\paragraph{The top edge.}
+Take $t=(-1,1)$. Its first output is one and $F_-(t)=m$. Let $w$ be the point of $\{p,m\}$ whose code is on the same side of $B(c)$ as $B(t)$. If $B(t)$ is at most as far from $B(c)$ as $B(w)$, a point of the bottom segment from $c$ to $w$ shares the code of $t$. Updating would equate the code of $m$ with one on the positive inner arm. Otherwise go up the center line and along the top to $t$. The path must hit $B(w)$, and this cannot happen on the center line because its first output is zero. The hit on the top maps into the negative inner arm while $w$ maps to $p$. This again contradicts the preceding paragraph.
+
+A constant code with readout $(1/2,1/2,1/2)$ realizes error $1/2$. The identity code in two dimensions is exactly synchronized.
+\end{proof}
+
+\section{Limits}
+The bound takes limits only through $B$. It needs no continuity of $G$ or $d$. A slack synchronization equation is a different problem. The constructed functions are flat at the switch, so the example does not establish the same separation in the analytic or polynomial classes. The checks illustrate the dynamics and verify rational identities. Ruling out all continuous scalar encoders requires the global argument.
+
+\end{document}

@@ -1,0 +1,393 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb{R}}
+\title{Forecasting a One-Dimensional Visible Flow\\[3pt]\large A fixed-tolerance classification including the critical error}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An encoder sees the initial state of a polynomial differential
+equation and sends one message to predict a polynomial output over
+$[0,T]$. Suppose the compact forward-invariant initial set is
+semialgebraic and the image of a closed list of output derivatives
+has dimension at most one. At every fixed positive tolerance $e$,
+the minimum message count is either bounded or of order $1+T$.
+The choice is determined by one-sided output inequalities near the
+ends of finitely many arcs. For algebraic input data the decision
+requires no integration of the flow. At the critical tolerance,
+checking only the limiting output at each end can give a wrong
+answer. Two readouts of the same logistic flow illustrate both
+possibilities at equality.
+\end{abstract}
+
+\section{The prediction problem}
+
+Let $\dot x=F(x)$ be an autonomous polynomial system on $\R^d$
+and let $G:\R^d\to\R^p$ be a polynomial output. The exact
+initial state belongs to a nonempty compact semialgebraic set
+$K$ that is forward invariant. Denote the flow by $\phi_t$ for
+$t\ge0$. For $T\ge0$ and $e>0$, an encoder assigns each $x\in K$
+one of $M$ messages. Given the message $a$, a decoder reports
+a function $v_a:[0,T]\to\R^p$ satisfying
+\[
+ \sup_{0\le t\le T}\|G(\phi_t x)-v_a(t)\|_\infty\le e
+\]
+for every state assigned to $a$. Both maps are unrestricted.
+The minimum message count is $M(T,e)$ and the minimum fixed
+length in bits is $B(T,e)=\lceil\log_2 M(T,e)\rceil$.
+
+A set of states can share a message exactly when the output
+distance between every pair is at most $2e$ throughout the
+window. Necessity follows by the triangle inequality. For
+sufficiency, at each time and coordinate report the midpoint
+of the supremum and infimum over that set. The decoder need
+not output a solution trajectory. In particular, a lower
+bound by separation must use \emph{strict} gaps above $2e$.
+
+The growth of orbit complexity on graphs has a related
+formulation in polynomial entropy. For example,
+\DJ ori\'c and Kati\'c \cite[Theorem 1.2]{graphs} prove a
+zero-or-one result for homeomorphisms of local dendrites,
+including connected finite graphs. That invariant takes a
+limit over decreasing spatial scales. Our question keeps the
+output tolerance fixed, allows non-invertible forward evolution
+in the sense that the time maps may fail to be onto, and charges
+one message per output class. At a particular nonzero tolerance
+even the way an output approaches its limit can decide the answer.
+
+\section{From output derivatives to a finite graph}
+
+Write $Dp=dp\,F$ for differentiation along the vector field,
+$h_j=D^jG$ and $\Delta p=p(x)-p(y)$ for a pair of independent
+state variables. For each $m$ form the polynomial ideal generated
+by the components of $\Delta h_0,\ldots,\Delta h_m$. The
+ascending chain condition gives a finite $m$ at which the next
+block already belongs to the ideal \cite{ideals}. Thus with
+$J=(h_0,\ldots,h_m)$ stacked as a column there is a polynomial
+matrix $A$ satisfying
+\[
+ \Delta h_{m+1}=A(x,y)\Delta J .
+\]
+Define the \emph{visible state space} $Y=J(K)$ and write $u$
+for the projection onto its first $p$ coordinates.
+
+\begin{lemma}\label{closure}
+The rule $b(J(x))=DJ(x)$ defines a Lipschitz semialgebraic
+vector field on $Y$. Its forward time maps are injective and
+continuous. Two states in $K$ have identical output histories
+on any interval $[0,T]$ of positive length exactly when they
+have the same visible initial state.
+\end{lemma}
+\begin{proof}
+Stacking the shift of the first $m$ blocks above $A$ yields
+a polynomial matrix $C$ with
+\[
+ DJ(x)-DJ(y)=C(x,y)(J(x)-J(y)).
+\]
+Bound its induced maximum norm by $L$ on $K^2$. This proves
+well-definedness and the Lipschitz inequality. The graph of
+$b$ is the projection of the semialgebraic set given by
+$x\in K$, $z=J(x)$ and $w=DJ(x)$, hence is semialgebraic
+\cite{real}. Existence of each visible trajectory follows from
+a lift in $K$. Along a pair of lifted solutions the visible
+difference $z(t)$ satisfies $z'=C(\phi_t x,\phi_t y)z$.
+Integrating the norm bound in both directions gives
+\[
+ e^{-Lt}\|z(0)\|_\infty\le\|z(t)\|_\infty
+ \le e^{Lt}\|z(0)\|_\infty .
+\]
+This proves forward uniqueness, injectivity and continuity.
+Equality of output functions on a positive length window implies
+equality of their derivatives at zero through order $m$.
+Conversely equality of $J$ propagates to every later time.
+\end{proof}
+
+In particular one may work entirely on $Y$. Every visible initial
+state lifts to $K$, so the family of output functions is unchanged.
+The following argument assumes $\dim Y\le1$, with no bound on $d$.
+When the original state space is already an interval one may
+instead take that interval as $Y$, use the given vector field,
+and put $u=G$. Only the resulting family of outputs matters.
+In either description a fixed finite $V\ge1$ bounds the speed
+of the output in maximum norm, by compactness and the chain rule.
+
+Let $Z=\{y\in Y:b(y)=0\}$. A semialgebraic triangulation of
+$Y$ compatible with $Z$ realizes $Y$ as a finite graph, possibly
+with isolated vertices \cite{coste}. Branch points are points
+with at least three local arms. They are stationary. Indeed,
+a time map sends a small star injectively to an embedded star.
+Its centre must still have at least that many local arms, since
+two disjoint initial arm segments cannot enter the same local
+interval from the centre. The continuous path of a branch point
+therefore stays in a finite set. An isolated point is stationary
+by continuity as well.
+
+\begin{lemma}\label{orbits}
+Every component of $Y\setminus Z$ is a periodic circle, an
+interval traced by one forward orbit starting at a nonstationary
+endpoint, or an open arc traced by one orbit with time parameter
+in $\R$. In the last case both ends are equilibria and may
+coincide as points in $Y$.
+\end{lemma}
+\begin{proof}
+No moving point reaches an equilibrium in finite time by
+injectivity of time maps. Its path stays in its component.
+Removing $Z$ leaves finitely many components, each an interval
+or a circle since there are no remaining branch points.
+
+At each moving point some linear coordinate has strictly
+positive derivative after a choice of sign, throughout a
+relative neighbourhood. Short orbit segments there have no
+repetition. In an oriented local arc they move strictly in one
+direction. This direction is locally constant at interior points.
+Indeed, choose a short positive time for which the trajectory
+remains in the neighbourhood and moves strictly. Nearby starts
+also remain there and have the same strict ordering of start
+and finish by continuity. Thus each connected interval moves in
+one direction, and the same holds with a circular orientation
+on a circle.
+
+A monotone orbit tending to a point of the component would
+make that point fixed by continuity of every forward time map.
+Hence any downstream interior point is reached in finite time.
+On a circle lift the oriented path to the real line. Failure to
+complete a turn would give a bounded increasing lift and hence
+a fixed limit on the circle. A completed turn gives periodicity
+by uniqueness.
+
+An included interval endpoint must be the upstream end, since a
+short orbit must move into the component. Its forward orbit
+then traces the interval. Otherwise both missing ends are in
+$Z$. Fix one interior point as time zero. Every upstream point
+has a unique positive travel time to it. The negatives of
+those travel times extend the orbit backwards consistently by
+uniqueness. If the travel times were bounded, taking a sequence
+of points tending to the upstream end and passing to a limit
+of their times would send an equilibrium to the interior point
+in finite time. Thus the orbit is parametrized by all of $\R$.
+The graph description gives limits at both ends even if they
+are attached to the same vertex.
+\end{proof}
+
+\section{The one-sided test}
+
+Only the open arcs with two equilibrium ends will require a
+test. For each such arc $I$ write
+\[
+ m_{Ij}=\min_{\overline I}u_j,\qquad
+ M_{Ij}=\max_{\overline I}u_j,\qquad
+ C_{Ij}(e)=[M_{Ij}-2e,\ m_{Ij}+2e].
+\]
+The interval is empty if the lower bound exceeds the upper
+bound. Membership means that the value is within $2e$ of
+every value of that coordinate on the arc. A test passes if
+for each arc $I$, coordinate $j$ and end of $I$, all points
+on a sufficiently short \emph{interior} segment adjoining
+that end satisfy $u_j\in C_{Ij}(e)$. The two ends are tested
+separately even when they meet the same equilibrium.
+
+\begin{theorem}\label{main}
+If the test passes, $M(T,e)=O_e(1)$. If it fails,
+$M(T,e)=\Theta_e(1+T)$. In the second case
+\[
+ B(T,e)=\log_2(1+T)+O_e(1).
+\]
+In both cases $\lim_{T\to\infty}B(T,e)/T=0$. The system and
+the initial set are fixed in these estimates.
+\end{theorem}
+
+\begin{proof}
+The stationary part requires a finite cover of its compact range
+of constant outputs. Each periodic component can be covered by
+a finite grid of initial phases over one period, since shifting
+the starting time by $h$ changes the output at all later times
+by at most $V|h|$. On an interval with an included starting
+endpoint, the orbit tends to the equilibrium at the other end.
+All sufficiently late starts can share the limiting output.
+The remaining compact time interval takes a finite grid.
+Each of these costs is bounded independently of $T$.
+
+Fix an open arc as in the test. Its outputs are all translates
+of a single $V$-Lipschitz function $f:\R\to\R^p$, with limits
+at both ends of the time axis. Choose $A>0$ so that each tail
+outside $[-A,A]$ stays within $e$ of its own limit. Windows
+lying entirely in one tail can use that limit. The remaining
+starting times belong to $[-A-T,A]$, which a time grid of
+spacing $e/V$ covers with $O_e(1+T)$ representatives.
+
+\smallskip
+\noindent\emph{Bounded cost when the test passes.}
+Increase $A$ so that every $f_j(s)$ belongs to $C_{Ij}(e)$
+whenever $|s|\ge A$. For two starts separated by more than
+$2A$, at every common forecast time at least one translate is
+in a tail. Thus the pairwise distance is at most $2e$ at every
+time. The same conclusion holds for starts separated by at most
+$h=e/V$, by the speed bound.
+
+Partition the whole real line into intervals $[rh,(r+1)h)$,
+$r\in\mathbb Z$. Choose an integer $q$ with $(q-1)h>2A$ and
+send the residue of $r$ modulo $q$. Two starts with the same
+residue either occupy one interval or are more than $2A$ apart.
+The coordinatewise midpoint decoder therefore works for all
+times using just $q$ messages.
+
+\smallskip
+\noindent\emph{Separation when the test fails.}
+We show that there exist a coordinate $j$, a finite time $s_0$,
+a direction $\sigma\in\{-1,1\}$ and $D>0$ with
+\begin{equation}\label{tail}
+ |f_j(s_0)-f_j(s_0+\sigma r)|>2e\qquad(r\ge D).
+\end{equation}
+Suppress the arc index and denote the extrema by $m_j,M_j$.
+If an end limit lies outside $C_j(e)$, it is more than $2e$
+away from some extremal value. A value at a finite time is
+still strictly separated by continuity and density of the
+interior. Taking the tail far enough gives \eqref{tail}.
+
+Suppose instead that both end limits belong to $C_j(e)$ for
+every coordinate. On a failing end, a fixed coordinate violates
+one fixed inequality throughout a sufficiently short interior
+segment. Indeed the violating subsets in an arc chart are
+semialgebraic subsets of a real interval and hence finite
+unions of intervals and points. Only the spatial chart needs
+this property. The time parametrization may be transcendental.
+
+For a violation $f_j<M_j-2e$ we have $M_j-m_j>2e$.
+Both end values are at most $m_j+2e<M_j$, so the maximum
+occurs at an interior point, say at time $s_0$. The entire
+violating tail is strictly separated from this maximum. For
+a violation $f_j>m_j+2e$ the minimum plays the same role.
+This proves \eqref{tail} even when its strict excess tends
+to zero along the tail.
+
+Take the output paths
+\[
+ t\longmapsto f(s_0+t-iD),\qquad
+ i=0,\ldots,\lfloor T/D\rfloor .
+\]
+For $i<k$, use time $t=iD$ if $\sigma=-1$ and $t=kD$ if
+$\sigma=1$. One path is then at $s_0$ and the other is on the
+conflicting tail at distance $(k-i)D$. Every pair requires
+distinct messages, giving the stated linear lower bound.
+Finally, summing the finite collection of component upper bounds
+and using any one component for a lower bound proves the theorem.
+\end{proof}
+
+\section{Deciding the boundary}
+
+For each tested end $a$ let $u_j(a)$ denote its limiting output.
+Define the threshold, with an empty maximum taken to be zero, by
+\begin{equation}\label{threshold}
+ e_*=\tfrac12\max_{I,a,j}
+       \max\{M_{Ij}-u_j(a),\ u_j(a)-m_{Ij}\}.
+\end{equation}
+For $0<e<e_*$ some end lies strictly outside its allowed
+interval and the message count grows linearly. For $e>e_*$
+every end lies strictly inside, so continuity gives bounded
+cost. When $e=e_*>0$, the one-sided test of
+Theorem~\ref{main} decides which outcome holds.
+
+For polynomial and semialgebraic descriptions over the real
+algebraic numbers and an algebraic $e>0$, this classification
+is effective under the stated compactness, invariance and
+dimension hypotheses. Ideal membership finds a closed derivative
+list. Projection gives the sets $Y$ and $Z$, and a compatible
+semialgebraic triangulation determines the arcs and their
+individual ends. The extrema on each closure can be obtained
+by real quantifier elimination \cite{real,coste}. In an end
+chart $\gamma:(0,1)\to I$ oriented away from the end, the
+remaining query is
+\[
+ \exists r\in(0,1)\ \ \forall s\in(0,r)\quad
+ M_{Ij}-2e\le u_j(\gamma(s))\le m_{Ij}+2e .
+\]
+This is a real algebraic decision problem on the graph of
+$\gamma$. There is no need to compute a travel time or obtain a
+positive uniform margin in \eqref{tail}. On a state interval
+with a nonzero polynomial field one can isolate its zeros and
+the stationary points of each nonconstant output polynomial.
+At a boundary equality the sign of the first nonzero term in
+the inward Taylor expansion decides the one-sided condition.
+A constant output is handled directly.
+
+\section{Two answers at equality for one equation}
+
+Consider the logistic flow $\dot x=x(1-x)$ on $[0,1]$. The
+open interval joins the two equilibria. For output $G(x)=x$,
+formula \eqref{threshold} gives $e_*=1/2$. At equality one
+message, always reporting $1/2$, suffices.
+
+Change only the output to
+\[
+ G(x)=x(1-x)(x-3/8).
+\]
+The two end values are zero. The derivative
+$-3(x-1/6)(x-3/4)$ gives the minimum $-25/864$ at $1/6$
+and maximum $9/128$ at $3/4$. Thus $e_*=9/256$. At equality
+both endpoints belong to the allowed interval, whose lower
+boundary is zero. Every point just inside the left end has
+negative output, so the linear alternative holds.
+
+There is a concrete packing at this exact tolerance. Choose
+initial states whose respective arrival times at $3/4$ are
+$0,2,4,\ldots,2\lfloor T/2\rfloor$. The odds $x/(1-x)$ grow
+as $\exp(t)$ times their initial value. At least two units
+before arrival the odds are at most $3\exp(-2)<3/5$, giving
+$x<3/8$ and strictly negative output. At the earlier arrival
+of any pair the output gap therefore exceeds $9/128$. It follows
+that
+\[
+ M(T,9/256)\ge\lfloor T/2\rfloor+1 .
+\]
+For $T=1000$ at least 501 messages, hence at least nine bits,
+are required. Every strictly larger fixed tolerance gives bounded
+cost in $T$. The bound may depend on the tolerance. The example
+shows why replacing the one-sided condition by a test on the
+limiting values alone loses the critical case.
+
+\section{Limits of the classification}
+
+The argument controls the order of growth for a fixed positive
+error. It gives no exact finite-window optimum in the linear
+case. It does not cover a tolerance shrinking with $T$, a
+restriction to decoder paths generated by the differential
+equation, uncertain initial measurements, or general visible
+sets of dimension greater than one. The decision procedure
+assumes the invariant domain is supplied. The accompanying
+finite checker verifies the two interval examples and the
+strict packing estimates. The graph decomposition and the
+all-time statement rely on the proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{graphs}
+M. \DJ ori\'c and J. Kati\'c.
+Polynomial entropy on regular curves.
+\emph{Applied General Topology} 27 (2026), 25695.
+\href{https://doi.org/10.4995/agt.25695}{doi:10.4995/agt.25695}.
+\bibitem{ideals}
+D. A. Cox, J. Little and D. O'Shea.
+\emph{Ideals, Varieties, and Algorithms}, fourth edition.
+Springer, 2015.
+\href{https://doi.org/10.1007/978-3-319-16721-3}{doi:10.1007/978-3-319-16721-3}.
+\bibitem{real}
+S. Basu, R. Pollack and M.-F. Roy.
+\emph{Algorithms in Real Algebraic Geometry}, second edition.
+Springer, 2006.
+\href{https://doi.org/10.1007/3-540-33099-2}{doi:10.1007/3-540-33099-2}.
+\bibitem{coste}
+M. Coste.
+\href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{\emph{An Introduction to Semialgebraic Geometry}},
+Chapter 3.
+\end{thebibliography}
+\end{document}

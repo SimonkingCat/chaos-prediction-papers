@@ -1,0 +1,3 @@
+2187 weighted four-pattern tests passed.
+Two gates with two output wires fail. Four gates suffice for one bit.
+Scalar encoder checked for 8 through 13 total inputs.

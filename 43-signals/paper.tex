@@ -1,0 +1,280 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{SimonkingCat}
+\date{1 January 2027\\[4pt]\small AI-assisted research manuscript}
+\setlength{\emergencystretch}{2em}
+\title{Recovery Thresholds and Minimal Readings in Heterogeneous Smooth Feedback}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an expanding central region between two absorbing regimes,
+a family of scalar inverse maps determines optimal intervention costs
+after any waiting time. We count exactly the labels required to encode
+bounded cost and deadline profiles. A seven-population example has 1908
+labels for budgets through 126 and waits through 14. Its first vulnerable
+population, cheapest first action and most informative sensor are distinct.
+Small row perturbations preserve many of the decision inequalities
+yet a rank-two example precludes every single linear readout for the
+global exit label.
+\end{abstract}
+
+\section{A robust control problem}
+Let $x\in[-1,1]^n$, $w$ a positive probability vector, $m=w^\top x$
+and $W$ a row-stochastic matrix. A selected action $A$ fixes $u_i=h_i$
+on $A$, with arbitrary $u_i\in[-h_i,h_i]$ elsewhere, and
+\[
+ x'_i=\tanh(J_i(Wx)_i+u_i),\qquad J_i,h_i>0 .
+\]
+A fixed finite menu includes free waiting $\varnothing$. Nonempty
+actions have positive integer prices $c(A)$. We seek a finite total
+cost guaranteeing eventual permanent membership of $m$ in a positive
+target band. A worst input path sets every unselected component to its
+negative endpoint. For a fixed action word, this path bounds all others
+below by monotonicity. Conversely any successful history-dependent
+controller generates an action word on this physical path. Since every
+paid action costs at least one, finite payment implies a last paid
+date whenever payment occurs. In using a lower trajectory to certify
+an interval target, the upper band edge must be checked separately.
+The example below bounds it even under all-positive inputs.
+
+\section{Scalar thresholds and a finite report}
+Assume first all rows equal $w^\top$. The worst-path update is
+\[
+ F_A(m)=\sum_i w_i\tanh(J_i m+(2\mathbf1_{i\in A}-1)h_i).
+\]
+On $[-r,r]$ suppose each $F_A$ has derivative at least
+$\lambda>1$, with $F_A(-r)<-r$ and $F_A(r)>r$. Reaching the
+positive end guarantees recovery without further payment, and the
+negative end rules out recovery under worst input even with control.
+The target band lies above $r$. Write $G_A$ for the central inverse
+defined on $[-r,r]$ and $G=G_\varnothing$.
+Let $\alpha,\beta$ be the respective fixed points of $F_\varnothing$
+and $\max_A F_A$, with $\beta<\alpha$.
+
+\begin{theorem}\label{budget}
+Define $b_0=\alpha$ and for $j\ge1$
+\[
+ b_j=\min\left(\{\alpha\}\cup
+ \{G_A(b_{j-c(A)}):0<c(A)\le j\}\right).
+\]
+From central initial mean $m$, after $t$ mandatory waits recovery
+within budget $j$ is guaranteed exactly when $m>G^t(b_j)$.
+Recovery with some finite budget is possible exactly when
+$m>G^t(\beta)$.
+\end{theorem}
+\begin{proof}
+The maximum of the maps also expands differences by at least $\lambda$,
+by taking a maximizing action at the lower argument. Thus both fixed
+points are unique. Above either fixed point the corresponding iteration
+crosses $r$ in finite time by expansion. At or below the fixed point
+it cannot cross. Repeated maximization bounds every other action string
+from above by monotonicity. When it succeeds, only a finite word is needed.
+
+At or below $\alpha$ waiting cannot increase the worst-path mean before
+negative absorption. Hence the first paid action of a winning word can
+be advanced by deleting its preceding waits. The remaining budget is
+strictly smaller, so induction and strict monotonicity give exactly
+the inverse recursion. If the successor has already left the central
+interval, comparison with its interior cut has the same interpretation.
+Mandatory waits pull the threshold back by $G$ once per update.
+\end{proof}
+
+This is a scalar dynamic program \cite{bellman}. Its control menu can
+still be exponentially large. The strict inequalities preserve the
+distinction between staying at a central fixed point and crossing it.
+
+For fixed $B,T$, report the uncontrolled adverse exit (positive,
+negative or central), the first loss of recoverability through date
+$T$ if any, and the least guaranteed cost after each wait $0,\dots,T$.
+Use separate symbols for a recoverable cost above $B$ and impossibility.
+\begin{theorem}
+Let $D$ count distinct members of
+\[
+ \{\alpha\}\cup\{G^t(b_j):1\le j\le B,\ 0\le t\le T\}
+ \cup\{G^t(\beta):0\le t\le T\}.
+\]
+Exactly $D+2$ labels suffice and are necessary for this report over
+the entire central interval.
+\end{theorem}
+\begin{proof}
+Sort the distinct cuts. The truth values of the strict comparisons
+are a prefix, recovering all budget and feasibility answers. The top
+cut $\alpha$ also needs a separate equality label because an uncontrolled
+mean equal to $\alpha$ is neutral. In particular this equality does
+not give zero-cost recovery. Conversely the report determines all
+strict comparisons and neutrality. Every interval and the neutral point
+is realized by a constant initial vector. Thus no two ranks can merge.
+\end{proof}
+Without a time limit, $G^i(\beta)$ increases strictly to $\alpha$
+by contraction. Starting there gives loss exactly on day $i$.
+An exact unbounded loss date therefore requires infinitely many labels.
+Finite ranks count storage after exact comparisons. They do not provide
+uniform immunity to sensor noise at a cut.
+
+\section{A heterogeneous instance and perturbation margins}
+At most two sites can be selected per step with additive prices.
+Let $r=0.02$ and use target $[0.836,0.846]$.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Site &1&2&3&4&5&6&7\\ \midrule
+$100w_i$&25&22&18&14&10&7&4\\
+$100J_i$&120&165&145&190&135&175&125\\
+$1000h_i$&5&8&4&3&11&10&6\\
+Price&8&10&3&1&4&2&1\\ \bottomrule
+\end{tabular}
+\end{center}
+Allow each row to have total variation distance at most $\tau\le10^{-6}$
+from $w$. The row error in averaging $x$ is at most $\tau$ times
+its coordinate range. Consequently on the central interval every
+preactivation has magnitude below $0.05$, and the new range is less
+than $0.1$. With initial range at most $0.1$, the error in one adverse
+mean update is at most $0.19\tau$ while central. Reference derivatives
+exceed $1.4975(1-0.05^2)>1.49$ (the displayed lower bound uses the
+weighted gain). Beyond this interval use the global error $3.8\tau$.
+
+\begin{lemma}\label{margin}
+For $\eta=\tau/2$, a successful reference word from $m-\eta$
+suffices for the physical network from $m$. Failure of all reference
+words within a given budget from $m+\eta$ rules out physical success
+at that budget. The comparisons hold while the two starting probes
+are central, with exterior means handled by absorption.
+\end{lemma}
+\begin{proof}
+The initial lead of $\eta$ is preserved under the same action as long
+as both means remain central, since $1.49\eta-0.19\tau\ge\eta$.
+If the lower path exits positively the higher one has done so too.
+A negative exit by the higher path forces failure below. Apply this
+ordering to the adverse physical word. The terminal estimates needed
+here are certified by the two scalar recursions
+$F_\varnothing(x)-3.8\cdot10^{-6}$ from $r$ and
+$F_{\rm all}(y)+3.8\cdot10^{-6}$ from 1, with all inputs positive
+in the latter bound. The verifier checks strict inward movement at
+$r$ and the target endpoints, and simultaneous target entry within
+18 steps. Odd symmetry gives negative absorption even for the largest
+possible input.
+\end{proof}
+
+Start all coordinates at $0.014$ except one shocked to $-0.002$.
+For $\tau\le10^{-8}$ the following exact costs end just before loss.
+The final two rows stay recoverable without payment.
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+Shock & Minimum cost by wait, beginning at zero & Loss date\\ \midrule
+1&6, 11, 20, 41&4\\
+2&5, 8, 14, 27, 65&5\\
+3&3, 5, 8, 15, 27, 67&6\\
+4&2, 3, 4, 6, 10, 19, 36, 126&8\\
+5&1, 1, 1, 1, 1, 1, 1, 2, 3, 4, 6, 11, 21, 43&14\\
+6&0 forever&$\infty$\\
+7&0 forever&$\infty$\\ \bottomrule
+\end{tabular}
+\end{center}
+The certificate evaluates both reference starts of Lemma~\ref{margin}
+and checks every smaller budget by a separate forward recursion.
+For shock 1 the mean at loss is still positive. Choosing sites 4 and 6
+twice immediately costs 6 and succeeds. The unique first paid action
+at that price is $\{4,6\}$. The same two actions cover every unknown
+single shock since each reference lower start is at least that of
+shock 1. The lower bound for shock 1 also bounds this common strategy.
+
+With identical rows, the label counts for $(B,T)=(10,0),(126,0),
+(10,14),(126,14)$ are $14,130,168,1908$. In the last case every
+one of the 1906 cuts is separated from the others by at least
+$749875\cdot10^{-15}$. The neutral rank requires one unit of payment
+after each proposed wait in this example because $b_1<\alpha$.
+
+\section{Which sensor carries the decision?}
+For these seven starts plus the unshocked start with equal rows,
+the 1908-rank report takes only six values. After one known adverse
+update the possible site readings are
+$y_i(p)=\tanh(J_i m_p-h_i)$ for each hypothesis $p$.
+With componentwise absolute errors bounded by $e$, installed sites
+$A$ determine the original label $L$ exactly if and only if
+\[
+ e<\tfrac12\min_{L(p)\ne L(q)}\max_{i\in A}|y_i(p)-y_i(q)|.
+\]
+Indeed closed observation boxes intersect precisely when all coordinate
+distances are at most $2e$. The verifier checks all 127 nonempty sets.
+Site 4 alone matches all seven, with critical error between
+$0.000455798625188571$ and $0.000455798625188572$ for the joint
+report. Omitting site 4 strictly lowers the margin. This measurement
+consumes an update. In shock 1 the minimum cost has already risen to 11.
+With unknown inputs the coordinate ranges for shocks 5 and 6 overlap
+at every site, so one can choose identical successors under both starts.
+
+\section{A global obstruction to one linear reading}
+Perturb only the first row to $w^\top+10^{-8}(e_1-e_2)^\top$.
+Then $m$ and $q=m+10^{-8}(x_1-x_2)$ suffice for every update given
+its inputs. For the adverse free exit these two linear readings are
+also necessary in dimension.
+\begin{theorem}
+No scalar linear functional of the initial state determines the
+three-valued adverse free exit on the whole domain.
+\end{theorem}
+\begin{proof}
+A neutral state stays in the central interior forever. The constant
+starts $0.012\mathbf1$ and $0.013\mathbf1$ exit on opposite sides
+by Lemma~\ref{margin} and the verified bracket
+$0.012443937459321\le\alpha\le0.012443937459330$.
+Both strict exit sets are open by continuity. Hitting an endpoint
+also forces strict exit next step. Thus some constant start $x_*$
+between them is neutral, with all first preactivations positive.
+
+Distinct neutral states cannot be coordinatewise ordered. The positive
+matrix first makes every coordinate difference strict. Subsequently
+their minimum difference expands by at least $1.2(1-0.05^2)>1$ at
+every central step, impossible on the bounded domain.
+If $\ell^\top x$ determines exit, its kernel therefore contains no
+nonzero nonnegative vector, by perturbing $x_*$ a little. Change sign
+so that $\ell$ is strictly positive. All neutral points near an interior
+neutral point must have its score, since otherwise a small shift of
+that point along $\mathbf1$ matches a different neutral score, producing
+ordered neutral points.
+
+Rank two supplies $v$ with $\ell^\top v=0$ and $Wv\ne0$. The states
+$x_*+tv$ for small positive and negative $t$ must be neutral.
+Their adverse images $f(x_*+tv)$ are neutral near the interior neutral
+point $f(x_*)$, so their scores must agree. But $\ell^\top f(x_*+tv)$
+is strictly concave locally by positivity of the weights, strict tanh
+concavity at positive arguments and variation of at least one argument.
+This contradiction proves the theorem.
+\end{proof}
+
+With known inputs, reading site 1 and any other site after one update
+recovers $q,m$ by inversion. One exact sensor at two successive dates
+also suffices. A site other than 1 gives $m_0,m_1$, allowing subtraction
+of all known contributions to recover the first response. Site 1 gives
+$q_0,q_1$, and the latter is strictly increasing in the remaining
+unknown $m_0$ at fixed $q_0$. These are exact statements without
+a uniform noisy inverse guarantee.
+
+\paragraph{Verification.}
+The self-contained \texttt{check.py} encloses roots at scale $10^{15}$
+by directed endpoint signs and checks response bounds at $10^{56}$.
+For $0\le v\le4$, positive exponential terms are rounded outward and
+the tail after at least eight terms is bounded by twice the next term.
+The fast locator splits $v$ into four nonnegative base-$10^4$ digit
+blocks. Each degree-52 Horner factor at scale $10^{24}$ loses under
+100 units by the Taylor remainder and $\sum v^i/i!\le e^4<81$.
+The product loses under $400\cdot81$ units by telescoping. Applying
+the monotone exponential formula for tanh and rounding on the coarser
+grid needs at most two grid units of padding. Disjoint endpoint
+enclosures, explicit actions and strictly separated observations are
+checked before any numerical conclusion. No empirical calibration or
+general nonlinear compression lower bound is assumed.
+
+\begin{thebibliography}{9}
+\bibitem{bellman} R. Bellman. \emph{Dynamic Programming}.
+Princeton University Press, 1957.
+\end{thebibliography}
+\end{document}
