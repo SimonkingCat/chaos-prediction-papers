@@ -1,4 +1,4 @@
-"""论文 17、28、15 及第 82–84、86–90 轮的预测与计算接口。示例和假设见 MODELS.md。"""
+"""论文 17、28、15 及第 82–84、86–91 轮的预测与计算接口。示例和假设见 MODELS.md。"""
 import argparse
 from fractions import Fraction
 import json
@@ -338,6 +338,35 @@ def clock10(horizon=100,period=None,labels=3):
     return ans
 
 
+def price7(labels=5,write="1",menu="single",period=1):
+    """R91. Worst joint price of reads and writes on the same trajectory."""
+    from supplements.pricing.Clock import solve
+    w=_rational(write)
+    price=solve(labels,w,menu,period)
+    return dict(labels=labels,write=str(w),menu=menu,period=period,price=str(price))
+
+
+def limit7(labels=6,beta="3/4"):
+    """R91. Clockless worst read rate under a hard worst write-rate cap."""
+    from supplements.pricing.Hard import plan
+    _integer(labels,"labels",4)
+    q=_rational(beta)
+    v,cycle=plan(labels,q)
+    return dict(labels=labels,beta=str(q),reads=str(v) if v is not None else None,
+                cycle=list(cycle) if cycle else None)
+
+
+def tree9(labels):
+    """R91. Check one two-bit partition against every parity request."""
+    from supplements.pricing.Nine import feasible,affine
+    if not isinstance(labels,(list,tuple)):
+        raise ValueError("需要 512 个整数标签")
+    hits=feasible(labels)
+    pair=affine(hits)
+    return dict(masks=[s for s in range(512) if hits>>s&1],
+                basis=list(pair) if pair else None,separation=pair is None)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
@@ -422,10 +451,28 @@ def main():
     clock.add_argument("--horizon",type=int,default=100)
     clock.add_argument("--period",type=int,help="时钟周期，省略表示完整时刻")
     clock.add_argument("--labels",type=int,default=3)
+    price = commands.add_parser("price7",help="R91 · 七群体同轨道读写合价")
+    price.add_argument("--menu",choices=("single","joint"),default="single")
+    price.add_argument("--labels",type=int,default=5)
+    price.add_argument("--write",default="1")
+    price.add_argument("--period",default="1",help="正整数，或 full 代表完整时刻")
+    limit = commands.add_parser("limit7",help="R91 · 七群体硬改写率上限")
+    limit.add_argument("--labels",type=int,default=6)
+    limit.add_argument("--beta",default="3/4")
+    tree = commands.add_parser("tree9",help="R91 · 检验一个指定的两位非线性摘要")
+    tree.add_argument("--labels",required=True,help="依次给出 512 个 0 至 3 的数字，连续书写")
     args = vars(parser.parse_args())
     model = args.pop("model")
     try:
-        if model in ("lifetime7","clock10"):
+        if model=="price7":
+            if args["period"]!="full":
+                args["period"]=int(args["period"])
+            output=price7(**args)
+        elif model=="limit7":
+            output=limit7(**args)
+        elif model=="tree9":
+            output=tree9(list(map(int,args["labels"])))
+        elif model in ("lifetime7","clock10"):
             output=(lifetime7 if model=="lifetime7" else clock10)(**args)
         elif model in ("few","shock7","core9"):
             for k in ("masks","budgets"):

@@ -1,0 +1,113 @@
+8 options, 159 states, 624 state/display pairs
+  lower witnesses: 7/5/6 forced probes, anchors, spare label, chain OK
+  complete cycle list: four self-loops and one two-cycle
+  policy 4 keys 342 cycle costs [('13/2', '1'), ('7', '0')]
+  policy 5 keys 352 cycle costs [('13/2', '1')]
+  policy 6 keys 356 cycle costs [('6', '1')]
+  policy bounded keys 352 cycle costs [('7', '0')]
+104 options, 181 states, 2861 state/display pairs
+  lower witnesses: 7/5/6 forced probes, anchors, spare label, chain OK
+  complete cycle list: four self-loops and one two-cycle
+  policy 4 keys 509 cycle costs [('13/2', '1'), ('7', '0')]
+  policy 5 keys 573 cycle costs [('13/2', '1')]
+  policy 6 keys 602 cycle costs [('6', '1')]
+  policy bounded keys 625 cycle costs [('7', '0')]
+write 0 K=4,5,6: 7 13/2 6
+write 1/4 K=4,5,6: 7 27/4 25/4
+write 1/2 K=4,5,6: 7 7 13/2
+write 3/4 K=4,5,6: 29/4 7 27/4
+write 1 K=4,5,6: 15/2 7 7
+write 2 K=4,5,6: 17/2 7 7
+PASS finite checks. See Price.md for the general lower-bound argument.
+  complete cycle list: four self-loops and one two-cycle
+8 options, 366 transcripts, 4R <= 27T + 13, 4W <= 3T + 10
+PASS 19 distinct selected cycles across K=5..12
+  complete cycle list: four self-loops and one two-cycle
+104 options, 701 transcripts, 4R <= 27T + 13, 4W <= 3T + 10
+PASS 19 distinct selected cycles across K=5..12
+write ceiling 0 K=4,5,6,7: None 7 7 7
+write ceiling 7/10 K=4,5,6,7: None 7 7 41/6
+write ceiling 3/4 K=4,5,6,7: None 7 27/4 13/2
+write ceiling 9/10 K=4,5,6,7: None 7 27/4 13/2
+write ceiling 1 K=4,5,6,7: 7 13/2 6 6
+8 shocks, mode 4 exact successor keys 342 reads (7, 6, 7, 6, 7)
+8 shocks, mode 5 exact successor keys 352 reads (7, 6, 6, 6, 6)
+8 shocks, mode 6 exact successor keys 356 reads (7, 5, 6, 6, 6)
+8 shocks, mode 0 exact successor keys 352 reads (7, 7, 7, 7, 7)
+8 shocks, mode U exact successor keys 346 reads (7, 5, 7, 6, 7)
+8 shocks, mode Z exact successor keys 367 reads (7, 7, 6, 6, 6)
+104 shocks, mode 4 exact successor keys 509 reads (7, 6, 7, 6, 7)
+104 shocks, mode 5 exact successor keys 573 reads (7, 6, 6, 6, 6)
+104 shocks, mode 6 exact successor keys 602 reads (7, 5, 6, 6, 6)
+104 shocks, mode 0 exact successor keys 625 reads (7, 7, 7, 7, 7)
+104 shocks, mode U exact successor keys 538 reads (7, 5, 7, 6, 7)
+single write 0 K5 13/2 13/2 19/3
+joint write 0 K5 13/2 13/2 19/3
+single write 1/10 K5 33/5 13/2 19/3
+joint write 1/10 K5 33/5 13/2 19/3
+single write 1/2 K5 7 13/2 19/3
+joint write 1/2 K5 7 13/2 19/3
+single write 3/5 K5 7 33/5 108/17
+joint write 3/5 K5 7 33/5 197/31
+single write 1 K5 7 7 32/5
+joint write 1 K5 7 7 45/7
+single write 20 K5 7 7 526/81
+joint write 20 K5 7 7 311/45
+PASS synchronized row constraints, periodic words and full clock constructions
+K5 single period 1 write 0 13/2
+K5 single period 1 write 1/2 7
+K5 single period 1 write 1 7
+K5 joint period 1 write 0 13/2
+K5 joint period 1 write 1/2 7
+K5 joint period 1 write 1 7
+K5 single period 2 write 0 13/2
+K5 single period 2 write 1/2 13/2
+K5 single period 2 write 1 7
+K5 joint period 2 write 0 13/2
+K5 joint period 2 write 1/2 13/2
+K5 joint period 2 write 1 7
+K5 single period 3 write 0 19/3
+K5 single period 3 write 1/2 13/2
+K5 single period 3 write 1 20/3
+K5 joint period 3 write 0 19/3
+K5 joint period 3 write 1/2 13/2
+K5 joint period 3 write 1 20/3
+K5 single period 4 write 0 13/2
+K5 single period 4 write 1/2 13/2
+K5 single period 4 write 1 13/2
+K5 joint period 4 write 0 13/2
+K5 joint period 4 write 1/2 13/2
+K5 joint period 4 write 1 27/4
+PASS periodic five-label recurrence
+PASS three two-lap obstructions
+8 U one lap 340 successor keys
+8 J one lap 343 successor keys
+8 T one lap 336 successor keys
+8 L one lap 346 successor keys
+8 L two laps 348 successor keys
+8 V one lap 349 successor keys
+8 V two laps 351 successor keys
+8 Z2 one lap 373 successor keys
+8 Z1 one lap 373 successor keys
+8 Y1 one lap 368 successor keys
+104 U one lap 531 successor keys
+104 J one lap 615 successor keys
+104 T one lap 502 successor keys
+104 L one lap 566 successor keys
+104 L two laps 566 successor keys
+104 V one lap 579 successor keys
+104 V two laps 579 successor keys
+PASS zero-row tag transport 160000 pairs
+PASS no affine code for 12 requests in 11 pairs, deletion counts 26 25 31 11 31 40 32 22 34 13 15 6
+PASS fixed-partition DP, nonlinear example accepts 158 requests, affine basis (1, 58)
+n=3, applicable families: {'short': 1940, 'four-plus-one': 282, 'five': 96, 'rank': 45}
+n=4, sampled products: {'five': 512}
+n=9, sampled (rank, minimum increment): {(127, 1): 4, (127, 2): 6, (128, 0): 5, (128, 1): 25}
+balanced on all one-coordinate slices [(47, 464), (47, 464), (47, 464), (47, 464), (397, 99), (47, 464), (135, 316), (316, 99), (135, 120)]
+R91 witness CNF, variables 154688 clauses 4296225 (generation only)
+PASS n=9 b=2 d=3 k=10 spaces 43435 kept 2460 rows 1 4 37 588 12120 263810 5380161 97532344 1550720357 21706237706
+PASS Lower91, 45 theorem reports including auxiliary lemmas.
+PASS Nine91, 4 theorem reports including auxiliary lemmas.
+PASS Tree91, 22 theorem reports including auxiliary lemmas.
+PASS Upper91, 35 theorem reports including auxiliary lemmas.
+PASS requested R91 checks

@@ -1,4 +1,4 @@
-# 二十个可直接计算的模型
+# 二十三个可直接计算的模型
 
 在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
 
@@ -7,6 +7,25 @@ python3 models.py --help
 python3 models.py recovery --help
 python3 -B -m unittest -v test_models
 ```
+
+<a id="pricing"></a>
+
+## R91 · 同一轨道上的读写价格与自适应三读
+
+[研究总览](supplements/pricing/README.md) · [时钟价格](supplements/pricing/Clock.md) · [改写率](supplements/pricing/Lower.md) · [固定划分](supplements/pricing/Nine.md)
+
+~~~sh
+python3 -B models.py price7 --labels 5 --write 1 --menu joint --period full
+python3 -B models.py price7 --labels 5 --write 1 --menu single --period 4
+python3 -B models.py limit7 --labels 6 --beta 3/4
+python3 -B models.py tree9 --labels "$(python3 -c 'print("0123"*128)')"
+~~~
+
+**price7(labels=5,write="1",menu="single",period=1)**　至少四个标签。读取一位收费 1，改换标签收非负的 write。single 是不关或单关，joint 是 104 种非临界冲击。时钟周期取正整数或字符串 full，1 表示无钟。price 返回精确分数字符串。五标签长周期的动态规划可能较慢。
+
+**limit7(labels=6,beta="3/4")**　无时钟，单点与联合菜单同解。硬性规定最坏平均改写率不超过非负的 beta。返回最优读率 reads 及 [周期参数](supplements/pricing/Lower.md) cycle。四标签上限小于一时不可行，reads 为空。
+
+**tree9(labels)**　依次输入第 0 到 511 个输入的摘要，标签为 0 到 3。Python 接口接受整数列表或元组，命令行用连续的 512 个数字。masks 列出该划分允许在线自适应三读精确回答的所有奇偶掩码。basis 返回同时覆盖这些请求的线性基，找不到则为 null，此时 separation 为 true。
 
 <a id="lifetime"></a>
 

@@ -1569,6 +1569,83 @@
         "supplements/lifetime/verify90.py",
         "supplements/lifetime/witness.json"
       ]
+    },
+    "r91": {
+      "label": "第 91 轮 · 同轨道读写价格、时钟与九位三读门槛",
+      "tags": [
+        "信息",
+        "计算",
+        "摘要",
+        "非线性",
+        "仿射",
+        "两位",
+        "自适应",
+        "独立原始位",
+        "三读",
+        "互补对",
+        "七群体",
+        "读取",
+        "改写",
+        "存储",
+        "时钟",
+        "价格",
+        "长期率",
+        "关停",
+        "冲击",
+        "ATC",
+        "算术张量曲线",
+        "ATG",
+        "SAC",
+        "形式化"
+      ],
+      "topics": [
+        "memory",
+        "coding",
+        "groups",
+        "observe",
+        "dynamics"
+      ],
+      "path": "supplements/pricing/README.md",
+      "verify": "supplements/pricing/run.py",
+      "log": "supplements/pricing/replay.log",
+      "related": [
+        "supplements/pricing/Price.md",
+        "supplements/pricing/Lower.md",
+        "supplements/pricing/Clock.md",
+        "supplements/pricing/Period.md",
+        "supplements/pricing/Nine.md",
+        "supplements/pricing/Tree.md",
+        "supplements/pricing/Find.md",
+        "supplements/pricing/Further.md"
+      ],
+      "files": [
+        "supplements/pricing/Clock.md",
+        "supplements/pricing/Clock.py",
+        "supplements/pricing/Find.md",
+        "supplements/pricing/Further.md",
+        "supplements/pricing/Hard.py",
+        "supplements/pricing/Lower.md",
+        "supplements/pricing/Lower91.lean",
+        "supplements/pricing/Nine.md",
+        "supplements/pricing/Nine.py",
+        "supplements/pricing/Nine91.cpp",
+        "supplements/pricing/Nine91.lean",
+        "supplements/pricing/Period.md",
+        "supplements/pricing/Period.py",
+        "supplements/pricing/Price.md",
+        "supplements/pricing/Price.py",
+        "supplements/pricing/README.md",
+        "supplements/pricing/Rows.py",
+        "supplements/pricing/Search.py",
+        "supplements/pricing/Tree.md",
+        "supplements/pricing/Tree.py",
+        "supplements/pricing/Tree91.lean",
+        "supplements/pricing/Upper91.lean",
+        "supplements/pricing/lean.log",
+        "supplements/pricing/replay.log",
+        "supplements/pricing/run.py",
+        "supplements/pricing/verify91.py"
+      ]
     }
   }
 }

@@ -10,6 +10,36 @@ from models import aligned_exit, coupled_bits, threshold_recovery
 
 
 class ModelsTest(unittest.TestCase):
+    def test_price7(self):
+        from models import price7
+        self.assertEqual(price7()["price"],"7")
+        for k,v in [(4,"29/4"),(5,"32/5"),(6,"6")]:
+            self.assertEqual(price7(k,period="full")["price"],v)
+        self.assertEqual(price7(menu="joint",period="full")["price"],"45/7")
+        self.assertEqual(price7(menu="joint",period=4)["price"],"27/4")
+        self.assertEqual(price7(period=4)["price"],"13/2")
+        self.assertEqual(price7(6,period=3)["price"],"19/3")
+        for kw in (dict(labels=3),dict(write=-1),dict(period=0),dict(menu="both"),dict(write=0.5)):
+            with self.assertRaises(ValueError):
+                price7(**kw)
+
+    def test_limit7(self):
+        from models import limit7
+        self.assertEqual(limit7()["reads"],"27/4")
+        self.assertEqual(limit7(5)["reads"],"7")
+        self.assertEqual(limit7(6,1)["reads"],"6")
+        self.assertIsNone(limit7(4)["reads"])
+        with self.assertRaises(ValueError):
+            limit7(6,-1)
+
+    def test_tree9(self):
+        from models import tree9
+        out=tree9([0]*512)
+        self.assertEqual(len(out["masks"]),130)
+        self.assertFalse(out["separation"])
+        with self.assertRaises(ValueError):
+            tree9([4]*512)
+
     def test_core9(self):
         from models import core9
         ans=core9([15,496,126,511])
