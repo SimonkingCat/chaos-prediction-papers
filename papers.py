@@ -67,9 +67,10 @@ def verify(number):
 
 
 def guides(topics, papers):
+    recent=next(iter(supplements("latest").values()))
     tick = chr(96)
     home = ["# 按编号查论文", "", "[返回主线](../README.md) · [复核与计算](../MODELS.md) · [研究边界](../REVIEW.md)", "",
-            "最新补篇　" + " · ".join(f"[{r['label']}](../{r['path']})" for r in supplements().values()), "",
+            f"[{recent['label']}](../{recent['path']}) · [历轮补篇](../supplements/README.md)", "",
             "编号固定。页码对应所在合订本。点击研究分支可查看相关论文、模型限制和待核问题。", "",
             "| 编号 | 研究稿 | 分支 | 册 / 页 |", "|---|---|---|---|"]
     for i, p in papers.items():
@@ -96,15 +97,53 @@ def guides(topics, papers):
         yield f"guide/{key}.md", "\n".join(lines) + "\n"
 
 
-def maintain(build=False):
-    topics, papers = load()
-    for rel, text in guides(topics, papers):
+def supplement_index():
+    rows = ["# 研究补篇", "",
+            "[首页](../README.md) · [编号论文](../guide/README.md) · "
+            "[计算接口](../MODELS.md) · [复核方法](../USAGE.md)", "",
+            "点轮次读结论和证明。运行 `python3 -B papers.py latest --verify` 复核最近一轮。"
+            "用 r 加轮次号替换 latest 可复核指定轮次。", "",
+            "| 轮次与正文 | 结论或范围 | 复核 |", "|---|---|---|"]
+    for key, r in supplements().items():
+        entry, script, log = (Path(r[k]).relative_to("supplements").as_posix()
+                              for k in ("path","verify","log"))
+        rows.append(f"| [{r['label']}]({entry}) | {r['summary']} | "
+                    f"[程序]({script}) · [记录]({log}) |")
+    rows += ["", "第 81 轮另见[三体参数级数](analytic/README.md)和[最晚干预](analytic/Intervention.md)。",
+             "", "SimonkingCat · AI 辅助研究稿，待独立复核。"]
+    return "\n".join(rows)+"\n"
+
+
+def current(text):
+    start, end = "<!-- current -->", "<!-- /current -->"
+    if text.count(start)!=1 or text.count(end)!=1 or text.index(start)>text.index(end):
+        raise ValueError("Check the current section markers in README.md")
+    r=next(iter(supplements("latest").values()))
+    card=(f"**[{r['label']}]({r['path']})**　{r['summary']} "
+          f"[复核记录]({r['log']})")
+    return text.split(start)[0]+start+"\n"+card+"\n"+end+text.split(end)[1]
+
+
+def publish_guides(build,topics,papers):
+    managed = list(guides(topics,papers))
+    managed += [("supplements/README.md",supplement_index()),
+                ("README.md",current((ROOT/"README.md").read_text(encoding="utf-8")))]
+    for rel, text in managed:
         path = ROOT / rel
         if build:
             path.parent.mkdir(exist_ok=True)
             path.write_text(text, encoding="utf-8", newline="\n")
         if path.read_text(encoding="utf-8") != text:
             raise ValueError("Stale guide " + rel)
+
+
+def maintain(build=False):
+    topics, papers = load()
+    keys=list(supplements())
+    if keys != [f"r{n}" for n in range(int(keys[0][1:]),80,-1)]:
+        raise ValueError("Expected consecutive supplements from r81")
+    publish_guides(build,topics,papers)
+
     for n, p in papers.items():
         for name in ("paper.pdf", "paper.tex", "README.md", p["check"], "verification.log"):
             path = ROOT / p["folder"] / name
@@ -143,18 +182,28 @@ def maintain(build=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("query", nargs="?", help="分支、论文编号、关键词或补篇 r81、r82、r83、r84、r85、r86、r87、r88、r89、r90、r91、r92、latest")
+    parser.add_argument("query", nargs="?", help="论文编号、分支、关键词、轮次（如 r82）或 latest")
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--json", action="store_true", help="输出 JSON")
-    actions.add_argument("--verify", action="store_true", help="按论文编号运行原复核脚本")
+    actions.add_argument("--verify", action="store_true", help="复核运行指定论文或补篇")
     actions.add_argument("--check", action="store_true", help="检查目录、附件和校验清单")
     actions.add_argument("--build", action="store_true", help="按 catalog.json 更新导读和校验清单")
+    parser.add_argument("--python-only", action="store_true", help="复核补篇时只运行 Python")
     args = parser.parse_args()
+    if args.python_only and not args.verify:
+        parser.error("--python-only 配合补篇 --verify 使用")
     topics, papers = load()
     if args.verify:
-        if not args.query or args.query.zfill(2) not in papers:
-            parser.error("请指定一个论文编号，例如 19 --verify")
-        verify(args.query)
+        q = (args.query or "").strip().casefold()
+        if q.isdecimal() and q.zfill(2) in papers and not args.python_only:
+            verify(q)
+        elif re.fullmatch(r"latest|r[0-9]+",q) and supplements(q):
+            rec=next(iter(supplements(q).values()))
+            script=ROOT/rec["verify"]
+            flags=["--python-only"] if args.python_only else []
+            subprocess.run([sys.executable,"-B",script.name,*flags],cwd=script.parent,check=True)
+        else:
+            parser.error("请指定论文或轮次。--python-only 仅用于补篇")
     elif args.check or args.build:
         if args.query is not None:
             parser.error("目录检查或生成不接收检索词")
@@ -175,7 +224,9 @@ def main():
             print(json.dumps(recent if explicit else rows, ensure_ascii=False, indent=2))
         else:
             for r in recent.values():
-                print(r['label'], r['path'], *r.get('related', []), sep="\n")
+                print(r["label"],r["summary"],r["path"],sep="\n")
+                if explicit and r.get("related"):
+                    print(*r["related"],sep="\n")
                 print(f"python3 -B {r['verify']}  ·  {r['log']}")
             for i, p in rows.items():
                 print(f"{i}  {p['title']}  ·  {p['folder']}/paper.pdf\n    {p['summary']}")

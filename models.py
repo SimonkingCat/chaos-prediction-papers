@@ -1,4 +1,4 @@
-"""论文 17、28、15 及第 82–84、86–92 轮的预测与计算接口。示例和假设见 MODELS.md。"""
+"""论文 17、28、15 及第 82–84、86–93 轮的预测与计算接口。示例和假设见 MODELS.md。"""
 import argparse
 from fractions import Fraction
 import json
@@ -386,6 +386,28 @@ def clock3(horizon=10000,write=1):
                 blocks=[[length,list(tags)] for length,tags in plan])
 
 
+def horizon(alpha="1",budget=8,tolerance="1/2000"):
+    """R93. Coupled prediction and intervention dates for an R82 sub-box."""
+    from supplements.horizon.Newton import analyze
+    return analyze(alpha,budget,tolerance)
+
+
+def inverse(horizon="1/100",budget=8):
+    """R93. Infer costs across compact subsets from the exact forecast deadline."""
+    from supplements.horizon.Inverse import inverse as bound
+    return bound(horizon,budget)
+
+
+def fold(h="1/4096",a="1/2",end=7,day=4,budget="1/50"):
+    """R93. Exact interval enclosure for the controlled Chebyshev map."""
+    from supplements.horizon.Fold import bounds,deadline
+    h,a,budget=map(_rational,(h,a,budget))
+    err,price=bounds(h,a,end,day)
+    return dict(day=day,forecast_error=list(map(str,err)),
+                minimum_cost=None if price is None else list(map(str,price)),
+                already_unsafe=price is None,deadline=list(deadline(h,a,end,budget)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
@@ -484,11 +506,25 @@ def main():
     three = commands.add_parser("clock3",help="R92 · 三条静止历史的前缀轮换")
     three.add_argument("--horizon",type=int,default=10000)
     three.add_argument("--write",default="1")
+    dates = commands.add_parser("horizon",help="R93 · 三体预测与最晚干预")
+    dates.add_argument("--alpha",default="1",help="误差盒的缩放系数，0 到 1")
+    dates.add_argument("--budget",type=int,default=8)
+    dates.add_argument("--tolerance",default="1/2000")
+    inv = commands.add_parser("inverse",help="R93 · 从精确预测期限反推费用范围")
+    inv.add_argument("--horizon",default="1/100")
+    inv.add_argument("--budget",type=int,default=8)
+    chaos = commands.add_parser("fold",help="R93 · 切比雪夫映射的预测误差和延迟代价")
+    chaos.add_argument("--h",default="1/4096")
+    chaos.add_argument("--a",default="1/2")
+    chaos.add_argument("--end",type=int,default=7)
+    chaos.add_argument("--day",type=int,default=4)
+    chaos.add_argument("--budget",default="1/50")
     args = vars(parser.parse_args())
     model = args.pop("model")
     try:
-        if model in ("core12","clock3"):
-            output=(core12 if model=="core12" else clock3)(**args)
+        direct={"horizon":horizon,"inverse":inverse,"fold":fold,"core12":core12,"clock3":clock3}
+        if model in direct:
+            output=direct[model](**args)
         elif model=="price7":
             if args["period"]!="full":
                 args["period"]=int(args["period"])

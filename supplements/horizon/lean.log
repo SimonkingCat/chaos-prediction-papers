@@ -1,0 +1,95 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+b208247a75626440e06255837f4f2a665edcfe223e131495e5e9bf6d9fadcc8e Fold93.lean
+'Fold93.square_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.Q_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.P_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.step_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.low_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.Q_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.branch_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.P_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.Q_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.step_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.floor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.step_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.forecast_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.inverse_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.jump_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.jump_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.post_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.act_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.act_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.ninety_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.sharp_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.clamped_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.cost_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.half_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.quadratic_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.preimages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.acts_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fold93.last_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Fold93, 35 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+48136200991c209c2f012ad4989227fcc1695486c60e3e493a8c8addbed9c119 Inverse93.lean
+'Inverse93.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inverse93.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inverse93.cap6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inverse93.cap7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inverse93.cap8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inverse93.sharp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inverse93.four_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inverse93.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inverse93.spread_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inverse93.strong_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Inverse93, 10 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a35f50bc6f4f0dda957e50106ee112232cdda56a98fc312bb8e71e1a29a5f830 Order93.lean
+'Order93.simultaneous' does not depend on any axioms
+'Order93.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order93.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order93.shorten' does not depend on any axioms
+'Order93.earlier' does not depend on any axioms
+'Order93.last_at' does not depend on any axioms
+'Order93.prediction_cut' does not depend on any axioms
+'Order93.at_now' depends on axioms: [propext]
+'Order93.joint_cut' depends on axioms: [propext]
+'Order93.joint_end' depends on axioms: [propext]
+'Order93.past_barrier' does not depend on any axioms
+'Order93.delay_cost' does not depend on any axioms
+'Order93.fund' does not depend on any axioms
+'Order93.deadline_mono' does not depend on any axioms
+'Order93.budget_cut' does not depend on any axioms
+'Order93.inverse' does not depend on any axioms
+'Order93.waiting_to_limit' depends on axioms: [propext]
+'Order93.tail_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order93.joint_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order93.price_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order93.nonneg_iff' depends on axioms: [propext]
+'Order93.off' depends on axioms: [propext]
+'Order93.clock_phase' does not depend on any axioms
+'Order93.shield_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order93.example_forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order93.example_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order93.example_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order93.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order93.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Order93, 29 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7f114fe103429d9f590cd39d6721f932fa418a162ff34ca4d1c2dc45ef11bf25 Response93.lean
+'Response93.from_solution' does not depend on any axioms
+'Response93.unique' does not depend on any axioms
+'Response93.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response93.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response93.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response93.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response93.all_dates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response93.tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response93.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Response93, 9 theorem reports including auxiliary lemmas.

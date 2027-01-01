@@ -17,6 +17,8 @@
 | [36 · 热传导叠加混沌读数的三种成本](../36-heat/paper.pdf) | 对扩散时间尺度的指定热环，容差与混沌振幅相等时出现介于两侧的临界增长律。 | [说明](../36-heat/README.md) · [源码](../36-heat/paper.tex) · [程序](../36-heat/check.py) · [记录](../36-heat/verification.log) |
 | [37 · 微弱双向反馈怎样改变预报成本](../37-flux/paper.pdf) | 比较两种守恒耦合。即使温度变化一致很小，指定源项也能使长期每步通信成本严格为正。 | [说明](../37-flux/README.md) · [源码](../37-flux/paper.tex) · [程序](../37-flux/check.py) · [记录](../37-flux/verification.log) |
 
+[第 93 轮 · 从动力学方程推导预测期限、最晚行动与最低费用](../supplements/horizon/README.md) · [复算记录](../supplements/horizon/replay.log)
+
 [第 92 轮 · 十二项非线性判定、一般系统读写价格与时钟](../supplements/exchange92/README.md) · [复算记录](../supplements/exchange92/replay.log)
 
 [第 91 轮 · 同轨道读写价格、时钟与九位三读门槛](../supplements/pricing/README.md) · [复算记录](../supplements/pricing/replay.log)

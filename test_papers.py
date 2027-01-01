@@ -19,13 +19,26 @@ class CatalogTests(unittest.TestCase):
             self.assertTrue((papers.ROOT / entry["folder"] / entry["check"]).is_file())
 
     def test_supplements(self):
-        self.assertEqual(papers.supplements("r92"),papers.supplements("latest"))
-        self.assertEqual(list(papers.supplements("三体")), ["r86","r85","r84","r83","r82","r81"])
-        self.assertEqual(list(papers.supplements("ATC")), ["r92","r91","r90","r89","r88","r87","r86","r85","r81"])
+        keys=list(papers.supplements())
+        self.assertEqual(papers.supplements(keys[0]),papers.supplements("latest"))
+        self.assertIn("r93",papers.supplements("三体"))
+        self.assertIn("r93",papers.supplements("ATC"))
+        self.assertEqual([k for k in papers.supplements("三体") if int(k[1:])<=92], ["r86","r85","r84","r83","r82","r81"])
+        self.assertEqual([k for k in papers.supplements("ATC") if int(k[1:])<=92], ["r92","r91","r90","r89","r88","r87","r86","r85","r81"])
         self.assertFalse(papers.supplements("16"))
-        for key in ("三体","r92","r91","r90","r89","r88","r87","r86","r85","r84","r83","r82","latest","r81"):
+        for key in ("三体","latest",*keys):
             data = subprocess.check_output([sys.executable,"-B",str(papers.ROOT / "papers.py"),key,"--json"])
             self.assertEqual(json.loads(data),papers.search(key) if key=="三体" else papers.supplements(key))
+
+    def test_navigation(self):
+        home=(papers.ROOT/"README.md").read_text()
+        self.assertEqual(papers.current(home),home)
+        listing=papers.supplement_index()
+        for r in papers.supplements().values():
+            self.assertIn(r["summary"],listing)
+            self.assertIn(r["path"].removeprefix("supplements/"),listing)
+        with self.assertRaises(ValueError):
+            papers.current("no managed section")
 
     def test_volumes(self):
         _, entries = papers.load()

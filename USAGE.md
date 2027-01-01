@@ -4,7 +4,19 @@
 
 所有命令从仓库根目录运行。建议使用 Python 3.12，保持断言开启。检索、模型接口及补篇的纯 Python 检查只需标准库。
 
-## 选一个任务
+## 快速开始
+
+| 任务 | 命令 | 结果 |
+|---|---|---|
+| 复核最新一轮 | `python3 -B papers.py latest --verify --python-only` | [补篇索引](supplements/README.md) |
+| 三体还能等多久 | `python3 -B models.py horizon --budget 7 --tolerance 0.00044` | [预测和行动](supplements/horizon/Newton.md) |
+| 已知预测期限，反推最低费用 | `python3 -B models.py inverse --horizon 0.010` | [反推范围](supplements/horizon/Inverse.md) |
+| 混沌中多等一步的代价 | `python3 -B models.py fold --budget 1/50` | [四次映射](supplements/horizon/Fold.md) |
+
+去掉 `--python-only` 可执行该轮的完整复核。用 `r93` 等轮次号替换 `latest` 可固定复核版本。各轮的环境和证明范围见补篇正文。
+
+<details>
+<summary>更多任务与命令（第 81–92 轮）</summary>
 
 | 任务 | 命令 | 结果 |
 |---|---|---|
@@ -37,9 +49,11 @@
 
 程序仅核对文中指定的算例、恒等式或有限证书。一般证明见正文，Lean 核验范围见各补篇。
 
-## 复核补篇和接口
+</details>
 
-第一条重跑第 81–85 轮及五篇干预原稿。需要 Lean 4.33.1 和 C++17，可用环境变量 `LEAN` 和 `CXX` 指定编译器路径。第二条只运行本轮纯 Python 检查，跳过 Lean 以及两条和三条短码的枚举。
+## 复核早期补篇和接口
+
+第一条重跑第 81–85 轮及五篇干预原稿。需要 Lean 4.33.1 和 C++17，可用环境变量 `LEAN` 和 `CXX` 指定编译器路径。第二条只运行第 85 轮纯 Python 检查，跳过 Lean 以及两条和三条短码的枚举。
 
 ```sh
 python3 -B supplements/mixed/run.py --originals
@@ -58,7 +72,7 @@ python3 -B papers.py action --json
 python3 -B papers.py r82 --json
 ```
 
-无参数列出七个分支及阅读顺序。论文用数字编号，研究轮次加 `r` 前缀。关键词先查中英文题名、文件夹名和中文概述，无直接命中时再查分支标签。文本检索还会显示相关补篇。要导出 JSON，常规检索只返回编号论文，补篇请单独用 `r81`、`r82`、`r83`、`r84`、`r85`、`r86`、`r87`、`r88`、`r89`、`r90`、`r91`、`r92` 或 `latest` 查询。
+无参数列出七个分支及阅读顺序。论文用数字编号，研究轮次加 `r` 前缀。关键词先查中英文题名、文件夹名和中文概述，无直接命中时再查分支标签。文本检索还会显示相关补篇。要导出 JSON，常规检索只返回编号论文，补篇请单独用 `r` 加轮次号或 `latest` 查询。
 
 [catalog.json](catalog.json) 版本 1 用 `topics` 记录分支的输入、输出、边界、待核问题、相关分支及论文顺序。每篇只归一支。顶层 `supplements` 记录补篇的入口、关键词和核验文件。顶层 `papers` 记录题名、目录、册、页码和依赖。检索结果另含分支名和脚本名。
 
@@ -91,10 +105,10 @@ print(aligned_exit(6)["min_error"])  # 1/16
 1. 保留既有编号和地址。新论文目录包含英文正文 `paper.pdf`、`paper.tex`、双语说明 `README.md`、复核脚本 `check.py` 和输出 `verification.log`。原有第 01 篇使用 `verify.py`。勘误或更新程序沿用原编号。
 2. 在 `catalog.json` 的顶层 `papers` 增加记录，并在一个分支的 `papers` 列表插入编号。尚未合订时 `volume` 和 `pages` 均填 `null`。在该篇 `attachments` 中登记额外证书和输入文件，路径相对于论文目录。
 3. 如需重排，在论文目录的副本中执行两次 `pdflatex -halt-on-error paper.tex`。这样可以保留原 PDF 与校验值。
-4. 更新首页统计及适用边界，核对变更范围。执行 `python3 papers.py --build` 会重新生成 `guide/` 和 [SHA256SUMS](SHA256SUMS)。提交前审查清单差异，再运行单篇复核、目录检查和单元测试。
+4. 更新适用边界。补篇按轮次登记标题、摘要、标签、文件和复核入口。执行 `python3 papers.py --build` 会重新生成首页最新条目、补篇索引、`guide/` 和 [SHA256SUMS](SHA256SUMS)。提交前审查清单差异，再运行单篇复核、目录检查和单元测试。
 
 </details>
 
 ## Reproduction
 
-Choose a paper in the [index](guide/README.md). Replace 19 in `python3 papers.py 19 --json` or `python3 papers.py 19 --verify` to inspect its record or replay its checks. Use `python3 papers.py --check` for index and file integrity. Cite SimonkingCat, title, number, volume, 1 January 2027 and the version used.
+Choose a paper in the [index](guide/README.md). Replace 19 in `python3 papers.py 19 --json` or `python3 papers.py 19 --verify` to inspect its record or replay its checks. Use `python3 papers.py --check` for index and file integrity. Cite SimonkingCat, title, number, volume, publication date and the revision used.

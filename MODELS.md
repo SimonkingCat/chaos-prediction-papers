@@ -1,4 +1,4 @@
-# 二十五个可直接计算的模型
+# 计算接口
 
 在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
 
@@ -7,6 +7,24 @@ python3 models.py --help
 python3 models.py recovery --help
 python3 -B -m unittest -v test_models
 ```
+
+<a id="horizon"></a>
+
+## R93 · 预测与行动
+
+~~~sh
+python3 -B models.py horizon --alpha 1 --budget 7 --tolerance 0.00044
+python3 -B models.py inverse --horizon 0.011 --budget 8
+python3 -B models.py fold --h 1/4096 --a 1/2 --end 7 --day 4 --budget 1/50
+~~~
+
+| 函数 | 已知输入 | 返回值与边界 |
+|---|---|---|
+| [horizon](supplements/horizon/Newton.md) | 原三体误差盒比例 0 到 1，整数预算 0 至 8，非负容差 | 预测与最后行动时间区间、立即最低价、临界容差和能否等到预测期限。can_wait 为空表示时零无法预报或边界未决 |
+| [inverse](supplements/horizon/Inverse.md) | 相容集为原盒任意非空紧子集，容差固定 0.0005，已知精确预测期限及 6 至 8 档预算 | 可能的立即成本集合和最后行动时间外界。只接收已认证范围内的未截断期限。费用分界的数值区间内保留未决 |
+| [fold](supplements/horizon/Fold.md) | 相位宽 h、安全线参数 a、末日 end、出手日 day 和预算 | 自然误差与最低费用区间、最晚日期的下界和上界。若已失守则费用为空，末日为 −1 表示无解 |
+
+数值区间端点用确切分数字符串给出。三体使用模型时间，混沌映射按离散步计。更多接口见[任务表](USAGE.md)。
 
 <a id="exchange92"></a>
 

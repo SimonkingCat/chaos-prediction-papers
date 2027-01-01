@@ -10,6 +10,39 @@ from models import aligned_exit, coupled_bits, threshold_recovery
 
 
 class ModelsTest(unittest.TestCase):
+    def test_deadlines(self):
+        from models import horizon
+        r=horizon()
+        self.assertEqual(r["immediate_cost"],6)
+        self.assertFalse(r["can_wait"])
+        self.assertLess(Q(r["deadline_interval"][1]),Q(r["prediction_interval"][0]))
+        self.assertTrue(horizon(budget=7,tolerance="0.00044")["can_wait"])
+        self.assertFalse(horizon(budget=6,tolerance="0.00044")["can_wait"])
+        self.assertIsNone(horizon(tolerance="0.00039")["prediction_interval"])
+        self.assertEqual(horizon(alpha=0)["prediction_interval"],["1/64","1/64"])
+        for kw in (dict(alpha="2"),dict(tolerance="1/0"),dict(budget=True)):
+            with self.assertRaises(ValueError):
+                horizon(**kw)
+
+    def test_inverse(self):
+        from models import inverse
+        self.assertEqual(inverse()["immediate_costs"],[6])
+        self.assertEqual(inverse("0.011")["immediate_costs"],[5,6])
+        self.assertGreater(Q(inverse()["minimum_lead"]),Q("0.0043359959981"))
+        for t in (0,"1/64","1/0",0.011):
+            with self.assertRaises(ValueError):
+                inverse(t)
+
+    def test_fold(self):
+        from models import fold
+        self.assertEqual(fold()["deadline"],[4,4])
+        self.assertEqual(fold(budget="3/10")["deadline"],[5,5])
+        self.assertTrue(fold(day=6)["already_unsafe"])
+        self.assertEqual(fold(h=0)["minimum_cost"],["0","0"])
+        for kw in (dict(a=1),dict(end=-1),dict(budget="1/0"),dict(day=8)):
+            with self.assertRaises(ValueError):
+                fold(**kw)
+
     def test_core12(self):
         from models import core12
         rows=core12()["extensions"]
