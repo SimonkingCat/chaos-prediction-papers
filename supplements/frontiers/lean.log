@@ -1,0 +1,166 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2ef6a8b07413342bd13574c35163a7d4a26b650e109775f36c0772a6dd7a2574 Two88.lean
+'Two88.slices' depends on axioms: [propext, Quot.sound]
+'Two88.bit_pair' depends on axioms: [propext, Quot.sound]
+'Two88.identify' depends on axioms: [propext, Quot.sound]
+'Two88.normalize' depends on axioms: [propext, Quot.sound]
+'Two88.unique' depends on axioms: [propext, Quot.sound]
+'Two88.selection' depends on axioms: [propext, Quot.sound]
+'Two88.common' depends on axioms: [propext, Quot.sound]
+'Two88.incompatible' depends on axioms: [propext, Quot.sound]
+'Two88.no_switch' depends on axioms: [propext, Quot.sound]
+'Two88.transverse' depends on axioms: [propext, Quot.sound]
+'Two88.dot_sum' depends on axioms: [propext, Quot.sound]
+'Two88.cancel_bits' does not depend on any axioms
+'Two88.force_zero' depends on axioms: [propext, Quot.sound]
+'Two88.fixed_cost' depends on axioms: [propext, Quot.sound]
+'Two88.switch_cost' depends on axioms: [propext, Quot.sound]
+'Two88.squeeze' depends on axioms: [propext, Quot.sound]
+'Two88.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two88.pack_bits' depends on axioms: [propext, Quot.sound]
+'Two88.pack_add' depends on axioms: [propext, Quot.sound]
+'Two88.combine_linear' depends on axioms: [propext, Quot.sound]
+'Two88.switching' depends on axioms: [propext, Quot.sound]
+'Two88.no_short_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two88.short_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two88.one_option' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two88.own_coset' depends on axioms: [propext, Quot.sound]
+'Two88.concentrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Two88, 26 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+6aab3c2f0c13fd21608f83e1f0ea39d771eefac5b84fdb42de8e4853799b0134 Lift88.lean
+'Lift88.row1' depends on axioms: [propext, Quot.sound]
+'Lift88.row2' depends on axioms: [propext, Quot.sound]
+'Lift88.row3' depends on axioms: [propext, Quot.sound]
+'Lift88.row4' depends on axioms: [propext, Quot.sound]
+'Lift88.row5' depends on axioms: [propext, Quot.sound]
+'Lift88.row6' depends on axioms: [propext, Quot.sound]
+'Lift88.row7' depends on axioms: [propext, Quot.sound]
+'Lift88.phi_left' depends on axioms: [propext, Quot.sound]
+'Lift88.phi_right' depends on axioms: [propext, Quot.sound]
+'Lift88.linear_zero' depends on axioms: [propext, Quot.sound]
+'Lift88.local_one' depends on axioms: [propext, Quot.sound]
+'Lift88.no_linear' depends on axioms: [propext, Quot.sound]
+'Lift88.rep_mod' depends on axioms: [propext, Quot.sound]
+'Lift88.rep_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift88.rep_lift' depends on axioms: [propext, Quot.sound]
+'Lift88.no_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift88.repair_ok' depends on axioms: [propext, Quot.sound]
+'Lift88.raw_left' depends on axioms: [propext, Quot.sound]
+'Lift88.raw_right' depends on axioms: [propext, Quot.sound]
+'Lift88.repair_formula' depends on axioms: [propext, Quot.sound]
+'Lift88.products' depends on axioms: [propext, Quot.sound]
+'Lift88.picked' depends on axioms: [propext, Quot.sound]
+'Lift88.cancel' does not depend on any axioms
+'Lift88.answer' depends on axioms: [propext, Quot.sound]
+PASS Lift88, 24 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+8bb0727676d6a89e545fb4d5bff5c06ce46a0a23b3c5f80e54f35e0eb3109a71 Narrow88.lean
+'Narrow88.table' depends on axioms: [propext, Quot.sound]
+'Narrow88.dot_add' depends on axioms: [propext, Quot.sound]
+'Narrow88.dot_left' depends on axioms: [propext, Quot.sound]
+'Narrow88.total_add' depends on axioms: [propext, Quot.sound]
+'Narrow88.linear_zero' depends on axioms: [propext, Quot.sound]
+'Narrow88.pos_of_xor' does not depend on any axioms
+'Narrow88.short_lifts' depends on axioms: [propext, Quot.sound]
+'Narrow88.four_equal' does not depend on any axioms
+'Narrow88.four_rows' depends on axioms: [propext, Quot.sound]
+'Narrow88.block_zero' depends on axioms: [propext, Quot.sound]
+'Narrow88.correction_zero' depends on axioms: [propext, Quot.sound]
+'Narrow88.seven_values' depends on axioms: [propext, Quot.sound]
+'Narrow88.no_affine_certificate' depends on axioms: [propext, Quot.sound]
+'Narrow88.untouched' depends on axioms: [propext, Quot.sound]
+'Narrow88.switched' depends on axioms: [propext, Quot.sound]
+PASS Narrow88, 15 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ed7f46ffdecc50eab88f6f86df570bf1512fd8ccfae610bd1e29ef4a92c6d9cb Dynamic88.lean
+'Dynamic88.exact_le' does not depend on any axioms
+'Dynamic88.envelope_twice' depends on axioms: [propext, Quot.sound]
+'Dynamic88.rows_envelope' does not depend on any axioms
+'Dynamic88.step_envelope' depends on axioms: [propext, Quot.sound]
+'Dynamic88.bound_envelope' does not depend on any axioms
+'Dynamic88.step_mono' does not depend on any axioms
+'Dynamic88.peaks_equal' depends on axioms: [propext, Quot.sound]
+'Dynamic88.peaks_step' depends on axioms: [propext, Quot.sound]
+'Dynamic88.dominance' does not depend on any axioms
+'Dynamic88.exact_schedule' depends on axioms: [propext, Quot.sound]
+PASS Dynamic88, 10 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+849967f20649456ef3ce9d35fb32febfe0be32f07ebaa015b1a4ddbd36f5963b Refresh88.lean
+'Refresh88.declining' depends on axioms: [propext]
+'Refresh88.core_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refresh88.gain_mono' depends on axioms: [propext, Quot.sound]
+'Refresh88.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refresh88.rep_sum' depends on axioms: [propext]
+'Refresh88.support_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refresh88.fixed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refresh88.plan_count' depends on axioms: [propext, Quot.sound]
+'Refresh88.plan_size' depends on axioms: [propext, Quot.sound]
+'Refresh88.plan_value' depends on axioms: [propext, Quot.sound]
+'Refresh88.fixed_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refresh88.write_test' depends on axioms: [propext, Quot.sound]
+PASS Refresh88, 12 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+d2424c2d1ffbe70f7bcbb95404fd0059dae797dad74d3dab91a50df3a843ab74 DynamicSeven88.lean
+'DynamicSeven88.conflict' does not depend on any axioms
+'DynamicSeven88.four' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.five' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.need_four' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.frozen_edge' does not depend on any axioms
+'DynamicSeven88.impossible_1' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.impossible_2' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.impossible_3' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.need_five_4' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.need_five_5' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.impossible_6' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.need_five_7' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.monotone' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.same' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.increases' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.static_at' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.forced_write' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.crossing' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.extra_write' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.twelve' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.no_difference_code' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.necessary' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.five_sensors' depends on axioms: [propext, Quot.sound]
+'DynamicSeven88.five_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicSeven88.six_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DynamicSeven88.no_affine' depends on axioms: [propext, Quot.sound]
+PASS DynamicSeven88, 26 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+b0c65c155089da5d9059373d0251f7a8929e18e7005abfa7a14b3247b33a91f9 Seven88.lean
+'Seven88.starts' does not depend on any axioms
+'Seven88.table' does not depend on any axioms
+'Seven88.used' does not depend on any axioms
+'Seven88.finite' does not depend on any axioms
+'Seven88.admissible' depends on axioms: [propext, Quot.sound]
+'Seven88.base' depends on axioms: [propext, Quot.sound]
+'Seven88.period' depends on axioms: [propext, Quot.sound]
+'Seven88.phases' depends on axioms: [propext, Quot.sound]
+'Seven88.forever' depends on axioms: [propext, Quot.sound]
+'Seven88.settled' depends on axioms: [propext, Quot.sound]
+'Seven88.reference' does not depend on any axioms
+'Seven88.correctness' depends on axioms: [propext, Quot.sound]
+'Seven88.total_writes' depends on axioms: [propext, Quot.sound]
+'Seven88.distinct' does not depend on any axioms
+'Seven88.four_states' depends on axioms: [propext, Quot.sound]
+'Seven88.no_frozen' depends on axioms: [propext, Quot.sound]
+'Seven88.more' depends on axioms: [propext, Quot.sound]
+'Seven88.stable' depends on axioms: [propext, Quot.sound]
+'Seven88.must' depends on axioms: [propext, Quot.sound]
+'Seven88.some_cost' depends on axioms: [propext, Quot.sound]
+'Seven88.fixed' depends on axioms: [propext, Quot.sound]
+'Seven88.four_only' does not depend on any axioms
+'Seven88.extra' depends on axioms: [propext, Quot.sound]
+'Seven88.lower' depends on axioms: [propext, Quot.sound]
+'Seven88.actual_val' depends on axioms: [propext, Quot.sound]
+'Seven88.implements' depends on axioms: [propext, Quot.sound]
+'Seven88.controller_update' depends on axioms: [propext, Quot.sound]
+'Seven88.counts' depends on axioms: [propext, Quot.sound]
+'Seven88.cost_bound' depends on axioms: [propext, Quot.sound]
+'Seven88.price' depends on axioms: [propext, Quot.sound]
+'Seven88.sum_more' depends on axioms: [propext, Quot.sound]
+'Seven88.optimal' depends on axioms: [propext, Quot.sound]
+PASS Seven88, 32 theorem reports including auxiliary lemmas.

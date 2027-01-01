@@ -4,6 +4,12 @@
 
 [45 篇论文索引](guide/README.md) · [第一册 01–16](Chaos-Papers-v1.pdf) · [第二册 17–45](Chaos-Papers-v2.pdf) · [研究补篇](supplements/README.md)
 
+## 信息怎么存，什么时候重写？
+
+[第 88 轮 · 非线性摘要的最小宽度与信息寿命](supplements/frontiers/README.md)　允许相关线性探测时，两位就能严格胜过仿射摘要，一位做不到。只读独立原始坐标时，四位摘要在 48 个输入位上把最坏读数从五次降到四次。原七群体在规定的 29 个初态上，用两位记忆和模 8 时钟即可永久逐步预测，无时钟时最多再改写一次。
+
+[两位门槛](supplements/frontiers/Two.md) · [独立原始位](supplements/frontiers/Lift.md) · [动态刷新](supplements/frontiers/Dynamic.md) · [七群体](supplements/frontiers/DynamicSeven.md) · [直接计算](MODELS.md#refresh) · [证明范围](supplements/frontiers/Formal.md)
+
 ## 存一位，未来能少算多少？
 
 [第 87 轮 · 信息与计算的交换关系](supplements/exchange/README.md)　单次在线节省不超过生成摘要的最少门数。允许多次独立调用时，一个共用中间结果可以反复省门。七群体准确预测下一步，最佳一位将最坏在线读取从五次降至三次。

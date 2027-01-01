@@ -1,0 +1,28 @@
+PASS 3072 symbolic-private-bit replays, all 48 kinds, each 83 copies
+PASS private support, weights and 7 mixed bounds 41 82
+PASS 256 possible pairs of linear forms, survivors [64, 16, 0]
+PASS raw lift, seven local classes [8, 8, 8, 32, 8, 8, 8] and 512 linear maps
+PASS 480 raw-support and mixed moment checks
+PASS 491520 reduced-state replays, 4 vs 5 reads in both models
+PASS widths >=3: 8 vs 9 recipes, 114688 reduced-state checks
+PASS untouched-copy obstruction, 330 positive weight profiles
+PASS external interference, 162 admissible switches and fixed choices
+PASS short lifts, 3697 quadruples
+PASS seven directions, 512 linear maps and all seven row deletions
+PASS 1536 complete policy and path comparisons
+PASS 90 marked return determinants vs explicit policy words
+PASS 2597 balanced intervals vs all schedules and variable-rate solver
+PASS 1728 irregular schedules
+PASS 29 two-epoch all one-bit encoders and adaptive decoders
+PASS 29 initial states, tail 13 + period 2, 91 synchronous conflicts
+PASS static labels and lower witnesses P=1..14, full clock, special first step
+PASS clockless policy: 78 keys, 4 rewrite rules, 12 of 29 starts rewrite once, remaining starts never rewrite
+PASS 10469 visible-state forecasts including very large clocks and epochs
+PASS Two88, 26 theorem reports including auxiliary lemmas.
+PASS Lift88, 24 theorem reports including auxiliary lemmas.
+PASS Narrow88, 15 theorem reports including auxiliary lemmas.
+PASS Dynamic88, 10 theorem reports including auxiliary lemmas.
+PASS Refresh88, 12 theorem reports including auxiliary lemmas.
+PASS DynamicSeven88, 26 theorem reports including auxiliary lemmas.
+PASS Seven88, 32 theorem reports including auxiliary lemmas.
+PASS requested R88 checks

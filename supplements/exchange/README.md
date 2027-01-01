@@ -54,4 +54,4 @@ python3 -B models.py multibit --k 7 --bits 5
 python3 -B supplements/exchange/run.py --python-only
 ~~~
 
-[复核方法](Formal.md) · [第 13 篇](../../13-computation/README.md) · [第 41 篇](../../41-gatecost/README.md)。本轮获得一般精确判据和若干闭式。一般枚举可能非常昂贵。未知连续系统需先给出合法历史、观测与代价，或证明有限化有效。平均成本、有噪声读数和动态刷新仍需另证。严格胜过仿射摘要是否能在二至四位就发生，或能否仅用独立原始坐标探测实现，这里尚未解决。
+[复核方法](Formal.md) · [第 13 篇](../../13-computation/README.md) · [第 41 篇](../../41-gatecost/README.md)。本轮获得一般精确判据和若干闭式。一般枚举可能非常昂贵。未知连续系统需先给出合法历史、观测与代价，或证明有限化有效。一般平均成本和有噪声读数仍需另证。[第 88 轮](../frontiers/README.md)已给出相关探测的两位分离、独立原始坐标的四位分离和两种动态模型的精确结果。

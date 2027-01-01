@@ -18,6 +18,8 @@
 | [22 · 读数相同，最小同步维数却不同](../22-synchrony/paper.pdf) | 两套光滑系统给出相同的未来读数。要求每步重新编码一致时，一套需一维，另一套需二维。 | [说明](../22-synchrony/README.md) · [源码](../22-synchrony/paper.tex) · [程序](../22-synchrony/check.py) · [记录](../22-synchrony/verification.log) |
 | [23 · 自动筛选不受未知输入影响的宏观量](../23-protected/paper.pdf) | 给出固定多项式字典上的终止算法，并说明何时能用额外证书覆盖任意次数。 | [说明](../23-protected/README.md) · [源码](../23-protected/paper.tex) · [程序](../23-protected/check.py) · [记录](../23-protected/verification.log) |
 
+[第 88 轮 · 非线性摘要的最小宽度与信息寿命](../supplements/frontiers/README.md) · [复算记录](../supplements/frontiers/replay.log)
+
 [第 87 轮 · 信息与计算的交换关系](../supplements/exchange/README.md) · [复算记录](../supplements/exchange/replay.log)
 
 [第 86 轮 · 预测、计算与干预的统一框架](../supplements/unified/README.md) · [复算记录](../supplements/unified/replay.log)

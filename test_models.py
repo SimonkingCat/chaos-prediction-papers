@@ -24,6 +24,41 @@ class ModelsTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 exchange(*inputs)
 
+    def test_gap(self):
+        from models import gap
+        for b,raw,length,reads in ((2,False,490078,40),(3,False,47,4),
+                                   (4,True,48,4),(5,True,69,4)):
+            d = gap(b,raw)
+            self.assertEqual((d["inputs"],d["online"],d["affine"]),(length,reads,reads+1))
+        for args in ((1,False),(2,True),(3,True),(4,1),(True,False)):
+            with self.assertRaises(ValueError):
+                gap(*args)
+
+    def test_refresh(self):
+        from models import refresh
+        a = refresh()
+        self.assertEqual((a["baseline"],a["cost"],a["writes"],a["period"]),(600,252,6,4))
+        self.assertEqual(refresh(rate=0)["writes"],1)
+        self.assertEqual(refresh(horizon=1)["writes"],0)
+        self.assertEqual(refresh(write=132,horizon=10**24)["saved"],0)
+        self.assertEqual(refresh(bits=0)["cost"],600)
+        with self.assertRaises(ValueError):
+            refresh(rate=25)
+
+    def test_memory7(self):
+        from models import memory7
+        self.assertEqual([memory7(p)["frozen_labels"] for p in range(1,11)],
+                         [None,None,None,5,5,None,5,4,4,4])
+        self.assertEqual(memory7()["two_bit_initial_reads"],5)
+        a,b = memory7(1,[5],3),memory7(8,[5],3)
+        self.assertTrue(a["rewrite"])
+        self.assertFalse(b["rewrite"])
+        self.assertEqual(a["next_open"],b["next_open"])
+        self.assertEqual(memory7(10**40,[],10**50)["next_open"],list(range(1,8)))
+        for args in ((0,), (2,[8]), (1,[2,2]), (None,None,3)):
+            with self.assertRaises(ValueError):
+                memory7(*args)
+
     def test_multibit(self):
         from models import multibit
         self.assertEqual([multibit(7,b)["online"] for b in range(22)],

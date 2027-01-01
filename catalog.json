@@ -1350,6 +1350,73 @@
         "supplements/exchange/run.py",
         "supplements/exchange/verify87.py"
       ]
+    },
+    "r88": {
+      "label": "第 88 轮 · 非线性摘要的最小宽度与信息寿命",
+      "tags": [
+        "信息",
+        "计算",
+        "摘要",
+        "非线性",
+        "仿射",
+        "两位",
+        "独立原始位",
+        "相关",
+        "刷新",
+        "七群体",
+        "缓存",
+        "时钟",
+        "存储",
+        "ATC",
+        "算术张量曲线",
+        "ATG",
+        "SAC",
+        "行列式",
+        "形式化"
+      ],
+      "topics": [
+        "memory",
+        "coding",
+        "groups",
+        "observe"
+      ],
+      "path": "supplements/frontiers/README.md",
+      "verify": "supplements/frontiers/run.py",
+      "log": "supplements/frontiers/replay.log",
+      "related": [
+        "supplements/frontiers/Two.md",
+        "supplements/frontiers/Lift.md",
+        "supplements/frontiers/Narrow.md",
+        "supplements/frontiers/Dynamic.md",
+        "supplements/frontiers/DynamicSeven.md",
+        "supplements/frontiers/Formal.md"
+      ],
+      "files": [
+        "supplements/frontiers/Dynamic.md",
+        "supplements/frontiers/Dynamic.py",
+        "supplements/frontiers/Dynamic88.lean",
+        "supplements/frontiers/DynamicSeven.md",
+        "supplements/frontiers/DynamicSeven.py",
+        "supplements/frontiers/DynamicSeven88.lean",
+        "supplements/frontiers/Formal.md",
+        "supplements/frontiers/Lift.md",
+        "supplements/frontiers/Lift.py",
+        "supplements/frontiers/Lift88.lean",
+        "supplements/frontiers/Narrow.md",
+        "supplements/frontiers/Narrow.py",
+        "supplements/frontiers/Narrow88.lean",
+        "supplements/frontiers/README.md",
+        "supplements/frontiers/Refresh88.lean",
+        "supplements/frontiers/Replay.py",
+        "supplements/frontiers/Seven88.lean",
+        "supplements/frontiers/Two.md",
+        "supplements/frontiers/Two.py",
+        "supplements/frontiers/Two88.lean",
+        "supplements/frontiers/lean.log",
+        "supplements/frontiers/replay.log",
+        "supplements/frontiers/run.py",
+        "supplements/frontiers/verify88.py"
+      ]
     }
   }
 }

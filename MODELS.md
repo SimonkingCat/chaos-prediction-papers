@@ -1,4 +1,4 @@
-# 十一个可直接计算的模型
+# 十四个可直接计算的模型
 
 在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
 
@@ -7,6 +7,27 @@ python3 models.py --help
 python3 models.py recovery --help
 python3 -B -m unittest -v test_models
 ```
+
+<a id="refresh"></a>
+
+## R88 · 非线性优势和刷新时机
+
+[定理总览](supplements/frontiers/README.md) · [两位门槛](supplements/frontiers/Two.md) · [独立例](supplements/frontiers/Lift.md) · [刷新公式](supplements/frontiers/Dynamic.md) · [七群体边界](supplements/frontiers/DynamicSeven.md)
+
+~~~sh
+python3 -B models.py gap --bits 2
+python3 -B models.py gap --bits 3
+python3 -B models.py gap --bits 4 --independent
+python3 -B models.py refresh --n 24 --rate 2 --write 18 --horizon 25
+python3 -B models.py memory7 --period 1 --closed 5 --at 3
+python3 -B models.py memory7 --period 8 --closed 5 --at 3
+~~~
+
+**分离例**　函数 `gap(bits=2, independent=False)`。返回给定宽度下的一组严格分离实例的独立输入位数、探测数、请求数和两类最优最坏在线读数 online、affine。independent 只用独立原始坐标，已有例子从四位起。默认相关探测，二位和三位以上使用不同构造。换位数可能换实例，不适合相邻两行相减。固定系统的逐位曲线用下方 multibit。
+
+**动态定价**　函数 `refresh(n=24, rate=2, write=18, horizon=25, extra=0, bits=1)`。n 为正整数核心宽度，rate 是每期新增的可独立查询变化量个数，范围 0 到 n，按环依次更新。write 是每次写费用，horizon 是从零期开始的期数，至少 1。extra 是每期独立新鲜任务的最坏读取，bits 为存储上限，均取非负整数。baseline、cost、saved 分别为无缓存、最优总费和净省，writes 是最少写入的最优固定计划所需次数。先按 short 长度排 short_count 段，再按 long 长度排 long_count 段，从时刻 0 开始在每段起点的期末写入。无写入就忽略段长。useful_age 是单笔写入仍能减少读取的最后年龄，threshold_finite 和 threshold 分别表示当期时域和长期下无需写入的费用门槛。null 门槛表示无上限。period 是最短长期最优周期，静态只需写一次或不写时取 null。非平稳输入另见 `supplements.frontiers.Dynamic.irregular`。
+
+**七群体**　函数 `memory7(period=None, closed=None, at=0)`。period 是正整数时钟周期，1 为无时钟，省略时为完整时钟。输出静态记录的最小标签数与位数（无解时 null）、两位静态编码的最少初始探测（不可行时 null）和两位时的最小最坏后续改写次数。可用 closed 指定初始关闭群体（1 至 7，至多两个），空列表表示全开，命令行用 0 表示全开。at 为当前时刻。程序用确定的两位策略按可见数据计算下一物理状态和新标签。给定时刻用于定位本次回放，策略只能看许可的相位。上面最后两例中，时刻 3 都预测下一步全开，无时钟策略按表把标签 2 改成 3，模 8 方案保持 3。
 
 <a id="exchange"></a>
 

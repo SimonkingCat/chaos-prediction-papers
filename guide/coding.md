@@ -20,6 +20,8 @@
 | [12 · 从两端测量整段轨迹的读数门槛](../12-readout/paper.pdf) | 161 格算例中，限定两端读取，两类命中率各达 1% 恰需 23 读。 | [说明](../12-readout/README.md) · [源码](../12-readout/paper.tex) · [程序](../12-readout/check.py) · [记录](../12-readout/verification.log) |
 | [35 · 末三次同时选址时的通信门槛](../35-batch/paper.pdf) | 前 20 次按规定从两端读取，末 3 次同时选址。两类各命中至少 1% 的共享码表恰需 12 位。 | [说明](../35-batch/README.md) · [源码](../35-batch/paper.tex) · [程序](../35-batch/check.py) · [记录](../35-batch/verification.log) |
 
+[第 88 轮 · 非线性摘要的最小宽度与信息寿命](../supplements/frontiers/README.md) · [复算记录](../supplements/frontiers/replay.log)
+
 [第 87 轮 · 信息与计算的交换关系](../supplements/exchange/README.md) · [复算记录](../supplements/exchange/replay.log)
 
 [第 86 轮 · 预测、计算与干预的统一框架](../supplements/unified/README.md) · [复算记录](../supplements/unified/replay.log)

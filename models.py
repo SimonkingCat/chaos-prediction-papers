@@ -1,4 +1,4 @@
-"""论文 17、28、15 及第 82–84、86、87 轮的预测与计算接口。示例和假设见 MODELS.md。"""
+"""论文 17、28、15 及第 82–84、86–88 轮的预测与计算接口。示例和假设见 MODELS.md。"""
 import argparse
 from fractions import Fraction
 import json
@@ -270,6 +270,31 @@ def forecast7(before=3, bits=1, closed=None):
     return ans
 
 
+def gap(bits=2, independent=False):
+    """Strict separation examples. Width changes can change the instance."""
+    from supplements.frontiers import Two, Lift
+    _integer(bits,"bits",2)
+    if type(independent) is not bool:
+        raise ValueError("independent must be a boolean")
+    if independent and bits<4:
+        raise ValueError("独立输入例从四位开始，二到三位尚未判定")
+    ans=Two.report() if bits==2 else Lift.report(bits,independent)
+    return dict(independent=independent, **{k:ans[k] for k in
+        ("bits","inputs","probes","requests","online","affine","nonlinear_gain")})
+
+
+def refresh(n=24, rate=2, write=18, horizon=25, extra=0, bits=1):
+    """Optimal paid writes for cyclic independent updates."""
+    from supplements.frontiers.Dynamic import refresh as compute
+    return compute(n,rate,write,horizon,extra,bits)
+
+
+def memory7(period=None, closed=None, at=0):
+    """Permanent labels vs rewrites, with optional one-step policy replay."""
+    from supplements.frontiers.Replay import replay
+    return replay(period,closed,at)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
@@ -323,10 +348,28 @@ def main():
     future.add_argument("--before",type=int,default=3)
     future.add_argument("--bits",type=int,default=1)
     future.add_argument("--closed",help="初始关闭位置，逗号分隔。0 表示全开")
+    width = commands.add_parser("gap",help="R88 · 非线性与仿射摘要的严格分离例")
+    width.add_argument("--bits",type=int,default=2)
+    width.add_argument("--independent",action="store_true",help="只读独立原始位，示例至少四位")
+    timing = commands.add_parser("refresh",help="R88 · 环形更新的最优写入计划")
+    for key,val in (("n",24),("rate",2),("write",18),("horizon",25),("extra",0),("bits",1)):
+        timing.add_argument("--"+key,type=int,default=val)
+    mem = commands.add_parser("memory7",help="R88 · 七群体的时钟、记录和改写")
+    mem.add_argument("--period",type=int,help="时钟周期，1 为无时钟，省略则为完整时刻")
+    mem.add_argument("--closed",help="初始关闭位置，逗号分隔，0 表示全开")
+    mem.add_argument("--at",type=int,default=0,help="预测下一步的当前时刻，从 0 开始")
     args = vars(parser.parse_args())
     model = args.pop("model")
     try:
-        if model == "reuse":
+        if model == "gap":
+            output = gap(**args)
+        elif model == "refresh":
+            output = refresh(**args)
+        elif model == "memory7":
+            if args["closed"] is not None:
+                args["closed"] = [] if args["closed"]=="0" else [int(x) for x in args["closed"].split(",")]
+            output = memory7(**args)
+        elif model == "reuse":
             args["counts"] = [int(x) for x in args["counts"].split(",")]
             output = reuse(**args)
         elif model == "exchange":
