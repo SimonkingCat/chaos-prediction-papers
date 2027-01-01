@@ -1,0 +1,3 @@
+PASS 10 large caps miss 28 axes under independent chord shifts <= 0.001
+PASS 3276 triples, 12 use weights 5, 5, 8, every small cap hits at most 2
+PASS even 13 small caps are insufficient here

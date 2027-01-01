@@ -1,0 +1,4 @@
+PASS degree and star restrictions, defect <= 1
+PASS root 4 colored maps 3030 gap > 2024 millionths
+PASS root 5 colored maps 2750 gap > 11848 millionths
+PASS no covering with 11 four-bit and 10 five-bit messages

@@ -1,0 +1,2 @@
+PASS 20 face types, margins > 0.0001, vertex bounds 0.288 and 0.6491
+PASS 12 short, 8 long excluded: 12.5232 < 4*pi - 0.043

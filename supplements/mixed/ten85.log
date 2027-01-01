@@ -1,0 +1,16 @@
+PASS 502 face tables, 40 isomorphism classes
+class 32 gaps in millionths 421 6673
+class 58 gaps in millionths 814 5432
+class 60 gaps in millionths 1192 5811
+class 66 gaps in millionths 838 3134
+class 124 gaps in millionths 2929 411
+class 129 gaps in millionths 134 1483
+class 137 gaps in millionths 1365 1407
+class 141 gaps in millionths 46 1118
+mixed 339 copies 6 automorphisms 4 degrees (('2222222222',), ('112222', '112222'))
+PASS exterior gap > 9526 millionths
+PASS class 339 gap > 4239 millionths
+mixed 346 copies 2 automorphisms 20 degrees (('22222', '22222'), ('0', '0', '2222222222'))
+PASS class 346 gap > 2239 millionths
+PASS rejected 36 classes, 459 tables, minimum gap > 46 millionths
+Unresolved representatives: 59 266 316 317

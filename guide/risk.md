@@ -16,6 +16,8 @@
 | [04 · 用三项谱熵估计观测收益](../04-entropy/paper.pdf) | 比较一般概率表与双出口模型中，有限精度如何限制收益估计。 | [说明](../04-entropy/README.md) · [源码](../04-entropy/paper.tex) · [程序](../04-entropy/check.py) · [记录](../04-entropy/verification.log) |
 | [05 · 从相邻初态的分歧估计预测风险](../05-modulus/paper.pdf) | 给出单次带噪观测的双侧界，并计算多状态退出系统的对数修正。 | [说明](../05-modulus/README.md) · [源码](../05-modulus/paper.tex) · [程序](../05-modulus/check.py) · [记录](../05-modulus/verification.log) |
 
+[第 85 轮 · 整球变长编码与共边约束](../supplements/mixed/README.md) · [复算记录](../supplements/mixed/replay.log)
+
 [第 84 轮 · 变长消息、计算时延与不可逆成本](../supplements/frontier/README.md) · [复算记录](../supplements/frontier/replay.log)
 
 [第 83 轮 · 三体方向误差、最少消息与行动期限](../supplements/direction/README.md) · [复算记录](../supplements/direction/replay.log)

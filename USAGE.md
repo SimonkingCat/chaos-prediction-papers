@@ -8,6 +8,7 @@
 
 | 任务 | 命令 | 结果 |
 |---|---|---|
+| 整球变长码和三项核心方向 | `python3 -B papers.py ATC` | [行列式核验](supplements/mixed/ATC.md) · [已排除的组合](supplements/mixed/README.md) |
 | 查最新研究 | `python3 -B papers.py latest` | 最近一轮的补篇入口 |
 | 传完消息的最低救援费 | `python3 -B models.py serial --mode prefix --latency 1/3` | [码表、动作和费用](MODELS.md#serial) |
 | 三维方向与相关误差 | `python3 -B papers.py r83` | [读数规则与共同方向](MODELS.md#direction) |
@@ -23,15 +24,15 @@
 
 ## 复核补篇和接口
 
-去掉 `--python-only` 可加跑 Lean 4.33.1。若编译器不在默认路径，可用环境变量 `LEAN` 指定路径。第一条命令重跑第 81–84 轮及五篇干预原稿。
+第一条重跑第 81–85 轮及五篇干预原稿。需要 Lean 4.33.1 和 C++17，可用环境变量 `LEAN` 和 `CXX` 指定编译器路径。第二条只运行本轮纯 Python 检查，跳过 Lean 以及两条和三条短码的枚举。
 
 ```sh
-python3 -B supplements/frontier/run.py --originals
-python3 -B supplements/frontier/run.py --python-only
+python3 -B supplements/mixed/run.py --originals
+python3 -B supplements/mixed/run.py --python-only
 python3 -B -m unittest -v test_papers test_models
 ```
 
-[第 84 轮变长消息](supplements/frontier/README.md) · [第 83 轮方向误差](supplements/direction/README.md) · [第 81 轮复算记录](supplements/replay.log) · [第 82 轮初态误差](supplements/uncertainty/README.md)
+[第 85 轮整球前缀码](supplements/mixed/README.md) · [第 84 轮变长消息](supplements/frontier/README.md) · [第 83 轮方向误差](supplements/direction/README.md) · [第 81 轮复算记录](supplements/replay.log) · [第 82 轮初态误差](supplements/uncertainty/README.md)
 
 ## 按编号、分支或关键词检索
 
@@ -42,7 +43,7 @@ python3 -B papers.py action --json
 python3 -B papers.py r82 --json
 ```
 
-无参数列出七个分支及阅读顺序。论文用数字编号，研究轮次加 `r` 前缀。关键词先查中英文题名、文件夹名和中文概述，无直接命中时再查分支标签。文本检索还会显示相关补篇。要导出 JSON，常规检索只返回编号论文，补篇请单独用 `r81`、`r82`、`r83`、`r84` 或 `latest` 查询。
+无参数列出七个分支及阅读顺序。论文用数字编号，研究轮次加 `r` 前缀。关键词先查中英文题名、文件夹名和中文概述，无直接命中时再查分支标签。文本检索还会显示相关补篇。要导出 JSON，常规检索只返回编号论文，补篇请单独用 `r81`、`r82`、`r83`、`r84`、`r85` 或 `latest` 查询。
 
 [catalog.json](catalog.json) 版本 1 用 `topics` 记录分支的输入、输出、边界、待核问题、相关分支及论文顺序。每篇只归一支。顶层 `supplements` 记录补篇的入口、关键词和核验文件。顶层 `papers` 记录题名、目录、册、页码和依赖。检索结果另含分支名和脚本名。
 
