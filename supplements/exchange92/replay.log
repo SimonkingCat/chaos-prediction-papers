@@ -1,0 +1,47 @@
+PASS 240 joint-price determinant versus closed paths checks
+PASS overlapping constraints, alternating clocks and uncertain successors
+PASS three histories, zero write-rate limit, 1 tag 5/3, 2 tags 2/3
+10000 dates, write 1/7 worst scaled prefix excess 395/7
+10000 dates, write 1 worst scaled prefix excess 147
+10000 dates, write 5/3 worst scaled prefix excess 193
+10000 dates, write 10 worst scaled prefix excess 498
+PASS 24 prefix plans and quadratic bounds
+PASS hard budget, K=5..25, 2187 threshold and interior checks
+cap 1/2 best reads 7 first K 5
+cap 3/5 best reads 34/5 first K 10
+cap 2/3 best reads 20/3 first K 8
+cap 7/10 best reads 33/5 first K 11
+cap 3/4 best reads 13/2 first K 7
+cap 1 best reads 6 first K 6
+core
+core distinct masks before translating 323
+-1 424548 108976 249907484 83524345 5308736 1199804 740692 319108 85616 59456 8142 3006 1584 0
+PASS no group for the twelve requests
+cross
+core distinct masks before translating 317
+-1 414456 242840 266996089 67555126 1275030 899846 660455 140023 47003 28289 8484 3378 1353 0
+PASS no group for the twelve requests
+151 representatives, digest ed0342af0bb2df5077b0f48655ce8cc7e0a6fda3612f632e89ca28fb7ffab15c
+Nonlinear models (accepted, cover, extras) [(302, [59, 395], [29]), (320, [59, 399], [29])]
+extra affine nonlinear cells partitions mixed
+[] 149 2 628 3001 352
+[29] 78 2 344 1452 352
+[339] 70 0 280 662 0
+[218] 64 0 256 582 0
+[29, 339] 31 0 124 243 0
+[29, 218] 25 0 100 139 0
+[339, 218] 26 0 104 158 0
+[29, 339, 218] 0 0 0 0 0
+PASS two bits need four probes, three probes need three bits
+PASS Bridge92, 26 theorem reports including auxiliary lemmas.
+PASS Cell92, 8 theorem reports including auxiliary lemmas.
+PASS Clock92, 43 theorem reports including auxiliary lemmas.
+PASS General92, 26 theorem reports including auxiliary lemmas.
+PASS Hard92, 92 theorem reports including auxiliary lemmas.
+PASS HardRange92, 4 theorem reports including auxiliary lemmas.
+PASS Period92, 24 theorem reports including auxiliary lemmas.
+PASS Template92, 8 theorem reports including auxiliary lemmas.
+PASS Transport92, 30 theorem reports including auxiliary lemmas.
+PASS Twelve92, 34 theorem reports including auxiliary lemmas.
+PASS Window92, 43 theorem reports including auxiliary lemmas.
+PASS requested R92 checks

@@ -1,4 +1,4 @@
-"""论文 17、28、15 及第 82–84、86–91 轮的预测与计算接口。示例和假设见 MODELS.md。"""
+"""论文 17、28、15 及第 82–84、86–92 轮的预测与计算接口。示例和假设见 MODELS.md。"""
 import argparse
 from fractions import Fraction
 import json
@@ -367,6 +367,25 @@ def tree9(labels):
                 basis=list(pair) if pair else None,separation=pair is None)
 
 
+def core12():
+    """R92. Recompute covers and all unlabelled partitions from the catalog."""
+    from supplements.exchange92.Cells import report
+    return json.loads(json.dumps(report()))
+
+
+def clock3(horizon=10000,write=1):
+    """R92. Three constant histories. Exhibit a prefix-bounded two-tag schedule."""
+    from supplements.exchange92.General import schedule,peak
+    _integer(horizon,"horizon",1)
+    write=_rational(write)
+    if write<=0:
+        raise ValueError("改写单价须为正")
+    plan=schedule(horizon,write)
+    return dict(horizon=horizon,write=str(write),finite_zero_rate="1",full_zero_rate="2/3",
+                worst_prefix_excess=str(peak(plan,write)/3),
+                blocks=[[length,list(tags)] for length,tags in plan])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
@@ -461,10 +480,16 @@ def main():
     limit.add_argument("--beta",default="3/4")
     tree = commands.add_parser("tree9",help="R91 · 检验一个指定的两位非线性摘要")
     tree.add_argument("--labels",required=True,help="依次给出 512 个 0 至 3 的数字，连续书写")
+    commands.add_parser("core12",help="R92 · 十二条请求与核心九项的全部分组")
+    three = commands.add_parser("clock3",help="R92 · 三条静止历史的前缀轮换")
+    three.add_argument("--horizon",type=int,default=10000)
+    three.add_argument("--write",default="1")
     args = vars(parser.parse_args())
     model = args.pop("model")
     try:
-        if model=="price7":
+        if model in ("core12","clock3"):
+            output=(core12 if model=="core12" else clock3)(**args)
+        elif model=="price7":
             if args["period"]!="full":
                 args["period"]=int(args["period"])
             output=price7(**args)

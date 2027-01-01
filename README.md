@@ -4,9 +4,15 @@
 
 [45 篇论文索引](guide/README.md) · [第一册 01–16](Chaos-Papers-v1.pdf) · [第二册 17–45](Chaos-Papers-v2.pdf) · [研究补篇](supplements/README.md)
 
+## 非线性摘要能把这十二条请求降到三读吗？
+
+[第 92 轮 · 十二条请求、一般系统和改写上限](supplements/exchange92/README.md)　九位输入，两位任意摘要最坏恰需四读。保证最多三读恰需三位摘要。九个核心请求允许 3,001 种完整划分，但只要包含这九项，非线性就无法胜过线性。另给一般有限系统的读写定价，以及七群体首次达到最优读率需要的标签数。
+
+[完整证明](supplements/exchange92/Twelve.md) · [一般定价](supplements/exchange92/General.md) · [时钟差距](supplements/exchange92/Three.md) · [硬写率](supplements/exchange92/Hard.md) · [直接计算](MODELS.md#exchange92) · [核验范围](supplements/exchange92/README.md#验证)
+
 ## 读取和改写同价，时钟能省多少？
 
-[第 91 轮 · 读写合价与自适应三读](supplements/pricing/README.md)　七群体有六个记忆标签时，仅知道时刻奇偶，就能把每期最坏长期费用从 7 降到 6。五标签时需要更精细的时钟。另一条线上，九位输入的仿射三读已找到精确的十对保证门槛。非线性是否能严格胜出仍开放。
+[第 91 轮 · 读写合价与自适应三读](supplements/pricing/README.md)　七群体有六个记忆标签时，仅知道时刻奇偶，就能把每期最坏长期费用从 7 降到 6。五标签时需要更精细的时钟。另一条线上，九位输入的仿射三读已找到精确的十对保证门槛。不含第 92 轮核心结构的其他九位请求族仍待研究。
 
 [无钟价格](supplements/pricing/Price.md) · [硬写率上限](supplements/pricing/Lower.md) · [时钟价格](supplements/pricing/Clock.md) · [九位三读](supplements/pricing/Nine.md) · [直接计算](MODELS.md#pricing)
 

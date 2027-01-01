@@ -16,6 +16,8 @@
 | [08 · 相同局部统计下的群体预测](../08-scaling/paper.pdf) | 任意 512 人的一步联合分布相同，仍可能相差 513 次初态读取。 | [说明](../08-scaling/README.md) · [源码](../08-scaling/paper.tex) · [程序](../08-scaling/check.py) · [记录](../08-scaling/verification.log) |
 | [39 · 非线性反馈下等待多久才能免读](../39-critical/paper.pdf) | 条件独立更新下，三次、五次、七次反馈在临界带内的免读等待指数分别为 1/2、2/3、3/4。 | [说明](../39-critical/README.md) · [源码](../39-critical/paper.tex) · [程序](../39-critical/check.py) · [记录](../39-critical/verification.log) |
 
+[第 92 轮 · 十二项非线性判定、一般系统读写价格与时钟](../supplements/exchange92/README.md) · [复算记录](../supplements/exchange92/replay.log)
+
 [第 91 轮 · 同轨道读写价格、时钟与九位三读门槛](../supplements/pricing/README.md) · [复算记录](../supplements/pricing/replay.log)
 
 [第 90 轮 · 非线性摘要的读取门槛与全程改写预算](../supplements/lifetime/README.md) · [复算记录](../supplements/lifetime/replay.log)

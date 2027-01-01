@@ -10,6 +10,22 @@ from models import aligned_exit, coupled_bits, threshold_recovery
 
 
 class ModelsTest(unittest.TestCase):
+    def test_core12(self):
+        from models import core12
+        rows=core12()["extensions"]
+        self.assertEqual([r["partitions"] for r in rows],[3001,1452,662,582,243,139,158,0])
+        self.assertEqual([r["mixed"] for r in rows],[352,352,0,0,0,0,0,0])
+        self.assertEqual(core12()["three_bit_basis"],[35,411,29])
+
+    def test_clock3(self):
+        from models import clock3
+        plan=clock3()
+        self.assertEqual(sum(t for t,_ in plan["blocks"]),10000)
+        self.assertEqual(plan["worst_prefix_excess"],"49")
+        for h,w in [(0,1),(True,1),(1,-1),(1,0),(1,"1/0")]:
+            with self.assertRaises(ValueError):
+                clock3(h,w)
+
     def test_price7(self):
         from models import price7
         self.assertEqual(price7()["price"],"7")

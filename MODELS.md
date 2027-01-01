@@ -1,4 +1,4 @@
-# 二十三个可直接计算的模型
+# 二十五个可直接计算的模型
 
 在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
 
@@ -7,6 +7,21 @@ python3 models.py --help
 python3 models.py recovery --help
 python3 -B -m unittest -v test_models
 ```
+
+<a id="exchange92"></a>
+
+## R92 · 十二条请求与时钟的价值
+
+~~~sh
+python3 -B models.py core12
+python3 -B models.py clock3 --horizon 10000 --write 1
+~~~
+
+**core12()**　从[151 类消息组](supplements/exchange92/Twelve.md)重新求每类能回答的全部奇偶请求、线性覆盖及八种扩展的划分数。partitions 不计四个标签的排列，mixed 只计包含非仿射组的划分。重建代表清单需运行[完整复核](supplements/exchange92/run.py)。
+
+**clock3(horizon=10000,write=1)**　给[三条静止历史](supplements/exchange92/Three.md)的两标签轮换方案。输入正整数时长、正有理改写单价。blocks 依次给段长和三条历史的标签。worst_prefix_excess 为该方案对所有停点的最大费用超出 2t/3 的量，属于可实现上界。零长期写率下，有限模时钟和完整时钟的精确长期最坏读率分别见 finite_zero_rate、full_zero_rate。
+
+其他有限系统可直接调用 [General.py](supplements/exchange92/General.py) 的 solve 和 full，输入、返回值和精确条件见[一般定理](supplements/exchange92/General.md)。七群体可继续使用 limit7。
 
 <a id="pricing"></a>
 

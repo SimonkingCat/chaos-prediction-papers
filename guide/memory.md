@@ -19,6 +19,8 @@
 | [28 · 提前知道局部放大最快的变量能省多少位](../28-coupled/paper.pdf) | 四维反馈例预报 1,001 帧恰需 1,336 位。在指定容差下，免费告知该变量初值也不省位。 | [说明](../28-coupled/README.md) · [源码](../28-coupled/paper.tex) · [程序](../28-coupled/check.py) · [记录](../28-coupled/verification.log) |
 | [29 · 一维可见流的两种长期成本](../29-lineflow/paper.pdf) | 固定误差时，所需位数有界或随时长按对数增长。临界误差需检验端点附近的单侧读数。 | [说明](../29-lineflow/README.md) · [源码](../29-lineflow/paper.tex) · [程序](../29-lineflow/check.py) · [记录](../29-lineflow/verification.log) |
 
+[第 92 轮 · 十二项非线性判定、一般系统读写价格与时钟](../supplements/exchange92/README.md) · [复算记录](../supplements/exchange92/replay.log)
+
 [第 91 轮 · 同轨道读写价格、时钟与九位三读门槛](../supplements/pricing/README.md) · [复算记录](../supplements/pricing/replay.log)
 
 [第 90 轮 · 非线性摘要的读取门槛与全程改写预算](../supplements/lifetime/README.md) · [复算记录](../supplements/lifetime/replay.log)
