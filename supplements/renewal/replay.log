@@ -1,0 +1,25 @@
+PASS 500 mask families vs all linear spaces at common and unequal budgets
+PASS 32000 median intersections in dimension four
+PASS 15360 parity switches, 870 balanced signed spectra
+PASS 8008 size-six sets, 7560 with applicable signs, 5/16 obstruction
+PASS 65536 sign pairs, extension at every supported first frequency
+PASS 4096 quadratic systems, 168 obstructions, all require seven directions
+PASS 128 additional systems with 4 to 7 input coordinates
+PASS nonlinear triples, adjacent exclusion and 652 paired projections
+PASS 5460 three-label trajectories and 131624 one-bit label maps
+PASS 1200 triangular price tables versus all fixed calendars
+PASS 512 states x 128 masks, rank <= 14 and Lean tables agree
+PASS 128 fixed closures, 24 force unit write rate, 104 admit four labels
+PASS 128 single-site families, 28 require five labels, 100 require four
+PASS all 104 noncritical masks jointly, five-label policy bound 10
+PASS phase rules, 64 periods x 2 label budgets, all six steady paths
+PASS 12 exact determinants on 152 image states
+PASS uniform lag controller 8 masks, maximum 9452067/1998848 mean 7870918451/2318663680
+PASS uniform lag controller 128 masks, maximum 379038696887/137438953472 mean 147771937965222601/73447033138053120
+PASS Few89, 7 theorem reports including auxiliary lemmas.
+PASS Binary89, 15 theorem reports including auxiliary lemmas.
+PASS Pair89, 14 theorem reports including auxiliary lemmas.
+PASS Renew89, 6 theorem reports including auxiliary lemmas.
+PASS Switch89, 6 theorem reports including auxiliary lemmas.
+PASS Shock89, 18 theorem reports including auxiliary lemmas.
+PASS requested R89 checks

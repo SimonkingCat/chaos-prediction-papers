@@ -1417,6 +1417,79 @@
         "supplements/frontiers/run.py",
         "supplements/frontiers/verify88.py"
       ]
+    },
+    "r89": {
+      "label": "第 89 轮 · 独立原始位的限制与相关冲击下的刷新",
+      "tags": [
+        "信息",
+        "计算",
+        "摘要",
+        "非线性",
+        "仿射",
+        "两位",
+        "三位",
+        "独立原始位",
+        "相关",
+        "刷新",
+        "七群体",
+        "缓存",
+        "时钟",
+        "存储",
+        "冲击",
+        "关停",
+        "期望",
+        "ATC",
+        "算术张量曲线",
+        "ATG",
+        "SAC",
+        "行列式",
+        "形式化"
+      ],
+      "topics": [
+        "memory",
+        "coding",
+        "groups",
+        "observe",
+        "dynamics"
+      ],
+      "path": "supplements/renewal/README.md",
+      "verify": "supplements/renewal/run.py",
+      "log": "supplements/renewal/replay.log",
+      "related": [
+        "supplements/renewal/Few.md",
+        "supplements/renewal/Binary.md",
+        "supplements/renewal/Pair.md",
+        "supplements/renewal/Renew.md",
+        "supplements/renewal/Shock.md",
+        "supplements/renewal/Cycles.md",
+        "supplements/renewal/Formal.md"
+      ],
+      "files": [
+        "supplements/renewal/Binary.md",
+        "supplements/renewal/Binary.py",
+        "supplements/renewal/Binary89.lean",
+        "supplements/renewal/Cycles.md",
+        "supplements/renewal/Cycles.py",
+        "supplements/renewal/Few.md",
+        "supplements/renewal/Few.py",
+        "supplements/renewal/Few89.lean",
+        "supplements/renewal/Formal.md",
+        "supplements/renewal/Pair.md",
+        "supplements/renewal/Pair.py",
+        "supplements/renewal/Pair89.lean",
+        "supplements/renewal/README.md",
+        "supplements/renewal/Renew.md",
+        "supplements/renewal/Renew.py",
+        "supplements/renewal/Renew89.lean",
+        "supplements/renewal/Shock.md",
+        "supplements/renewal/Shock.py",
+        "supplements/renewal/Shock89.lean",
+        "supplements/renewal/Switch89.lean",
+        "supplements/renewal/lean.log",
+        "supplements/renewal/replay.log",
+        "supplements/renewal/run.py",
+        "supplements/renewal/verify89.py"
+      ]
     }
   }
 }

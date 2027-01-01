@@ -1,4 +1,4 @@
-"""论文 17、28、15 及第 82–84、86–88 轮的预测与计算接口。示例和假设见 MODELS.md。"""
+"""论文 17、28、15 及第 82–84、86–89 轮的预测与计算接口。示例和假设见 MODELS.md。"""
 import argparse
 from fractions import Fraction
 import json
@@ -295,6 +295,28 @@ def memory7(period=None, closed=None, at=0):
     return replay(period,closed,at)
 
 
+def few(masks,bits=2,budgets=None):
+    """R89. Exact independent-bit depth and linear recovery for small families."""
+    from supplements.renewal.Few import solve
+    return solve(masks,bits,budgets)
+
+
+def renewal(n=24,write=12):
+    """R89. Prices under parity-dependent renewal, three epochs."""
+    from supplements.renewal.Renew import switch
+    return switch(n,write)
+
+
+def shock7(masks=None,labels=4,period=None):
+    """R89. Mask list: clockless. Omitted masks: unrestricted shocks with given clock."""
+    from supplements.renewal.Shock import clock_rate, report
+    if masks is None:
+        return clock_rate(period,labels)
+    if period is not None:
+        raise ValueError("period applies only to the unrestricted closure menu")
+    return report(masks,labels)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
@@ -358,10 +380,29 @@ def main():
     mem.add_argument("--period",type=int,help="时钟周期，1 为无时钟，省略则为完整时刻")
     mem.add_argument("--closed",help="初始关闭位置，逗号分隔，0 表示全开")
     mem.add_argument("--at",type=int,default=0,help="预测下一步的当前时刻，从 0 开始")
+    small = commands.add_parser("few",help="R89 · 独立原始位及少量奇偶请求")
+    small.add_argument("--masks",required=True,help="请求掩码，逗号分隔")
+    small.add_argument("--bits",type=int,default=2)
+    small.add_argument("--budgets",help="各请求的预算，逗号分隔")
+    renew = commands.add_parser("renewal",help="R89 · 三期条件更新的精确定价")
+    renew.add_argument("--n",type=int,default=24)
+    renew.add_argument("--write",type=int,default=12)
+    shock = commands.add_parser("shock7",help="R89 · 七群体反复冲击的长期改写率")
+    mode = shock.add_mutually_exclusive_group()
+    mode.add_argument("--masks",help="无时钟下的掩码列表，逗号分隔，自动加入 0")
+    mode.add_argument("--period",type=int,help="任意关停下的时钟周期，省略表示完整时刻")
+    shock.add_argument("--labels",type=int,default=4)
     args = vars(parser.parse_args())
     model = args.pop("model")
     try:
-        if model == "gap":
+        if model in ("few","shock7"):
+            for k in ("masks","budgets"):
+                if args.get(k) is not None:
+                    args[k]=[int(x) for x in args[k].split(",")]
+            output=(few if model=="few" else shock7)(**args)
+        elif model == "renewal":
+            output=renewal(**args)
+        elif model == "gap":
             output = gap(**args)
         elif model == "refresh":
             output = refresh(**args)

@@ -4,6 +4,12 @@
 
 [45 篇论文索引](guide/README.md) · [第一册 01–16](Chaos-Papers-v1.pdf) · [第二册 17–45](Chaos-Papers-v2.pdf) · [研究补篇](supplements/README.md)
 
+## 数据改变后，先前的答案还能用多久？
+
+[第 89 轮 · 独立原始位与相关冲击](supplements/renewal/README.md)　两位摘要在两读以内必能线性化。独立坐标还得到小请求族的精确判据。三期反例中，临时决定写入将最优费用从 72 降到 60。七群体加入反复关停后，无钟时有 24 种掩码会迫使任意容量逐期改写。
+
+[独立位判据](supplements/renewal/Few.md) · [信息寿命](supplements/renewal/Renew.md) · [冲击分类](supplements/renewal/Shock.md) · [随机冲击](supplements/renewal/Cycles.md) · [直接计算](MODELS.md#renewal) · [证明范围](supplements/renewal/Formal.md)
+
 ## 信息怎么存，什么时候重写？
 
 [第 88 轮 · 非线性摘要的最小宽度与信息寿命](supplements/frontiers/README.md)　允许相关线性探测时，两位就能严格胜过仿射摘要，一位做不到。只读独立原始坐标时，四位摘要在 48 个输入位上把最坏读数从五次降到四次。原七群体在规定的 29 个初态上，用两位记忆和模 8 时钟即可永久逐步预测，无时钟时最多再改写一次。

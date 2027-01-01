@@ -1,0 +1,84 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+784a839ac604ef8caece51361b49e8d516eb966e802444c140acfe947f27ea14 Few89.lean
+'Few89.factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Few89.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Few89.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Few89.sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Few89.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Few89.third_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Few89.median' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Few89, 7 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+38420e4f4e02904dd0d76a18075186412dc2abbb5c0c45202c895c4522d95f4b Binary89.lean
+'Binary89.peak' depends on axioms: [propext, Quot.sound]
+'Binary89.slice' depends on axioms: [propext, Quot.sound]
+'Binary89.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary89.saturated' depends on axioms: [propext, Quot.sound]
+'Binary89.match_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary89.no_triangle' does not depend on any axioms
+'Binary89.majority' does not depend on any axioms
+'Binary89.ends' does not depend on any axioms
+'Binary89.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary89.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary89.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary89.strict_slice' depends on axioms: [propext, Quot.sound]
+'Binary89.strict_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary89.threshold' depends on axioms: [propext]
+'Binary89.expansion' does not depend on any axioms
+PASS Binary89, 15 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+29e729d224a7da53f7837c13285b7a8a9ea7f4433bcc4738d8f60adb544d2fb4 Pair89.lean
+'Pair89.byPoint' depends on axioms: [Quot.sound]
+'Pair89.zero' does not depend on any axioms
+'Pair89.plus' depends on axioms: [propext, Quot.sound]
+'Pair89.left' depends on axioms: [propext]
+'Pair89.right' depends on axioms: [propext]
+'Pair89.swap' depends on axioms: [propext, Quot.sound]
+'Pair89.selectOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair89.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair89.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair89.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair89.triple' does not depend on any axioms
+'Pair89.regroup' depends on axioms: [propext]
+'Pair89.reduce' depends on axioms: [propext]
+'Pair89.six' depends on axioms: [propext]
+PASS Pair89, 14 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7da2ee01bc32bebc64a58488d9afa7c1a2eefb48d5a7fcdacb9b80dcb256347b Renew89.lean
+'Renew89.local_cost' does not depend on any axioms
+'Renew89.keep_flat' does not depend on any axioms
+'Renew89.worst_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Renew89.adaptive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Renew89.below_calendar' depends on axioms: [propext]
+'Renew89.attains' depends on axioms: [propext]
+PASS Renew89, 6 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+755c35392a1d1f1747d2a5989b671fb9bd3a82688e4c9aaa74f4eed8c1043038 Switch89.lean
+'Switch89.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switch89.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switch89.three_labels' depends on axioms: [propext]
+'Switch89.adaptive_cost' depends on axioms: [propext, Quot.sound]
+'Switch89.fixed_cost' depends on axioms: [propext, Quot.sound]
+'Switch89.strict' depends on axioms: [propext, Quot.sound]
+PASS Switch89, 6 theorem reports including auxiliary lemmas.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0cc19e340bb3f2ee8c639a809cd2150ef2198ebbe1cb68b268b82ae3e1ee3d7b Shock89.lean
+'Shock89.transcription' does not depend on any axioms
+'Shock89.audit' depends on axioms: [propext]
+'Shock89.descent' depends on axioms: [propext, Quot.sound]
+'Shock89.charge' depends on axioms: [propext, Quot.sound]
+'Shock89.bounded' depends on axioms: [propext, Quot.sound]
+'Shock89.critical_count' depends on axioms: [propext]
+'Shock89.cycle' depends on axioms: [propext]
+'Shock89.critical' depends on axioms: [propext]
+'Shock89.separate' depends on axioms: [propext, Quot.sound]
+'Shock89.force' does not depend on any axioms
+'Shock89.link' depends on axioms: [propext]
+'Shock89.chain8' depends on axioms: [propext]
+'Shock89.chain16' depends on axioms: [propext]
+'Shock89.chain32' depends on axioms: [propext]
+'Shock89.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shock89.special' depends on axioms: [propext]
+'Shock89.five_correct' depends on axioms: [propext, Quot.sound]
+'Shock89.five_cost' depends on axioms: [propext, Quot.sound]
+PASS Shock89, 18 theorem reports including auxiliary lemmas.

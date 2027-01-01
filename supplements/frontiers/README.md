@@ -1,6 +1,6 @@
 # 第 88 轮　非线性摘要的最小宽度与信息寿命
 
-**2027 年 1 月 1 日 · P0 研究补篇，待独立审查**　[研究目录](../README.md) · [第 87 轮](../exchange/README.md) · [计算接口](../../MODELS.md#refresh) · [证明范围](Formal.md) · [执行日志](replay.log)
+**2027 年 1 月 1 日 · P0 研究补篇，待独立审查**　[研究目录](../README.md) · [下一轮](../renewal/README.md) · [第 87 轮](../exchange/README.md) · [计算接口](../../MODELS.md#refresh) · [证明范围](Formal.md) · [执行日志](replay.log)
 
 本轮分别回答三个问题。先固定上一轮的在线读取模型，再单独计入一份信息在不同时间的复用和改写费用。
 

@@ -1,4 +1,4 @@
-# 十四个可直接计算的模型
+# 十七个可直接计算的模型
 
 在论文库根目录运行，建议 Python 3.10 或更高版本。只用标准库。命令行输出 JSON，导入函数返回同结构的字典。输入不符合模型条件时，命令行报错并以非零状态退出，函数抛出 `ValueError`。可查询三体干预期限、平均错判概率、最坏预报位数和网络恢复费用。
 
@@ -7,6 +7,27 @@ python3 models.py --help
 python3 models.py recovery --help
 python3 -B -m unittest -v test_models
 ```
+
+<a id="renewal"></a>
+
+## R89 · 独立位与相关冲击
+
+[研究总览](supplements/renewal/README.md) · [小请求族](supplements/renewal/Few.md) · [刷新定价](supplements/renewal/Renew.md) · [时钟分类](supplements/renewal/Shock.md) · [随机改写](supplements/renewal/Cycles.md)
+
+~~~sh
+python3 -B models.py few --masks 7,56,448,511 --bits 2
+python3 -B models.py few --masks 7,56,448,511 --bits 2 --budgets 2,2,2,2
+python3 -B models.py renewal --n 24 --write 12
+python3 -B models.py shock7 --masks 1,4,8 --labels 5
+python3 -B models.py shock7 --masks 5 --labels 5
+python3 -B models.py shock7 --period 2 --labels 5
+~~~
+
+**few(masks,bits=2,budgets=None)**　独立原始位上的奇偶请求用十进制掩码表示，存储上限取 0 至 4 位。省略预算要求请求数至多 bits+2，返回精确最小最坏读数 depth。给出各项预算后只限制不能直接读完的请求数，返回 feasible。可行时 witness 包含存储基 basis，逐请求缓存组合 combine 与补读位置 read_masks。超过定理范围会报错。
+
+**renewal(n=24,write=12)**　三期显示根据首期奇偶性重复第一串或第二串。n 为正整数串长，write 为非负整数写费。one_bit 是最多两标签的最优费用，fixed 与 adaptive 是至少三标签下的固定付费和自适应价格。非线性日志模型另可从 supplements.renewal.Renew 导入 packets。
+
+**shock7(masks=None,labels=4,period=None)**　labels 是标签种类数，至少 4。传入 0 至 127 的掩码列表表示无钟时每期可选其中一种或不冲击。1,4,8 表示可单关 1、3、4 号中的一处，单个 5 表示同时关 1、3 号。rate 为最优长期最坏改写率，minimum_bounded_labels 为全程改写有界所需的最少标签，空值表示不可能。policy_bound 是所给方案的全程改写上界。省略 masks 时允许任意冲击，period 为正整数时钟周期，1 表示无钟，省略表示完整时刻。返回长期最优率的分子与分母。两种调用均预测下一次冲击前的自然显示。另可用 supplements.renewal.Cycles.uniform(masks) 求直接存滞后位、冲击独立等概率时的全程期望。
 
 <a id="refresh"></a>
 

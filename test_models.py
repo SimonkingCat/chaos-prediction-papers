@@ -10,6 +10,39 @@ from models import aligned_exit, coupled_bits, threshold_recovery
 
 
 class ModelsTest(unittest.TestCase):
+    def test_few(self):
+        from models import few
+        self.assertEqual(few([7,56,448,511])["depth"],3)
+        self.assertFalse(few([7,56,448,511],2,[2]*4)["feasible"])
+        self.assertTrue(few([3,5,6,7,15],3,[1]*5)["feasible"])
+        self.assertEqual(few([3,5,6],2)["depth"],0)
+        self.assertEqual(few([1<<500],0)["depth"],1)
+        for a in (([1]*5,2),([0],False),([] ,1),([7],1,[-1])):
+            with self.assertRaises(ValueError):
+                few(*a)
+
+    def test_renewal(self):
+        from models import renewal
+        a=renewal()
+        self.assertEqual((a["one_bit"],a["fixed"],a["adaptive"]),(72,72,60))
+        self.assertEqual(renewal(3,0)["fixed"],6)
+        self.assertIsNone(renewal(2,2)["minimum_labels_for_saving"])
+        with self.assertRaises(ValueError):
+            renewal(0,1)
+
+    def test_shock7(self):
+        from models import shock7
+        self.assertEqual(shock7([5],32)["rate"],1)
+        self.assertEqual(shock7([39])["rate"],0)
+        self.assertEqual(shock7([1,4,8])["minimum_bounded_labels"],5)
+        self.assertEqual(shock7([1,4,8],5)["policy_bound"],10)
+        self.assertEqual(shock7(period=2)["denominator"],1)
+        self.assertEqual(shock7()["denominator"],2)
+        self.assertTrue(shock7(labels=5,period=2)["bounded"])
+        for a in (([128],),([1],3),([5],5,2),(None,4,0)):
+            with self.assertRaises(ValueError):
+                shock7(*a)
+
     def test_exchange(self):
         from models import exchange, reuse
         self.assertEqual([exchange([8,4,2],85,b)["gates"] for b in range(14,19)], [82,74,70,68,67])

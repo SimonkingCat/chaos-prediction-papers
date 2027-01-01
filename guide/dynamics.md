@@ -17,6 +17,8 @@
 | [36 · 热传导叠加混沌读数的三种成本](../36-heat/paper.pdf) | 对扩散时间尺度的指定热环，容差与混沌振幅相等时出现介于两侧的临界增长律。 | [说明](../36-heat/README.md) · [源码](../36-heat/paper.tex) · [程序](../36-heat/check.py) · [记录](../36-heat/verification.log) |
 | [37 · 微弱双向反馈怎样改变预报成本](../37-flux/paper.pdf) | 比较两种守恒耦合。即使温度变化一致很小，指定源项也能使长期每步通信成本严格为正。 | [说明](../37-flux/README.md) · [源码](../37-flux/paper.tex) · [程序](../37-flux/check.py) · [记录](../37-flux/verification.log) |
 
+[第 89 轮 · 独立原始位的限制与相关冲击下的刷新](../supplements/renewal/README.md) · [复算记录](../supplements/renewal/replay.log)
+
 ## 使用边界
 
 误差超标、自然轨道转向和失去恢复能力是不同事件。判断恢复能力还需要可用动作及预算。
