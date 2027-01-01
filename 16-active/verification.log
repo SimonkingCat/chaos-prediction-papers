@@ -1,0 +1,20 @@
+Witness five (5, 30, 18, 3)
+Witness fast (6, 18, 8, 1)
+Witness balanced (6, 18, 2, 2)
+Witness full (7, 18, 0, 0)
+Witness first1 (6, 20, 8, 1)
+Witness first2 (6, 18, 8, 2)
+Witness rescue0 (0, 36, 36, 0)
+Witness rescue1 (1, 26, 24, 0)
+Witness rescue2 (2, 18, 18, 0)
+Infeasible even with disclosure {'reads': 5, 'cap': 29} 9164
+Infeasible even with disclosure {'reads': 5, 'cap': 17, 'regret': True} 9227
+Infeasible even with disclosure {'reads': 5, 'day': 2} 2617
+Infeasible even with disclosure {'reads': 5, 'passive': True} 784
+Infeasible even with disclosure {'reads': 6, 'day': 0} 459
+Infeasible even with disclosure {'reads': 6, 'cap': 7, 'regret': True, 'day': 1} 2410
+Infeasible even with disclosure {'reads': 6, 'cap': 1, 'regret': True} 2710
+Infeasible even with disclosure {'reads': 6, 'passive': True, 'cap': 7, 'regret': True} 631
+Infeasible even with disclosure {'reads': 6, 'passive': True, 'day': 1, 'cap': 19} 678
+Infeasible even with disclosure {'reads': 0, 'cap': 35, 'rescue': True} 421
+Infeasible even with disclosure {'reads': 1, 'cap': 25, 'rescue': True} 8650

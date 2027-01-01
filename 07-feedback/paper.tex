@@ -1,0 +1,300 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{SimonkingCat}
+\date{1 January 2027\\[4pt]\small AI-assisted research manuscript}
+\setlength{\emergencystretch}{2em}
+\title{Two Thresholds for Long-Term Forecasts of a Driven Mean-Field Map}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a scalar hyperbolic tangent recursion driven by an unobserved
+binary sequence. We identify the initial-condition-dependent threshold
+for possible sign reversal. On opposite sides of that threshold, the
+last prediction failure and first possible reversal have matching
+logarithmic delays. With fair independent input we study a stronger
+probabilistic requirement than pointwise accuracy, namely one event of
+accuracy over an entire infinite tail at a predetermined start date.
+For a specified parameter interval we prove a second, unique critical
+amplitude, certify it within $10^{-9}$ and bound the divergence of
+the earliest admissible start date. The proof uses a random separating
+initial condition built by contracting inverse branches.
+\end{abstract}
+
+\section{Two quantifiers over a hidden sequence}
+Let $J>1$, $h\ge0$ and $0<l\le u<1$. For $x_0\in[l,u]$ and an
+unobserved sequence $s_t\in\{-1,1\}$ let
+\[
+ x_{t+1}=f_{s_t}(x_t),\qquad f_\pm(x)=\tanh(Jx\pm h).
+\]
+The map is a stylized mean-field feedback equation. The microscopic state
+may be taken to be the initial scalar and an entire sequence with the
+left shift. We first admit every finite prefix. Later we equip sequences
+with product measure. No observations arrive after time zero. A forecast
+is any deterministic sequence $(q_t)$ fixed before the evolution.
+
+Given absolute tolerance $\varepsilon>0$, let $R$ be the first date from
+which one forecast is accurate for all future times on every path.
+Let $T$ be the first date at which some path is strictly negative.
+Missing dates are infinite. Define
+\[
+ L_t=f_-^t(l),\quad U_t=f_+^t(u),\quad w_t=U_t-L_t .
+\]
+Order preservation bounds every trajectory between these two, and each
+bound is attained by a single path throughout time. Intersecting all
+permitted answer intervals yields $[U_t-\varepsilon,L_t+\varepsilon]$.
+Consequently the optimal worst error is $w_t/2$, attained at the
+midpoint, even if the reachable set has gaps. Thus
+\[
+ R=\inf\{n:\ \forall t\ge n,\ w_t\le2\varepsilon\},\qquad
+ T=\inf\{t:L_t<0\}.
+\]
+
+\begin{lemma}
+If $L_1\ge L_0$, the set of failing dates $w_t>2\varepsilon$ is an
+integer interval, possibly empty or unbounded.
+\end{lemma}
+\begin{proof}
+The lower orbit is nondecreasing. On $x,w\ge0$ the function
+$f_+(x+w)-f_-(x)$ increases in $w$ and is nonincreasing in $x$,
+since $J(x+w)+h\ge|Jx-h|$ and $\operatorname{sech}^2$ decreases in
+absolute argument. Thus $w_{i+1}\le w_i$ implies $w_{i+2}\le w_{i+1}$.
+\end{proof}
+
+\section{The deterministic threshold}
+Write
+\[
+ b(x)=Jx-\operatorname{arctanh}x,\qquad
+ c=\sqrt{1-1/J},\quad h_*=b(c),\quad h_0=b(\min(l,c)).
+\]
+On $[0,1)$, $b$ increases to $c$ and then decreases to $-\infty$.
+The inequality $f_-(x)\ge x$ is equivalent to $b(x)\ge h$.
+If $h\le h_0$, $\min(l,c)$ is a lower barrier. Otherwise
+$f_-(x)-x$ is strictly negative throughout $[0,l]$, with a uniform
+gap by compactness. Hence $T=\infty$ exactly for $h\le h_0$.
+This boundary can precede the disappearance of all positive fixed points.
+
+For $0<l<c$, let $A_0$ be the positive solution of $b(A_0)=-h_0$,
+$\beta_0>c$ the larger root of $b(\beta_0)=h_0$, and
+$\lambda=J(1-l^2)>1$.
+\begin{theorem}\label{delay}
+If $A_0-\beta_0<2\varepsilon<A_0-l$, then as $\delta\downarrow0$,
+\[
+ R(h_0-\delta)=\frac{\log(1/\delta)}{\log\lambda}+O(1),
+ \qquad T(h_0+\delta)=\frac{\log(1/\delta)}{\log\lambda}+O(1).
+\]
+For independent signs with negative probability $p\in(0,1)$,
+the worst probability of ever becoming negative at $h=h_0+\delta$
+is $\Theta(\delta^{-\log p/\log\lambda})$.
+\end{theorem}
+\begin{proof}
+Use $z=L-l$ on the lower-parameter side and $z=l-L$ on the other.
+Until $z$ reaches a fixed small $\rho>0$ the Taylor expansion is
+\[
+ z'=\lambda z+(1-l^2)\delta+O((z+\delta)^2).
+\]
+Setting $y=z+(1-l^2)\delta/(\lambda-1)$ gives $y'=\lambda y+O(y^2)$.
+Up to the first exit $N$, the expansion factor is at least
+$(1+\lambda)/2$, with bounded overshoot. Then $y_N$ is bounded above
+and away from zero and $\sum_{j<N}y_j=O(1)$ by backward summation.
+Taking logarithms yields
+$N\log\lambda=\log(y_N/y_0)+O(1)=\log(1/\delta)+O(1)$.
+
+On the upper-parameter side the remaining drift to zero is uniformly
+negative on $[0,l-\rho]$. Thus $T=N+O(1)$. On the lower side $U_t$
+is eventually arbitrarily close to $A_0$ uniformly for small $\delta$.
+Indeed, at $h_0$ it converges monotonically to this root, the root
+varies continuously, and finite iterates are continuous and cannot
+overshoot the root. Choose $\rho$ small so $N-1$ is a failing date.
+After exit, positive drift is bounded below on the interval from
+$l+\rho$ to slightly above $A_0-2\varepsilon$, still below $\beta_0$.
+In boundedly many steps $L_t$ clears that target and stays above it.
+This proves the first formula.
+
+Coupling the signs across initial conditions shows the maximum reversal
+probability occurs at $l$. At $h_0$ choose $B$ slightly above $l$ with
+$f_-(B)>B$ and $f_+(l-\rho)>B$, shrinking $\rho$ if necessary. These
+strict inequalities persist nearby. A plus among the first $N$ signs
+therefore rules out reversal, whereas $T$ consecutive minuses suffice.
+The bounds $p^T$ and $p^N$ give the claim.
+\end{proof}
+
+\section{A single success event for the entire future}
+Henceforth set
+\[
+ J=1.5,\quad l=0.01,\quad u=0.02,\quad \varepsilon=0.01,\quad
+ 0\le h\le0.006 .
+\]
+With fair independent signs define
+\[
+ N_{99}=\inf\big\{n:\exists(q_t)\ \forall x_0\in[l,u],\
+ \Pr_{x_0}(\forall t\ge n,\ |x_t-q_t|\le0.01)\ge0.99\big\}.
+\]
+This fixes the start date in advance and imposes no prior on $x_0$.
+Put $r=0.015$, $D=[0.84856,0.86856]$ and let $P(h)$ be the
+probability from $l$ of eventually entering $-D$.
+
+The integer certificate detailed below verifies $0.0049<h_0<0.005$,
+and at $h=0.006$ verifies
+\[
+ f_-(\inf D)>\inf D,\quad f_+(\sup D)<\sup D,\quad
+ f_-(r)>r,\quad f_-^{19}(r)>\inf D .
+\]
+These bounds persist at smaller $h$. Thus the outer interval
+$[-\sup D,\sup D]$ and the two bands $\pm D$ are invariant.
+Reaching $r$ or above leads permanently to $D$ within 19 further
+updates, with a symmetric rule below $-r$. For $h<h_0$, the lower
+orbit has strictly positive drift on $[l,r]$, ensuring deterministic
+entry. For $h\ge h_0$ three pluses from zero exceed $r$, verified even
+at $0.0049$. At each undecided state a block of three signs in its
+current direction suffices. The probability of remaining undecided
+after $3m$ steps is at most $(7/8)^m$. At $h=h_0$ the lower barrier
+precludes negative entry, so $P(h_0)=0$.
+
+\begin{lemma}\label{strict}
+$N_{99}<\infty$ if and only if $P(h)<0.01$.
+\end{lemma}
+\begin{proof}
+For strict inequality the geometric tail bound and monotone coupling
+give probability at least $0.99$ for entry into $D$ by a common finite
+date, uniformly in the initial value. Forecast its midpoint thereafter.
+For the reverse direction, all trajectories from $u$ enter $D$.
+Any forecast succeeding on even one such trajectory must fail on
+every eventually negative trajectory from $l$.
+
+Equality $P(h)=0.01$ would leave no room to lose positive-side
+probability. In that case $h>h_0$. Choosing a sign opposite the
+current state keeps the orbit inside $[-l,l]$, since $\tanh h<l$
+and $\tanh(Jl-h)<l$. After any such finite prefix, sufficiently many
+pluses force positive entry, since $f_+(x)-x$ has positive minimum
+on $[-l,r]$. At an arbitrarily late fixed date the prefix just described
+is still central, whereas an all-plus prefix has already reached $D$.
+Both can be extended to positive-entry cylinders with positive probability.
+At that date their separation exceeds $2\varepsilon$, so one cylinder
+must also fail. This excludes equality.
+\end{proof}
+
+\section{A moving random separator}
+\begin{theorem}\label{second}
+There is a unique $h_{99}$ in $(0.005563540,0.005563541)$ with
+$P(h_{99})=0.01$. On the specified parameter interval, finite
+$N_{99}$ is equivalent to $h<h_{99}$.
+\end{theorem}
+\begin{proof}
+For $h_0\le h\le0.006$ the inverse branches
+\[
+ g_{s,h}(v)=(\operatorname{arctanh}v-sh)/J
+\]
+send $[-r,r]$ strictly inside itself, with common Lipschitz bound
+$L=1/[J(1-r^2)]<0.667$. Following the usual contraction construction
+\cite{hutchinson}, let $B_h(w)$ be the limit of
+$g_{w_0,h}\circ\cdots\circ g_{w_{n-1},h}(0)$ on a sign sequence $w$.
+Starting at $B_h(w)$ yields the separators of the shifted sequences
+at every subsequent time. Distances to this path grow by at least
+$1/L$ per step while both paths stay central. By order, a lower start
+must exit negatively and a higher one positively. Thus
+$P(h)=\Pr(B_h>l)$. The geometric undecided bound excludes any atom
+of $B_h$, since a fixed starting value almost surely exits.
+
+Write $\alpha$ for the small positive solution of $b(\alpha)=h$.
+We have $2h<\alpha<r$ by $\operatorname{arctanh}\alpha>\alpha$ and
+$f_-(r)>r$. The two inverse images of $[-\alpha,\alpha]$ meet its
+endpoints and overlap because $\operatorname{arctanh}\alpha>h$.
+Their union is that interval. Every point therefore belongs to
+nested prefix images of length at most $2\alpha L^n$ with mass at
+least $2^{-n}$. This proves full support there.
+
+Continuity in $h$ follows from atomlessness and the uniform bound
+$|B_k-B_h|\le(k-h)/[J(1-L)]<2.01(k-h)$ for $k>h$. Strict increase
+of the tail probability requires a directional estimate. Write
+\[
+ E=h(B_k-B_h)/(k-h)-B_h .
+\]
+A prime denotes the shifted sequence. With $m$ the secant slope of
+$\operatorname{arctanh}$ between $B_k'$ and $B_h'$ (or its derivative
+when equal), the inverse recursion gives
+\[
+ J E=m E'+m B_h'-\operatorname{arctanh}B_h'.
+\]
+Both $m$ and the continuously extended ratio
+$\operatorname{arctanh}(v)/v$ lie between 1 and $1/(1-r^2)$.
+Taking a supremum over sequences yields
+\[
+ |E|\le\frac{r^3}{J(1-r^2)(1-L)}<0.000007.
+\]
+Consequently $B_k-B_h>k-h$ whenever $B_h\ge0.009$.
+All separators above $l$ stay above it, and a positive-mass interval
+just below $l$ crosses it. Hence $P$ is strictly increasing.
+
+Finally the finite certificate proves
+\[
+ P(0.005563540)\le\frac{175921850321}{2^{44}}
+ <0.01<\frac{175922217123}{2^{44}}\le P(0.005563541).
+\]
+Continuity, strict increase and Lemma~\ref{strict} finish the proof.
+\end{proof}
+
+\begin{theorem}
+As $h\uparrow h_{99}$,
+\[
+ N_{99}(h)=\Theta\!\left(\log\frac1{0.01-P(h)}\right)
+          =\Theta\!\left(\log\frac1{h_{99}-h}\right).
+\]
+\end{theorem}
+\begin{proof}
+Let $\eta=0.01-P(h)$. Choosing $m$ with $(7/8)^m\le\eta$ gives the
+upper bound $3m+19$. For $h\ge0.0055$, 21 pluses from $-l$ give
+entry into $D$, as verified at the left endpoint. Set
+$n=\max(N_{99},21)$. The two conflicting positive-entry cylinders
+in Lemma~\ref{strict} can be taken to have probabilities $2^{-21}$
+and $2^{-n-21}$. Thus $\eta\ge2^{-n-21}$, giving the lower bound.
+
+Let $\Delta=h_{99}-h$ and use a star for the critical separator and
+support endpoint. For sufficiently small $\Delta$, the displacement
+bounds and atomlessness give
+\[
+ \Pr(l<B_*<l+\Delta)\le\eta\le\Pr(l<B_*\le l+2.01\Delta).
+\]
+Indeed $B_h\ge l$ implies $B_*\ge l+\Delta$ and a crossing moves by
+at most $2.01\Delta$. Cover the midpoint of the left interval by a
+prefix image with the least $n$ such that $2\alpha_* L^n<\Delta/2$.
+Its mass is at least $2^{-n}$, a lower bound by a positive power of
+$\Delta$ times a constant. On the right event, under the critical
+dynamics, paths from $l$ and $B_*$ differ by at most $2.01\Delta J^j$
+at time $j$. Until this reaches $r-\alpha_*$ the former is undecided.
+The geometric bound with the largest such strict time gives an upper
+bound by a constant times another positive power of $\Delta$.
+Taking logarithms proves the assertion without requiring a density.
+\end{proof}
+
+\section{Integer certificate and scope}
+The companion \texttt{check.py} uses scale $S=10^{24}$ and encloses
+$\tanh(v/2)$ via the monotone fraction $(e^v-1)/(e^v+1)$ and oddness.
+For $0\le v\le0.06$ it rounds the degree-15 exponential polynomial
+down in Horner form. Accumulated floor error is bounded by
+$\sum_{i\ge0}v^i/i!<2$ grid units, and the omitted tail is at most
+$2v^{16}/16!<1/S$. Adding three grid units suffices. For $v\le3$
+degree 48 and 32 units suffice by $e^3<27$ and $2\cdot3^{49}/49!<1/S$.
+The script checks the finite inequalities above and branches on every
+undecided prefix to depth 44. Once a band is forced, descendants count
+with full multiplicity. Charging all remaining prefixes to either side
+bounds the infinite-time probability. The calculation uses no sampling.
+
+The sign-change probability in Theorem~\ref{delay} concerns ever
+crossing zero. The second threshold concerns permanent entry into a
+negative band. The two events need not coincide. The latter threshold
+is conditional on the stated model, tolerance, sign law and information
+pattern. The order estimate supplies no universal leading coefficient.
+
+\begin{thebibliography}{9}
+\bibitem{hutchinson} J. E. Hutchinson. Fractals and self-similarity.
+\emph{Indiana University Mathematics Journal} 30 (1981), 713--747.
+\end{thebibliography}
+\end{document}

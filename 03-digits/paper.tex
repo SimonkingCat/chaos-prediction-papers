@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{Exceptional Noise Widths in Quantized Exit Prediction\\[4pt]\large A signed base-four recursion for the gain from grid refinement}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a uniform noise law and refine a randomly translated grid for a two-exit map. When the two translated Cantor sets defining the decision boundary intersect, the excess Bayes risk can vanish, have quadratic order, acquire a logarithmic correction, or follow a noninteger power. We classify rational widths in this exceptional set by signed base-four digits. The same classification covers the improvement from one bisection. An irrational width shows that the log-log exponent need not exist. All averages refer to a grid origin known to the decision maker.
+\end{abstract}
+
+\section{One observation at two resolutions}
+Let $X$ be uniform on $[0,1)$. Examine base-four digits until seeing 0 (exit A) or 3 (exit B), skipping 1 and 2. The mass surviving $n$ tests is $2^{-n}$. The observed value is $Y=X+U$ with independent $U$ uniform on $[-\sigma,\sigma]$. Let the receiver see the cell containing $Y$ in the grid with boundaries $h(\mathbb Z+\theta)$, where $\theta$ is independent uniform on $[0,1)$ and revealed. Write $E(h)$ for the optimal error probability averaged over $\theta$, less the optimal error with full $Y$. Bisect every cell without moving its endpoints. Since $2\theta\bmod1$ is uniform, the average improvement is
+\[
+                    B(h)=E(h)-E(h/2)\ge0 .
+\]
+A decision in a coarse cell may always be reused on both children.
+
+This study concerns fixed, exceptional noise widths. In particular the phase average does not assert that every fixed alignment benefits from a refinement. The question is distinct from the dependence on noise amplitude of final-state uncertainty \cite{go}. We develop the digit argument of the project notes \cite{project}.
+
+Let $K$ consist of numbers with a base-four expansion using only 0 and 3. We assume throughout that $d=6\sigma>0$ belongs to $K-K$. Such $d$ have a unique signed representation
+\[
+ d=\sum_{j\ge1}3e_j4^{-j},\qquad e_j\in\{-1,0,1\}.
+\]
+Indeed any digit difference is attainable independently. Given $d_0=d$, the disjoint intervals $[-1,-1/2]$, $[-1/4,1/4]$, $[1/2,1]$ determine $e_j=-1,0,1$ respectively from $d_{j-1}$. Then $d_j=4d_{j-1}-3e_j$. The set has measure zero by its covers of total length $2(3/4)^j$.
+
+\begin{theorem}\label{main}
+Write $Z_j$ for the number of zero digits through index $j$, with $Z_0=0$. Put
+\[
+ m_j=\mathbf 1_{\{e_j=0,\ d_j\ne0\}}+2\mathbf 1_{\{e_jd_j<0\}} .
+\]
+For every rational $d$ under consideration exactly one of the following cases applies.
+\begin{enumerate}
+\item If $d_n=0$ for some $n$, put $N_*=\sum_{j=1}^n 2^{Z_{j-1}}m_j$. Eventually $E(h)=N_*h^2/(24\sigma)$ and $B(h)=3E(h)/4$. The coefficient vanishes precisely for $d=1-4^{-k}$ with integer $k\ge1$.
+\item If a remainder reaches $1$ or $-1$, both quantities are $\Theta(h^2)$.
+\item If the eventual cycle has length $p$ with $0<z<p$ zero digits, then
+\[
+             E(h),\ B(h)=\Theta\big(h^{2-z/(2p)}\big)
+\]
+where the order applies separately to each quantity.
+\item If the cycle has no zeros and uses both signs, let $f$ count its cyclic sign changes, including the seam, and $b$ the number of preceding zeros. Then
+\[
+ E(h)=C h^2\log_4(1/h)+O(h^2),\qquad
+ B(h)=\tfrac34 C h^2\log_4(1/h)+O(h^2),\qquad
+ C=\frac{2^b\,2f}{24\sigma p}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{The signed density and an isolated crossing}
+Let $F$ be the primitive from $-\infty$ of the signed exit function, equal to $+1$ on A, $-1$ on B, and zero elsewhere. With $C_0=(K+1)/3$,
+\[
+ F(t)=(1/3-\operatorname{dist}(t,C_0))_+ .
+\]
+Indeed reflection gives total signed mass zero. The formula agrees on the outer quarters with $t$ and $1-t$, and vanishes outside $[0,1]$. On quarter $i=1,2$ the nearest point can be chosen from $(i+C_0)/4$, as the two copies have their separating midpoint at $1/2$. Both expressions there satisfy $F(t)=(1+F(4t-i))/4$, so their bounded difference vanishes by contraction.
+
+Set $x=3(y+\sigma)-1$, $w=3h$, $A(x)=\operatorname{dist}(x,K)$ and $T(t)=\min(1,t)$. The A minus B joint density is
+\[
+ \frac{F(y+\sigma)-F(y-\sigma)}{2\sigma}
+ =\frac{T(A(x-d))-T(A(x))}{6\sigma}.
+\]
+The excess loss of a cell is the smaller integral of the positive and negative parts of this signed density. This follows by comparing the best constant decision with the pointwise sign decision.
+
+Let $G_u(v)$ be the average sum of these smaller areas in $x$ coordinates for the unclipped difference $q_u(x)=A(x-u)-A(x)$ on grids of width $v$. Translation and exchanging signs give $G_{-u}=G_u$. For $0<d\le1$ and $w\le1/8$,
+\[
+ E(h)=G_d(w)/(18\sigma)=\frac{h^2}{2\sigma}T_d(w),
+ \qquad T_u(v)=G_u(v)/v^2.
+\]
+Both distances are at most one on $[0,1+d]$. Outside this hull the sign is constant on each side and clipping cannot reverse it. A cell meeting a hull endpoint is of one sign when $d>2w$ by the endpoint magnitude and the Lipschitz bound 2. Otherwise both distances there are at most $3w$, so clipping does nothing.
+
+If the magnitude on either side of a switch is $\min(2t,a)$ and $\min(2t,c)$ at distance $t$ from the switch, define
+\[
+ J_a(l)=l^2-(l-a/2)_+^2,\quad J_\infty(l)=l^2,\quad
+ W(v;a,c)=\frac1v\int_0^v \min\{J_a(l),J_c(v-l)\}\,dl .
+\]
+This is its mean loss since the distance to the left grid line is uniform. For $r=\min(1,a/v)$,
+\begin{equation}\label{W}
+ \frac{1-(1-r)^3}{12}
+ =\frac{W(v;a,a)}{v^2}\le\frac{W(v;a,\infty)}{v^2}
+ \le\min(1/12,r/2).
+\end{equation}
+The equality follows by integrating the left side of the switch up to $v/2$ and doubling. Removing both caps or integrating only the capped side gives the upper bounds. Convexity of $J_a$ and $J_a(0)=0$ give $W(v/2;a,c)\le W(v;a,c)/2$ by rescaling the integral.
+
+\section{One digit of the recursion}
+\begin{lemma}
+Let $u=|d_{j-1}|$, $a=|d_j|/4$ and $v\le1/32$. Then
+\[
+ G_u(v)=\frac{1+\mathbf 1_{\{e_j=0\}}}{16}G_{|d_j|}(4v)
+ +\begin{cases}
+ W(v;a,a)&m_j=1,\\
+ 2W(v;a,\infty)&m_j=2,\\
+ 0&m_j=0 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Color $K$ and $K+u$ differently. For $u\le1/4$ there are two mixed hulls $[0,1/4+u]$ and $[3/4,1+u]$. Each carries a copy at scale $1/4$. For $u>0$ the intervening gap has opposite colors at its ends. The other color at either end lies $u$ farther back. Hence near the midpoint the difference has magnitude $\min(2t,u)$ on either side. For $u=0$ the difference vanishes.
+
+For $1/2\le u\le1$ the outer hulls $[0,1/4]$ and $[3/4+u,1+u]$ are pure. The middle copy is the convex hull of $[3/4,1]$ and $[u,u+1/4]$. For $u<3/4$ both intervening gaps have a switch. The setback on the middle side is $3/4-u$ and the outer side has only one color, giving the capped and uncapped slopes. For $u\ge3/4$ each gap ends in the same color or at a shared point, with no strict switch.
+
+Distinct hulls are separated by at least $1/4$. Inside a mixed hull either internal color is within $1/4$, so other hulls cannot improve its distance. In a pure hull its own color is within $1/16$. A cell crossing a mixed endpoint cannot switch when $a>2v$ by the endpoint magnitude $a$. Otherwise the two internal distances are at most $3v<1/4-v$ on that cell. At pure endpoints the same color remains closest throughout a crossing cell. Thus every remaining lossy cell is within $v$ of a gap midpoint. Scaling both length and distance gives the factor $1/16$. Reflections, translations and scaling preserve uniform phase in each copy. Independence of the copy phases is unnecessary.
+\end{proof}
+
+\section{Finite scales and the rational classification}
+Apply the lemma until the first zero remainder or until $v_n=4^nw>1/32$, starting with $w\le1/32$. Put
+\[
+ M=\sum_{j=1}^n 2^{Z_{j-1}}m_j\min\{1,|d_j|/(4^jw)\}.
+\]
+Dividing by the squared local width cancels the factor $1/16$. A crossing contributes at least $r/12$ in normalized units by \eqref{W}, and at least half that much is saved by bisection. The residual copies have nonnegative savings. We obtain
+\begin{equation}\label{finite}
+ \frac M{24}\le\frac{2\sigma B(h)}{h^2}
+ \le\frac{2\sigma E(h)}{h^2}
+ \le \frac M2+2^{Z_n}\frac{1+|d_n|+2v_n}{v_n}
+                    \min(1,|d_n|/v_n).
+\end{equation}
+Indeed each residual lossy cell meets the hull of length $1+|d_n|$. Its loss is bounded by $v_n |d_n|$ by translation and by $v_n^2$ by integrating the Lipschitz bound from a zero. At most two additional cells are needed at the endpoints.
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Rational remainders have bounded denominators and lie in $[-1,1]$, so eventually repeat. A constant nonzero digit tail gives contact at $\pm1$. A zero tail gives the first case. Each earlier positive cap eventually exceeds its local width, giving exactly $1/12$ per switch. A zero before any nonzero digit contributes, as does any change between consecutive nonzero signs. Hence no contribution occurs exactly for a string of positive digits followed by zeros.
+
+For contact it suffices to treat $d=1$. The sets touch at 1 and have opposite winning colors on its sides. At distance $0<t\le1$ from 1 the magnitude lies between $t/4$ and $t$. On the left choose $4^{-k}\in(t/4,t]$ and use $1-4^{-k}\in K$. Reflection handles the right. The only lossy cell crosses the contact. With probability $1/8$ its midpoint is within $w/16$ of 1. Then coarse loss is at least $(7w/16)^2/8$ while fine loss is at most $(w/16)^2/2$. This gives a positive quadratic lower bound for $B$ and the upper bound for $E$ is immediate. A finite prefix retains both bounds.
+
+In a nonterminating periodic tail away from contact the positive remainder magnitudes have a positive minimum. All but a bounded number of final levels have uncapped contributions $m_j/12$. Also $n=\log_4(1/h)+O(1)$. With $z>0$ each cycle multiplies the copy count by $2^z$ and contributes at least once. Summing the geometric series in \eqref{finite} gives order $h^2 2^{zn/p}$ for both quantities. With no zeros, the sign of $d_j$ is that of the next digit. Each cycle therefore contributes $2^b\,2f/12$ to $T_d$, and the residual is bounded. Subtracting the half-width expansion gives the stated gain.
+\end{proof}
+
+For instance $\sigma=1/8$ gives eventual zero, $1/32$ gives $E(h)=4h^2/3$ eventually, and $1/10$ gives the logarithmic coefficient $5/6$. Widths $1/30$ and $1/126$ have powers $7/4$ and $5/3$, respectively. The power estimates do not imply a convergent normalized coefficient.
+
+\section{When a single exponent fails}
+\begin{proposition}
+Let $k_1=2$, $k_{i+1}=k_i^3$, $d=\sum_i 3\cdot4^{-k_i}$ and $\sigma=d/6$. For $L=E$ and for $L=B$,
+\[
+ \liminf_{h\downarrow0}\frac{\log L(h)}{\log h}=\frac32,\qquad
+ \limsup_{h\downarrow0}\frac{\log L(h)}{\log h}=2 .
+\]
+\end{proposition}
+\begin{proof}
+The first zero digit yields a permanent positive quadratic lower bound. For $k=n-Z_n$ the zero digits have total weight at most $2^{Z_n}-1$ and the other digits contribute at most $2k\,2^{Z_n}$. Since $v_n\in(1/32,1/8]$, \eqref{finite} gives $E(h)/h^{3/2}=O_\sigma((1+k)2^{-k})$, which tends to zero. These bound the possible exponents.
+
+Choose $3h=4^{-n}/16$. At $n=k_i$ the preceding zero has a following positive digit and contributes at least $2^{n-i-1}$ to $M$. This gives the lower endpoint. At $n=k_i^2$ the terms through $k_i$ contribute at most $2^{k_i}$, since all nonzero digits have positive sign. Each later zero through $n$ has cap ratio at most $64\cdot4^{n-k_{i+1}}$ by summing the remaining geometric tail. Their total contribution and the residual are $O(2^n4^{n-k_{i+1}})$. The upper bound in \eqref{finite} is therefore at most $2^{o(n)}$, giving the upper endpoint.
+\end{proof}
+
+\paragraph{Reproduction.}
+Run \texttt{python3 -B check.py}. It checks the classifications and compares 112 fixed-phase one-step gain identities with direct cell integration. The primitive of $T(A(x))$ has integral $I=1/16+I/8=1/14$ on $[0,1]$ from the central gap and two copies. The checker integrates partial intervals by reflection and scaling and solves repeated rational arguments as affine equations. These finite tests supplement the proof of the asymptotic claims.
+\begin{thebibliography}{9}
+\bibitem{go} C. Grebogi, S. W. McDonald, E. Ott and J. A. Yorke. Final state sensitivity. \emph{Physics Letters A} 99 (1983), 415--418.
+\bibitem{project} SimonkingCat. \emph{Fixed-noise digit classification}, project notes and exact checks, December 2026.
+\end{thebibliography}
+\end{document}

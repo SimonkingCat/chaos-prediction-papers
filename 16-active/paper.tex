@@ -1,0 +1,257 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{SimonkingCat}
+\date{1 January 2027\\[4pt]\small AI-assisted research manuscript}
+\setlength{\emergencystretch}{2em}
+\title{Forecasting While Intervening in a Delayed Threshold Network\\[3pt]
+\large Exact tradeoffs among probes, report time and recovery cost}
+\begin{document}
+\maketitle
+\begin{abstract}
+An operator must infer what would have happened without control while steering a
+partially observed system to safety. We give a finite verification method that preserves
+the original report through interventions. In a specified delayed seven-site system
+with 29 possible shocks, five adaptive bit probes suffice if protection can precede
+the report. They never suffice under a report-first rule. A sixth probe lowers the
+optimal worst cost from 30 to 18, yet seven are necessary to match fully informed
+cost in every scenario. If recovery alone matters, two probes achieve 18.
+Each upper bound is given by an executable tree. The lower bounds use a separate
+search which can disclose the current state for free once the report is known.
+\end{abstract}
+
+\section{A counterfactual output constraint}
+Sequential experiments distinguish machine states using input and output histories
+\cite{moore}. Partially observed control propagates information states
+\cite{smallwood}. Here the output describes a trajectory that may never occur,
+and nature chooses one fixed initial condition adversarially. There is no
+probability law. A control can save a trajectory while destroying evidence
+about its initial condition. Thus neither distinguishability alone nor
+full-information reachability settles the problem.
+
+Let $X$ be finite, with free update $F$, a finite set of deterministic paid
+updates $F_a$ with positive integer costs $c_a$, and an absorbing goal $g$.
+Write $V(x)$ for minimum cost to reach $g$ including any waits, with
+$V=\infty$ on unreachable states. Reverse shortest paths compute $V$.
+On a known set $I$ of possible initial states with finite $V$, define
+\[
+ Q(s)=(\text{eventual free output with phase},\
+ \inf\{t\ge0:V(F^t s)=\infty\},\ V(s)).
+\]
+An empty infimum is infinite. A strategy can read one binary function of the
+current state per probe from a prescribed menu. Probes consume no time. A wait
+or paid update advances time by one. On each scenario the operator must
+report $Q(s)$ by day $d$ and eventually attain $g$. More probes may follow a
+report within the same overall allowance $r$. A report-first strategy may
+only wait and read until it reports. Strategies are deterministic. For total
+payment $p_s$ the two objectives are
+\[
+ B=\max_{s\in I}p_s,\qquad G=\max_{s\in I}(p_s-V(s)).
+\]
+We optimize each separately and exhibit simultaneous witnesses.
+
+\section{A finite decision procedure}
+Retain an ordered list $H$ with one triple $(x,t,b)$ per compatible initial
+scenario. Here $x$ is current state, $t$ its original report, and $b$ the
+remaining cap. For candidate bounds $B,G$ initialize the triples as
+$(s,Q(s),\min(B,V(s)+G))$. An unused cap is infinite. A probe filters this
+list. A paid action maps $(x,t,b)$ to $(F_a x,t,b-c_a)$. Waiting changes
+only $x$. The label never follows the changed trajectory.
+
+\begin{lemma}\label{prune}
+A feasible pre-report node has $V(x)\le b$ and $V(x)<\infty$ on every
+triple. At most $2^r$ distinct labels remain for $r$ remaining probes.
+Equal current states cannot bear distinct labels.
+\end{lemma}
+\begin{proof}
+Even a clairvoyant continuation must pay $V(x)$. Only probes branch, hence
+a tree of probe depth $r$ has at most $2^r$ leaves after identical-action
+chains are contracted. Two identical states at the same history evolve
+identically under all future choices and give identical readings.
+\end{proof}
+
+\begin{theorem}\label{search}
+After the tests of Lemma~\ref{prune}, accept a unique-label node immediately.
+Otherwise try each nonconstant probe, requiring both children to pass with
+one less probe. Also try every permitted update, decrementing finite remaining
+time, unless the time is zero. One successful choice suffices. This procedure
+decides feasibility with free state disclosure at the first unique-label node.
+Its rejection proves infeasibility in the original problem. The search
+terminates with bounded probes whenever costs are capped, a finite deadline
+is imposed, or payment before disclosure is forbidden.
+\end{theorem}
+\begin{proof}
+Disclosure makes the per-scenario continuation test sufficient because each
+scenario can now follow a shortest path. Identical revealed states can use
+the same shortest path. Before disclosure a nontrivial first step has
+exactly the alternatives stated. A constant query can be deleted, since
+its answer is already known. A feasible original strategy can replace its
+suffix at disclosure by a cheapest fully informed plan. Rejection is therefore
+conclusive even if the operator would otherwise keep reading after reporting.
+
+With a finite deadline there are at most $d$ updates before disclosure.
+Without one, a finite cap bounds paid steps by the initial maximum cap,
+or there are no paid steps. Between probes and paid updates the list evolves
+deterministically. Enumerate all distinct waiting prefixes up to the first
+repeated list. A repeat can be deleted by prescribing the later suffix at
+the earlier copy. This gives a finite search with exactly the same feasible
+roots. The argument applies to relative upper deadlines, where earlier
+completion is permitted.
+\end{proof}
+
+For recovery alone use a single dummy label, remove disclosure and accept only
+if all states are $g$. The same recursion with a cost cap is now exact.
+Absorption allows different trajectories to finish on different dates.
+In particular we do not prune a repeated list on the assumption that one can
+move an exogenously scheduled revelation to an earlier date. Waiting may
+matter under such a rule.
+
+\section{A reproducible delayed system}
+There are seven physical bits and two memory bits, in that order.
+The simultaneous update is $F_i(x)=\mathbf1\{(Ax)_i\ge\theta_i\}$, with
+\[
+ A=\begin{pmatrix}
+1&0&0&0&0&2&2&3&0\\
+0&3&0&3&0&1&1&0&3\\
+1&1&0&3&0&0&0&3&0\\
+1&1&0&0&0&0&2&0&3\\
+0&2&0&3&0&1&0&1&0\\
+1&0&0&0&0&3&0&1&0\\
+2&1&0&0&0&0&1&3&3\\
+0&0&1&0&0&0&0&0&0\\
+0&0&0&0&1&0&0&0&0
+\end{pmatrix},\quad
+ \theta=(6,6,7,6,6,4,4,1,1)^\top .
+\]
+The memories copy sites 3 and 5. Action $j$ sets physical output $j$ to one
+after the update and costs $(3,5,8,2,6,4,1)_j$. Action 0 waits.
+A probe reads a chosen physical bit. Initially both memories are one
+and at most two physical sites are zero. There are
+$1+7+\binom72=29$ scenarios. The goal has all nine bits one.
+
+The verifier represents site $j$ by bit $2^{j-1}$ and checks
+$F^{1026}x=F^{1024}x$ for every one of the 512 states. The output in $Q$
+is the pair of physical masks at dates 1024 and 1025, fixing the parity
+of a cycle. Scanning the first 1024 visited states suffices for the loss
+date since a free orbit repeats within 512 steps. Direct evaluation gives
+21 distinct reports and $\max_{s\in I}V(s)=18$, attained with sites 3 and 4 off.
+
+\begin{theorem}[Finite calculation]\label{joint}
+The optimal values for the stated instance are as follows. The final column
+names a witness in the accompanying verifier.
+\begin{center}
+\begin{tabular}{rrcrrl}
+\toprule
+Probes & Deadline & Payment before report & $B$ & $G$ & Tree\\
+\midrule
+5&3&allowed&30&18&\texttt{five}\\
+6&1&allowed&18&8&\texttt{fast}\\
+6&2&allowed&18&2&\texttt{balanced}\\
+7&0&allowed&18&0&\texttt{full}\\
+6&1&forbidden&20&8&\texttt{first1}\\
+6&2&forbidden&18&8&\texttt{first2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Five probes cannot meet deadline 2 or any report-first requirement.
+Six cannot meet deadline 0. Without the report requirement the optimal
+worst costs for zero, one and two probes are respectively 36, 26 and 18.
+\end{theorem}
+\begin{proof}
+The accompanying \texttt{check.py} contains the full witness trees and
+implements the finite proof. Each tree node consists of a common action
+prefix followed by a query with two successors or a terminal record with
+a common finishing word. For each initial state the verifier simulates
+the updates, using only bits requested by the tree for branching. At
+a terminal node it checks that all scenarios following the same response
+string carry the same original $Q$. This defines the report without relying
+on any stored class number. It verifies the final nine bits after the
+finishing word and takes maxima of probe depth, report date, payment and
+excess over $V$. This proves all upper bounds.
+
+For independent lower bounds, the following are the rejected instances of
+Theorem~\ref{search}. A dash denotes no bound. The last column counts
+memoized calls excluding intermediate pure waits.
+\begin{center}
+\begin{tabular}{rcrrrr}
+\toprule
+Probes & Report first & Deadline & $B$ & $G$ & Calls\\
+\midrule
+5&no&--&29&--&9164\\
+5&no&--&--&17&9227\\
+5&no&2&--&--&2617\\
+5&yes&--&--&--&784\\
+6&no&0&--&--&459\\
+6&no&1&--&7&2410\\
+6&no&--&--&1&2710\\
+6&yes&--&--&7&631\\
+6&yes&1&19&--&678\\
+\bottomrule
+\end{tabular}
+\end{center}
+For recovery only, the exact recursion rejects caps 35 and 25 with zero
+and one probe, respectively, in 421 and 8650 memoized calls. These are
+unlimited-time searches without future disclosure. Integrality, the
+clairvoyant bound 18 and nonnegativity of regret supply all remaining
+lower bounds. Four probes cannot produce 21 reports.
+\end{proof}
+
+\section{How information is used}
+In the balanced tree, the initial probes $6,2,5,7$ with responses
+$1,0,1,1$ leave the off-sets $\{2\},\{1,2\},\{2,3\},\{2,4\}$.
+Protect site 4 immediately. If bit 3 is one the next day, wait and
+read bit 1 on day 2. A one indicates $\{2\}$ and calls for another
+protection of 4. A zero indicates $\{2,3\}$ and calls for $0,3,0,4$.
+Their total payments are 4 and 12. This branch uses control before the
+original answer is available.
+
+For recovery alone a two-probe witness reads site 3 and then site 4 if
+the first bit is zero, or site 5 otherwise. Both readings occur at time zero.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Responses & Action word\\
+\midrule
+00 & $3,3,4$\\
+01 & $6,4,4,4,0,3,0$\\
+10 & $4,4,4,0,3,6$\\
+11 & $4,6,4,0,3,0,4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every word costs 18. The operator needs access to three possible sites to
+implement these two queries. Installed hardware and query counts are
+different resources.
+
+\begin{corollary}
+Without a deadline, if each reserved probe costs $p\ge0$, optimal combined
+worst payment for reporting and recovery is $\min(30+5p,18+6p)$.
+\end{corollary}
+\begin{proof}
+The five-probe cost lower bound holds without a deadline. Six probes
+attain the clairvoyant lower bound. Larger reservations cannot improve
+the objective. The two prices coincide at $p=12$.
+\end{proof}
+
+The calculation assumes exact readings, fixed initial uncertainty, and
+no subsequent shocks. Charging per actual query could change the optimum
+because the costliest branch need not use the most probes. The finite
+search gives no polynomial complexity guarantee. Its purpose is to separate
+the value of recovering the system from that of correctly reporting
+its unobserved natural fate.
+
+\begin{thebibliography}{9}
+\bibitem{moore} E. F. Moore. Gedanken-experiments on sequential machines.
+In \emph{Automata Studies}, Princeton University Press, 1956, pp. 129--153.
+\bibitem{smallwood} R. D. Smallwood and E. J. Sondik. The optimal control of
+partially observable Markov processes over a finite horizon.
+\emph{Operations Research} 21 (1973), 1071--1088.
+\end{thebibliography}
+\end{document}

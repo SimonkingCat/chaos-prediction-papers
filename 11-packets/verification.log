@@ -1,0 +1,47 @@
+6 vs 7 | unmatched pairs 243 342 573 894 1377 1998 3084 4614 6510 9180 12633 16983 23058 30174 39297 45897 27435 20037 0
+prefix counts 1 3 6 15 33 69 126 243 450 786 1269 2025 3087 1510 805 474 281 185 117 79 51 36 22 17 13
+2100000222222 | first offsets -6 -5 -4 -3 3 3 2 3 | gone by 8
+2100220222222 | first offsets -6 -2 -2 -3 -2 3 2 3 | gone by 8
+2102002200022 | first offsets -10 -9 -3 -2 -3 -3 -4 -3 | gone by 8
+2102012222222 | first offsets -5 -6 -6 -7 -6 3 2 3 | gone by 8
+2110000222222 | first offsets -6 -5 -4 0 3 3 2 3 | gone by 8
+2110222222222 | first offsets -3 -3 -4 -3 -2 3 2 3 | gone by 8
+2111211022222 | first offsets -7 -7 -8 -7 -1 0 2 3 | gone by 8
+2111222222022 | first offsets -10 -4 -3 -4 -4 -5 -4 3 | gone by 8
+2121202222222 | first offsets -5 -4 -5 -5 -6 -5 | gone by 6
+2121222212222 | first offsets -8 -9 -8 -2 -1 -2 -1 | gone by 7
+2122000222222 | first offsets -6 -5 -1 -1 -2 2 | gone by 6
+2122122222222 | first offsets -4 -5 -4 -3 -2 -1 -2 | gone by 7
+2222222222222 | first offsets 1 2 2 1 1 0 | gone by 6
+width states on_0_delay on_0_loops on_2_delay on_2_loops equal_to_previous
+1 3 1 2 2 1 0
+2 9 2 2 2 1 0
+3 24 8 2 5 1 0
+4 55 9 2 11 2 0
+5 113 18 2 9 2 0
+6 243 20 3 10 2 0
+7 483 21 4 12 2 0
+8 886 23 5 15 2 0
+9 1550 27 5 16 3 0
+10 2300 26 5 20 3 0
+11 3287 27 7 19 3 0
+12 4821 31 9 21 4 0
+13 6620 31 10 21 4 0
+14 8063 32 11 25 5 0
+15 10250 38 13 26 6 0
+16 12856 37 15 28 6 0
+17 16156 41 12 31 6 0
+18 22755 41 14 34 8 0
+19 15247 42 11 38 5 0
+20 9421 38 11 27 5 0
+21 9772 39 11 28 6 0
+22 10961 40 10 30 5 0
+23 8757 41 9 31 4 0
+24 6877 34 8 24 3 0
+25 5759 34 8 24 3 0
+26 5759 34 8 24 3 1
+width 15 | gap 6 | passes 133 | maximum 11
+words 14348907 | shrink words 2187 | verified edges 23919219
+PASS
+one-sided delay at most 42
+All three finite certificates passed.

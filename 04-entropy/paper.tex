@@ -1,0 +1,318 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{SimonkingCat}
+\date{1 January 2027\\[4pt]\small AI-assisted research manuscript}
+\setlength{\emergencystretch}{2em}
+\title{Estimating the Gain from a Finer Observation\\[3pt]
+\large Sharp precision rates for three spectral entropy readings}
+\begin{document}
+\maketitle
+\begin{abstract}
+A binary outcome is predicted from a noisy measurement. How much does
+classification accuracy improve if every observation cell is bisected?
+We recover this gain from three entropies of square-root probability
+matrices. When all readings retain $B$ binary fractional digits, unrestricted
+tables have minimax error of order $2^{-B/2}$. For a class of balanced
+two-exit rules with uniform additive noise, the worst error across known
+instruments with unknown grid origin is of order $2^{-B/2}/\sqrt B$.
+The upper bound allows arbitrarily many cells. For the lower bound we
+construct genuinely different physical cuts that round to identical reports,
+even with exact parent masses.
+\end{abstract}
+
+\section{A measurement of the value of refinement}
+Fix a binary outcome and a coarse observation with labelled cells.
+Each cell splits into a left and a right child. The same sample supplies
+both resolutions. In a parent of mass $m>0$ write the conditional joint
+probabilities of child and outcome as
+\[
+ P=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ P'=\begin{pmatrix}a&b\\d&c\end{pmatrix},\qquad
+ P''=\begin{pmatrix}a+c&0\\0&b+d\end{pmatrix}.
+\]
+Only $P$ is the physical table. The other matrices specify statistics
+of that table. The local reduction in Bayes error and total gain are
+\[
+ \delta=\min(a+c,b+d)-\min(a,b)-\min(c,d),\qquad
+ \Delta=\sum_i m_i\delta_i.
+\]
+This follows by predicting the more probable outcome at each resolution.
+
+For each matrix take entrywise square roots and report Shannon entropy
+\cite{shannon} of the two squared singular values. The squares sum to
+one by normalization. Write $H_2$ for binary entropy in bits and put
+\[
+ F(z)=H_2((1-\sqrt{1-4z})/2),\quad 0\le z\le1/4.
+\]
+By the trace and determinant of the Gram matrix the three readings are
+\[
+ C=F(u^2),\quad D=F(v^2),\quad E=F((1-W^2)/4),
+\]
+where $u=|\sqrt{ad}-\sqrt{bc}|$, $v=|\sqrt{ac}-\sqrt{bd}|$ and
+$W=|a+c-b-d|$. This is a classical probability calculation. No claim
+about the cost of preparing a physical state is needed.
+
+\begin{proposition}\label{inverse}
+Set $J=F^{-1}$ on $[0,1]$, extending it by clipping its argument.
+Then
+\[
+ \delta=\sqrt{A+K}-\sqrt A,\qquad
+ A=1/4-J(E),\quad K=(J(C)-J(D))_+ .
+\]
+If corresponding readings differ by at most $\eta$, the two gains
+differ by at most $\sqrt{\eta\ln 2}$.
+\end{proposition}
+\begin{proof}
+Writing $x=a-b$ and $y=c-d$ gives $2\delta=|x|+|y|-|x+y|$.
+Since $u^2-v^2=-xy$, splitting by the sign of $xy$ gives
+$K=\delta(\delta+W)$, while $A=W^2/4$. For $s=\sqrt{1-4z}$,
+\[
+ F'(z)=\frac1s\log_2\frac{1+s}{1-s}
+ \ge \max\left\{\frac{2}{\ln2},\log_2\frac1{4z}\right\}.
+\]
+Use $\operatorname{arctanh}s\ge s$ and
+$(1+s)/(1-s)=(1+s)^2/(4z)$. Thus $J$ has Lipschitz constant
+$(\ln2)/2$ by continuity at the endpoints.
+
+For two inputs put $p=\sqrt{A+K},q=\sqrt A,r=\sqrt{A'+K'},s=\sqrt{A'}$
+and suppose $h=p-q-r+s\ge0$ by relabelling. If $p<r$, $h^2\le|A-A'|$.
+Otherwise $K-K'=h^2+2(r-s)(p-r)+2qh\ge h^2$.
+The Lipschitz bounds on $A,K$ now suffice.
+\end{proof}
+
+All reported scalars are rounded to the nearest multiple of $q=2^{-B}$,
+ties upward. An estimator sees the labelled parent masses and three
+readings per parent. Empty parents give zero readings. Positive parents
+retain their readings even if their rounded mass vanishes. No child
+masses are supplied. For any report, the best worst absolute error is half
+the diameter of its feasible gains, by taking the midpoint of their
+infimum and supremum.
+
+\begin{theorem}\label{arbitrary}
+For an arbitrary fixed positive number of parent tables the minimax
+error is $\Theta(\sqrt q)$, with either exact or rounded masses.
+For exact masses an upper bound is $\sqrt{q\ln2}/2$ independently of
+the cell count.
+\end{theorem}
+\begin{proof}
+Two candidates giving the same report have corresponding readings within
+$q$. Apply Proposition~\ref{inverse} with the smaller of the two masses
+as weight. With $n$ rounded masses the extra diameter is at most $nq/2$
+since $\delta\le1/2$. For exact masses the extra term vanishes.
+
+For a single occupied parent take
+\[
+ P(x,y)=\begin{pmatrix}(1+x)/3&(1-x)/3\\(1-y)/6&(1+y)/6\end{pmatrix}.
+\]
+Compare $(x,y)=(2t,t)$ and $(t,2t)$ for
+$t=\sqrt{q\ln(2)/2}$ and $B\ge2$. Interchanging $x,y$ preserves
+both squared determinants by expansion, and the gains are $t/3,2t/3$.
+The column imbalances are $t,0$. The deficit
+$1-H_2((1-t)/2)$ is at most $t^2/\ln2$ by applying
+$\ln(1\pm t)\le\pm t$ to the two logarithms. Hence both last readings
+round to 1. The error is at least $t/6$ on one candidate.
+\end{proof}
+
+\section{An instrument with unknown phase}
+Let $X$ be uniform on $[0,1)$, let $g(X)\in\{1,-1\}$ be a measurable
+outcome, and assume
+\[
+ P_0(z)=\int_0^z g(x)\,dx\ge0,\qquad P_0(1)=0,\qquad P_0\not\equiv0.
+\]
+Extend $P_0$ by zero outside the unit interval. Observe
+$Y=X+U$ with independent $U$ uniform on $[-\sigma,\sigma)$.
+Grid lines are $e_j=(j+t)\ell$ for integral $j$. Parent $i$ runs
+from $e_{2i}$ to $e_{2i+2}$, split at $e_{2i+1}$. All integer labels
+are retained. The rule, $\sigma$ and $\ell$ are known, while
+$t\in[0,2]$ is hidden. Denote the report by $Q(t)$.
+
+\begin{theorem}\label{main}
+As $B\to\infty$, for each fixed rule as above,
+\[
+ \sup_{\sigma,\ell>0}\ \inf_{\widehat\Delta}\ \sup_{t\in[0,2]}
+ |\widehat\Delta(Q(t))-\Delta(t)|
+ =\Theta_g(L),\qquad L=\sqrt{q/B}.
+\]
+The same order holds with exact parent masses.
+\end{theorem}
+
+\subsection{Local bounds for matching reports}
+Compare two candidates for the same instrument and report. Primes
+denote the second. Write $\rho=\sqrt{Bq}$. The derivative bound above
+implies that when $|F(z)-F(z')|\le q$,
+\[
+ |z-z'|\le q/2,\qquad
+ \max(z,z')\le\rho\quad\Longrightarrow\quad |z-z'|=O(L^2),
+\]
+since $\log_2(1/(4\rho))$ grows linearly in $B$.
+Consequently $|u-u'|=O(L)$ by taking a square root if $u+u'\le\rho$
+and dividing the squared difference by $u+u'$ otherwise. The same holds
+for $v$.
+
+For general parents we claim
+\[
+ |\delta-\delta'|\le |W-W'|+O(L).
+\]
+Indeed $u^2,v^2\le\delta+W$, since
+$u^2\le|ad-bc|\le(|x|+|y|)/2$ and the swapped row gives the other
+bound. Set $M=\max(\delta+W,\delta'+W')$.
+Writing $K-K'$ as the difference of
+$\delta(\delta+W)$ and $\delta'(\delta'+W')$ and expanding with
+the larger of $W,W'$ as the common coefficient gives
+\[
+ (\delta+\delta'+\max(W,W'))\big(|\delta-\delta'|-|W-W'|\big)
+ \le |K-K'|.
+\]
+If $M\ge\rho$ divide by $M$ and use $|K-K'|\le q$.
+Otherwise $|K-K'|=O(L^2)$ and the coefficient is at least
+$|\delta-\delta'|$, proving the claim.
+
+For two tables with equal row sums $1/2$ the sharper conclusion
+$|\delta-\delta'|=O(L)$ follows from
+\[
+ \delta=\left(u\sqrt{1-4v^2}-v\sqrt{1-4u^2}\right)_+,\qquad
+ u^2+v^2\le1/4.
+\]
+To verify these identities write the square-root rows as
+$(\cos\alpha,\sin\alpha)/\sqrt2$ and $(\cos\beta,\sin\beta)/\sqrt2$
+with angles in $[0,\pi/2]$. Then $2u=|\sin(\alpha-\beta)|$,
+$2v=|\cos(\alpha+\beta)|$. The expression inside the positive part
+equals $(|x-y|-|x+y|)/2$ by the double-angle identities.
+Also $u^2+v^2=1/4-4\sqrt{abcd}$. With $A=\sqrt{1-4v^2}\ge2u$,
+rationalization gives
+$|uA-u'A'|\le|u-u'|+2|v^2-v'^2|$, including the zero case.
+Apply the analogous estimate to the other term.
+
+\subsection{Summation without a cell-count bound}
+Put $S=1+2\sigma$ and $h=2\ell/S$. The union of occupied labels in
+two phases has size $N\le1/h+3$ because the support has length $S$
+and phases differ by at most a parent width. Each mass is at most
+$2h$, by the density bound $1/\max(1,2\sigma)\le2/S$.
+
+If $h\ge1/\sqrt B$, then $N=O(\sqrt B)$. At a parent boundary the
+two cumulative probabilities differ by at most $Nq$ by summing the
+preceding reported mass discrepancies. The two events are nested.
+Their signed probabilities, weighted by $g(X)$, therefore differ by
+at most the same amount. Subtraction at the two boundaries and the
+reverse triangle inequality give $|mW-m'W'|\le2Nq$.
+Thus $\min(m,m')|W-W'|\le(2N+1)q$. Using the general local estimate
+and allowing $q/2$ for each mass change gives total discrepancy
+$O(L+N^2q)=O(L)$. If one cell is empty the mass change alone suffices.
+
+If $h<1/\sqrt B$, the density of $Y$ is flat between
+$\min(\sigma,1-\sigma)$ and $\max(\sigma,1-\sigma)$, from the overlap
+length of two intervals. The signed density equals
+\[
+ [P_0(y+\sigma)-P_0(y-\sigma)]/(2\sigma).
+\]
+It is nonnegative to the left of this plateau and nonpositive to the
+right. A parent entirely in either outer region gains nothing by
+splitting. For each label take the interval swept between its two
+parent positions. It has length at most $4\ell$ and successive left
+endpoints are $2\ell$ apart. At most six labels touch the two plateau
+endpoints. Elsewhere both parents either have zero gain or lie on
+the plateau with identical masses and equal child masses. Their total
+discrepancy is $O(L)$ by the equal-row estimate. The exceptional labels
+each contribute at most $2h\sqrt{q\ln2}+q/2$ by
+Proposition~\ref{inverse}. This is $O(L)$ as well. Taking the midpoint
+on each report proves the upper bound of Theorem~\ref{main}.
+
+\subsection{Two cuts with identical rounded entropies}
+Define for $0\le z\le1$
+\[
+ k(z)=2\int_0^z P_0(v)\,dv,\qquad
+ \phi(z)=z^2-\sqrt{z^4-k(z)^2}.
+\]
+The bounds $0\le P_0(v)\le\min(v,1-v)$ imply $k(z)\le z^2$ and
+$0<k(1)\le1/2$. Thus $\phi$ is continuous, $\phi(0)=0$ and
+$p=\phi(1)>0$. Since $k'(1)=0$, its left derivative at 1 is
+$2-2/\sqrt{1-k(1)^2}<0$. The function exceeds $p$ just left of 1,
+so there are $0<z_0<z_1=1$ with $\phi(z_i)=p$.
+Writing $a_i=z_i^2$ and $k_i=k(z_i)$ gives $k_i^2=2a_i p-p^2$,
+hence $0<k_0<k_1$.
+
+Choose $w\in[L/64,L/32]$, $\sigma=1/(4w)$, $\ell=1+2\sigma$.
+For large $B$ the cuts $y_i=z_i-\sigma$ both split parent $-1$,
+using phases $1+y_i/\ell$. That parent covers the support in both
+cases. Conditional on $X=x$, the probability of falling left is
+$(z_i-x)_+/(2\sigma)$. Integration gives left mass $wa_i$ and signed
+left mass $wk_i$. By balance the table and gain are
+\[
+ P_i=\frac12\begin{pmatrix}
+ w(a_i+k_i)&w(a_i-k_i)\\
+ 1-w(a_i+k_i)&1-w(a_i-k_i)
+ \end{pmatrix},\qquad \Delta_i=wk_i.
+\]
+Set $r_i=\sqrt{a_i^2-k_i^2}=a_i-p$. The squared determinants
+$u_i^2,v_i^2$ are respectively
+\[
+ Z_{i,\pm}=\tfrac12\left[wa_i(1-wa_i)
+ -wr_i\sqrt{1-2wa_i+w^2r_i^2}\ \pm w^2 k_i^2\right].
+\]
+The square root differs from one by at most $2w$, so all four
+arguments are within $2w^2$ of $wp/2$. For large $B$ they lie in
+$[wp/4,3wp/4]$, where the derivative formula yields
+$F'(z)\le2\log_2(4/(wp))\le2B$. Hence all four readings lie within
+$4Bw^2\le q/256$ of $F(wp/2)$.
+
+As $w$ ranges over the chosen interval, $F(wp/2)$ varies continuously
+over an interval of length at least $pL/64$ by $F'\ge2$.
+This exceeds $q$ for all sufficiently large $B$. Select a common $w$
+making this value a multiple of $q$. All four readings round to it,
+the third readings equal one and exact masses coincide. The difference
+in gains is at least $(k_1-k_0)L/64$, giving the required lower bound
+and completing Theorem~\ref{main}.
+
+\section{Exit maps, replication and scope}
+In base $b\ge3$, inspect successive digits until encountering 0 or
+$b-1$, assigned opposite exits. The undecided probability after $n$
+digits is $((b-2)/b)^n$. Reflection exchanges outcomes almost everywhere.
+On the first and last digit intervals $P_0(z)$ equals $z$ and $1-z$
+respectively. For interior digits $j$ it satisfies
+$P_0((j+u)/b)=(1+P_0(u))/b$. A negative minimum would violate this
+recursion. Integration gives
+$\int_0^1 P_0=(b-1)/(b^2-b+2)$, so these rules satisfy the hypotheses.
+
+For base four $k_1=3/7$ and $p=1-\sqrt{40}/7<1/9$.
+Every $x<1/3=0.111\ldots{}_4$ exits positively up to null exceptions,
+so one may take $z_0=\sqrt p$ and $k_0=p$. The accompanying
+\texttt{check.py} verifies 58904 rational inversion identities and
+certifies explicit rounding collisions.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$B$ & $w$ & Common code for $C,D$ in units of $2^{-B}$\\
+\midrule
+32 & $289/2^{32}$ & 413\\
+40 & $259/2^{36}$ & 6758\\
+48 & $60539/2^{48}$ & 110786\\
+64 & $3355443/2^{62}$ & 29876589\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verifier encloses square roots by scaled integer square roots and
+reduces logarithms to $1\le x\le2$. With $z=(x-1)/(x+1)$ it retains
+28 terms of $2\operatorname{arctanh}z$ and bounds the remainder by
+$2z^{57}/(57(1-z^2))$. These finite tests supplement the analytic proof.
+
+The precision parameter counts fractional digits per scalar.
+The bounds do not include finite-sample error, computational effort or
+total communication length. The lower bound varies the physical instrument
+with precision while keeping it identical within each comparison.
+It does not imply the same rate for each fixed instrument. The target
+is population accuracy gain from splitting one measurement, with no
+claim of an individual trajectory prediction horizon.
+
+\begin{thebibliography}{9}
+\bibitem{shannon} C. E. Shannon. A mathematical theory of communication.
+\emph{Bell System Technical Journal} 27 (1948), 379--423 and 623--656.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\title{No Finite Travelling Packets on the All-Two\\Background of Ternary Rule 1665}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study finite perturbations of the constant configuration $2$ for
+the ternary totalistic cellular automaton with output table
+$(0,0,2,1,2,0,2)$. Up to any time $T$, displacement of either
+outer edge is bounded by $2Z+40$, where $Z$ is the longest run of
+zeros seen through $T$. A separate boundary argument excludes
+stationary periodic defects. Hence no nonempty perturbation returns
+to its original shape even up to translation. On a nonstationary
+periodic ring of length $N$, the peak deficit $d$ from the all-two
+state satisfies $2(N+1)\le(d+42)^2+d$. The proof uses three finite
+computations, reproduced by an accompanying standalone verifier.
+\end{abstract}
+
+\section{Setting and results}
+
+Localized defects in cellular automata can carry information through
+a background over long distances. For general context on this
+phenomenon see Pivato \cite{pivato}. Here we ask about exact returns
+of the entire defect, allowing arbitrary deformations between the
+initial and final times. Our conclusions are specific to the rule
+and background below. We make no general priority claim.
+
+For $x\in\{0,1,2\}^{\mathbb Z}$ define
+\[
+ (Fx)_i=f(x_{i-1}+x_i+x_{i+1}),\qquad
+ (f(0),\ldots,f(6))=(0,0,2,1,2,0,2).
+\]
+All cells update simultaneously. The support $S(x)=\{i:x_i\ne2\}$
+is initially finite, hence finite at every finite time. Put
+$R(x)=\max S(x)$ with value $-\infty$ for empty support.
+Let $Z_T$ be the longest consecutive run of zeros in any frame
+$F^t x$, $0\le t\le T$, or zero if none occurs.
+
+\begin{theorem}\label{main}
+For each nonempty initial support,
+\[
+ R(F^T x)\le R(x)+2Z_T+40 .
+\]
+By reflection the same bound applies to outward displacement on
+the left. If $F^p x$ is a translate of $x$ for any $p>0$, then
+$S(x)$ is empty. If $\sup_T Z_T<\infty$, the support becomes empty
+in finite time.
+\end{theorem}
+
+Growth is possible. Between infinite tails of twos, the word
+$1\,0^g\,1$ with $g\ge2$ becomes $0\,1\,0^g\,1\,0$ after one step
+and $1\,0^{g+2}\,1$ after two. Its two boundaries travel in opposite
+directions. The entire support never returns.
+
+We give precise finite checks as part of the proof. The main issue
+is transferring an estimate obtained on shortened words back to
+unmodified trajectories when many shortenings occur close together.
+
+\section{A local displacement certificate}
+
+Use a cursor at $r$, with only twos to its right. Read the word
+$w$ of length 15 starting at $r$ and moving left. Apply the first
+applicable operation below.
+\begin{enumerate}
+\item If the leading symbol is $2$, move the cursor one cell left.
+\item If the prefix is $1\,0^7$, replace the leading $1$ by a $2$,
+write $1$ one cell to its left, and move the cursor one cell left.
+\item Otherwise update one time step and move the cursor one cell
+right.
+\end{enumerate}
+The first two operations use no physical time. They reveal a fresh
+symbol at the far end of the word, for which the graph allows all
+three possibilities. For the update, the entire new word is known.
+With $w_{-1}=w_{-2}=2$, its digit $j$ is
+$f(w_j+w_{j-1}+w_{j-2})$ for $0\le j<15$. Denote the signed
+cursor motion along an edge by $a\in\{-1,1\}$.
+
+\begin{lemma}\label{cursor}
+There is an integer function $H$ on these words such that
+$0\le H\le11$ and $H(w)\ge a+H(w')$ on every edge.
+\end{lemma}
+\begin{proof}[Finite verification]
+Starting with $H_0=0$, set
+\[
+ H_{n+1}(w)=\max\big(\{0\}\cup
+          \{a+H_n(w'):\ w\longrightarrow w'\}\big).
+\]
+The first unchanged pass is 133 and the maximum value is 11.
+The verifier encodes $w$ by $\sum_{j=0}^{14}3^jw_j$.
+For a backward move the low 14 new digits encode the integer
+quotient by 3, plus one in the shortening case. The last digit
+is free. A second implementation reconstructs the transitions
+from the explicit digits and checks the inequalities on all
+$14\,348\,907$ words and $23\,919\,219$ edges.
+\end{proof}
+Thus $r+H(w)$ never increases. From $r=R(x)$ the cursor can
+never exceed $R(x)+11$. This estimate applies to the modified
+cursor process. Further work is needed to use it for $F$.
+
+\section{Shortening a run next to a two}
+
+Let $X_g$ have a fixed arbitrary left part through site zero,
+with a $2$ at zero, followed to the right by $0^g1$ and the
+all-two tail. Write $u\preceq v$ if $u_i\ne2$ implies $u_i=v_i$
+at each site. This relation is transitive. We use no monotonicity
+of $F$ with respect to it.
+
+\begin{lemma}\label{short}
+For $g\ge6$ and the same left part,
+\[
+ F^t X_6\preceq F^t X_g\quad(t\ge32),\qquad
+ F^t X_6=F^t X_g\quad(t\ge 2g+6).
+\]
+\end{lemma}
+\begin{proof}
+Set $r_g=2g-4$. For $0\le t\le r_g$, site $t$ contains $2$.
+The word directly to its right, followed by twos, is
+\[
+ \begin{cases}
+ 0^{g-k}1,&t=2k,\\
+ 0^{g-k-1}10,&t=2k+1 .
+ \end{cases}
+\]
+This follows by substituting into the rule one pair of steps at
+a time. At the start of each pair there are at least three zeros.
+Within this range the part through site $t$ is independent of the
+length $g$, since the next step uses only two more zeros on the right.
+
+\paragraph{Adjacent lengths.}
+The comparison $X_6,X_7$ is a finite check with arbitrary left
+input. Begin at site $-5$, enumerating the $3^5$ common prefixes
+at sites $-5,\ldots,-1$, and attach the two prescribed tails.
+Store each suffix with trailing twos removed. At each step verify
+that the first two digits coincide, padding with twos as needed.
+This guarantees equality of the next configurations through site
+$-5$ because the inputs further left agree. Update exactly from
+site $-4$ through one beyond the last possible defect, prepend any
+common digit at $-5$, and discard coincident pairs. The counts of
+distinct unequal pairs at times $0,6,12,15,16,17,18$ are
+\[
+ 243,\quad3084,\quad23058,\quad45897,\quad27435,\quad20037,\quad0.
+\]
+This overestimate includes every actual pair. For $h\ge6$, advance
+$X_h,X_{h+1}$ by $2(h-6)$ steps to obtain the six-versus-seven
+comparison at a common shifted origin. Equality follows by $2h+6$.
+Chaining adjacent lengths at the same final time proves the claimed
+equality, and already proves the first claim through $g=14$.
+
+\paragraph{A moving separation.}
+For $g\ge14$, $r_g\ge24$. Read backwards from position $t$ to
+zero, retaining at most 13 digits. Starting at the word $2$, replace
+each digit $j$ by $f(w_j+w_{j-1}+w_{j-2})$ with negative subscripts
+now set to zero, appending one arbitrary digit if the old length
+was below 13. This covers all possibilities up to $r_g$ by the
+tail formula. The finite sets at times $12,18,24$ have sizes
+$3087,117,13$. At time 24 the set is invariant under one more
+replacement and every word ends in $22$. Hence sites $t-12,t-11$
+are both $2$ for $24\le t\le r_g$.
+
+At time 24 split the configuration there into two components, each
+completed with twos. The left support ends at most at 11 and the
+right support starts at least at 14. At time $t$ the respective
+bounds are $t-13$ and $t-10$. Indeed, when two blank cells separate
+components no three-cell neighbourhood meets both supports.
+Independent updates therefore give the combined update, with no
+overlap. The left support advances by at most one, and the next
+known blank pair enforces the right bound. This proves the bounds
+through $r_g$.
+
+At $r_g$ the right component consists of one of the 13 words,
+reversed into spatial order starting at $r_g-12$, followed by
+$001$. Direct evolution with eight padding twos on either side
+checks that at step $j$ its first defect is at least $r_g+j-10$
+whenever present, and that it vanishes by step eight. The separation
+therefore lasts until extinction. All lengths $g\ge14$ have the
+same left component at time 24. At time 32 and later the length
+14 evolution is precisely this component evolving alone, while
+longer runs can still have an independent right part.
+Using equality of lengths 6 and 14 from time 32 proves the inclusion.
+\end{proof}
+
+\section{Returning to the unmodified trajectory}
+
+Keep two working rows. The first receives only edits justified by
+Lemma~\ref{short}. The second is read by the cursor of
+Lemma~\ref{cursor}. They begin equal. Retreat over redundant twos
+until the rightmost defect is reached, stopping at empty support.
+For a terminal $1$ preceded by $g\ge7$ zeros in the first row,
+let $h$ be the site immediately before these zeros. Its symbol
+is nonzero since the support is finite and the run is maximal.
+
+If the symbol at $h$ is $2$, shorten the run to six in both rows,
+moving the final $1$ inward and restoring the abandoned sites to
+$2$. Call this an edit of the first row. If the cursor row is
+already shorter, it only removes its remaining excess. If instead
+the symbol is $1$, shorten only in the cursor row. Advance both
+rows two physical steps before comparing again, or one step if
+the target time intervenes. Otherwise, whenever the rows agree
+and no shortening is due, advance normally.
+
+To verify the synchronization in the $1$ case, consider a suffix
+$1\,0^g\,1$ starting at $h$, $g\ge6$, with arbitrary left input.
+After one step the $g$ intervening zeros are unchanged and the
+final $1$ starts a terminal $10$. Its last digit precludes an
+intermediate shortening. After two steps the final $1$ has moved
+right one place, and sites $h+2$ through the old final site are
+zero. Site $h+1$ has become $f((Fx)_h)$, either $0$ or $2$.
+All digits through $h+1$ are independent of the choice of length.
+If $h+1$ becomes $2$, the two run lengths are unchanged and the
+next edit makes the rows equal. Otherwise the new preceding
+nonzero site is common and at most $h$, so both runs lengthen
+by the same positive integer. These facts justify repeating the
+procedure, including the case in which the cursor run already
+has length six. Every cursor move is legal in the graph.
+
+Two bounds follow. Immediately before an edit at length $g$,
+the right endpoint $r$ of the first row satisfies
+\[
+ r-g+6\le R(x)+11,\qquad r\le R(x)+g+5 .
+\]
+At the end of processing a frame, any remaining excess of the
+first endpoint over the cursor is at most the length of a run
+of zeros in that first row. This also holds at the intermediate
+frame since the $g$ zeros persist.
+
+Fix $T$ and enumerate the edits of the first row through $T$ by
+times $t_i$ and lengths $g_i$. Let $Y_i$ perform only the first
+$i$ edits and then evolve freely, with $Y_0(t)=F^tx$. Comparing
+two consecutive trajectories after the last shared history gives
+\[
+ \begin{aligned}
+ Y_i(t)&\preceq Y_{i-1}(t)&& (t\ge t_i+32),\\
+ Y_i(t)&=Y_{i-1}(t)&& (t\ge t_i+2g_i+6).
+ \end{aligned}
+\]
+Both comparisons use Lemma~\ref{short}. They can be chained at
+one common time regardless of spacing between edits.
+
+If $T-t_i\ge2g_i+6$ for every edit, the final first row equals
+$F^T x$. Its endpoint is at most $R(x)+11+Z_T$ by the two bounds.
+Otherwise let $i$ be the first violation, writing $t=t_i,g=g_i$.
+All earlier edits have disappeared in the comparison at $T$,
+so $Y_{i-1}(T)=F^Tx$. Its right endpoint at time $t$ is at most
+$R(x)+g+5$. In two steps an endpoint advances by at most one.
+Indeed the only new defect one place beyond the old edge can be
+a zero, which cannot advance again immediately. Consequently
+\[
+ R(F^Tx)\le R(x)+g+5+\lceil(T-t)/2\rceil
+           \le R(x)+2g+8 .
+\]
+For $g\le17$ this costs at most 42, and $Z_T\ge7$ since the
+very first edit occurred on the unmodified trajectory.
+For $g\ge18$ let $u=\min(T,t+32)$. On $Y_{i-1}$ the suffix
+formula of Lemma~\ref{short} applies for these steps since
+$2g-4\ge32$, leaving at least $g-16$ consecutive zeros.
+When $u=T$ they belong to the original trajectory by equality.
+Otherwise all earlier edits are at least 32 steps old at $u$,
+and $Y_{i-1}(u)\preceq F^ux$ preserves those same zeros. Thus
+$g\le Z_T+16$, giving the displacement bound of Theorem~\ref{main}.
+
+\section{A stationary boundary excludes temporal cycles}
+
+\begin{lemma}\label{boundary}
+On an interval of any finite width with both external neighbours
+held at $2$, every trajectory eventually becomes fixed.
+\end{lemma}
+\begin{proof}
+We first cover all closed evolutions of a prefix of length $k$
+with left boundary $2$ and arbitrary right input at each step.
+A closed evolution returns to its initial prefix. Construct a
+partial deterministic machine $M_k$ with output $o(q)$ and
+transition $\delta(q,b)$, where $b$ is the right input.
+Every closed evolution must have a closed walk with the same
+inputs and output equal to its last cell at every time.
+
+At width zero use a single state of output $2$ with all loops.
+To append a cell of value $x$, form states $(q,x)$ of output $x$.
+When $\delta(q,x)$ is defined, the edge of input $b$ leads to
+\[
+ \big(\delta(q,x),f(o(q)+x+b)\big).
+\]
+A closed evolution of the longer prefix gives a closed walk in
+this graph by the preceding coverage property.
+
+The finite verification uses an integer rank on product states
+nondecreasing along every edge. Closed walks use only equal-rank
+edges. For every such edge $v\to w$ of label $b$ the verifier
+checks that a supplied map $A$ is defined at both endpoints and
+that the new machine satisfies
+\[
+ o(A(v))=x\quad\text{for }v=(q,x),\qquad
+ \delta(A(v),b)=A(w).
+\]
+These tests suffice for the inductive coverage property. To
+generate the data, topologically order the strongly connected
+components. Keep equal-rank edges, discard states without retained
+outgoing edges, and partition the rest by output. Refine by the
+tuple of the old class and the three successor classes, using
+$-1$ for undefined transitions. Number classes in lexicographic
+order and repeat until stable. The tests check the resulting
+quotient directly on the original product graph.
+
+\[
+\begin{array}{c|rrrrrr}
+ k&1&10&18&24&25&26\\ \hline
+ |M_k|&3&2300&22755&6877&5759&5759\\
+ \text{loops on input }2&1&3&8&3&3&3
+\end{array}
+\]
+The complete numbered tables at widths 25 and 26 agree, including
+all missing entries. The last extension certificate is therefore
+reusable at every larger width. At every verified width and each
+constant input $b=0,2$, start with all states and repeatedly take
+the set of defined successors on $b$. Within 42 steps all surviving
+states have self-loops on $b$. Every closed walk on that input
+therefore has constant output.
+
+In a periodic interval orbit the last cell is constant by input
+$2$. Moving left, suppose a cell and its right neighbour are
+constant. If the cell is $0$ or $2$, use the preceding constant-input
+test on the shorter prefix. If it is $1$, its neighbourhood sum
+must be $3$, determining the left neighbour as well. By induction
+the entire orbit is stationary. Every finite deterministic
+interval eventually cycles, which proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+A translated return repeats by translation symmetry. Its zero-run
+lengths are bounded by those in the first period. Bounded outward
+displacements in both directions force zero net translation.
+The finitely many frames then fit between permanently blank
+boundaries. Lemma~\ref{boundary} makes the orbit fixed. A rightmost
+defect equal to $1$ creates a zero to its right. One equal to
+$0$ has neighbourhood sum $2,3$ or $4$ and cannot remain zero.
+Thus no nonempty fixed perturbation exists. Finally a uniform
+zero-run bound confines the support to a fixed interval, giving
+eventual repetition and hence extinction.
+\end{proof}
+
+\section{A deficit bound on rings}
+
+\begin{corollary}
+On a periodic orbit of length-$N$ ring configurations which is not
+stationary, put $d=\max_t\sum_i(2-x_i(t))$. Then
+\[
+ 2(N+1)\le(d+42)^2+d.
+\]
+\end{corollary}
+\begin{proof}
+Let $M,Z$ be the greatest lengths of runs of twos and zeros
+respectively over the cycle. For $M\ge2$, cut out a maximal
+two-run, placing the remaining word on the all-two line. Its
+copies spaced $N$ apart have gaps of $M$ twos. Run a single
+copy independently until either edge first advances by
+$m=\lfloor M/2\rfloor$ relative to its initial endpoint.
+Before that step there are at least $M-2(m-1)\ge2$ blank cells
+between copies, so their simultaneous independent updates give
+the ring evolution through the hitting time. If the step never
+occurs, a central cell in the gap is permanently two. Cutting
+there and applying Lemma~\ref{boundary} contradicts nonstationarity.
+Every zero-run in the single copy through the hit is visible in
+the ring, so $m\le2Z+40$ by Theorem~\ref{main}. Therefore
+$M\le4Z+81$, also true for $M<2$.
+
+At a frame attaining $Z$, the complementary arc contains at most
+$d-2Z$ defects splitting the remaining twos into at most $d-2Z+1$
+runs. For $Z=0$ cut at an arbitrary point. Hence
+\[
+ N+1\le Z+(4Z+82)(d-2Z+1)
+      \le \tfrac12d+\tfrac12(d+42)^2 ,
+\]
+by $Z\le d/2$ and the arithmetic-geometric mean inequality
+on $2Z+41$ and $d-2Z+1$.
+\end{proof}
+
+This is a necessary peak condition. It imposes no corresponding
+lower bound in each individual frame and does not classify ring
+cycles. The accompanying \texttt{check.py} rebuilds all finite
+checks in the proof with exact integer operations. The transfer
+arguments covering unbounded width and time are mathematical
+arguments given above.
+
+\begin{thebibliography}{9}
+\bibitem{pivato} M. Pivato. Defect particle kinematics in
+one-dimensional cellular automata. \emph{Theoretical Computer Science}
+377 (2007), 205--228.
+\href{https://doi.org/10.1016/j.tcs.2007.03.014}{doi:10.1016/j.tcs.2007.03.014}.
+\end{thebibliography}
+\end{document}

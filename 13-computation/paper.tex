@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\title{Gate Counts and Message Width for Forecast Encoders\\[3pt]\large When two-way reductions preserve the entire budget curve}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A forecast encoder observes finitely many binary signals. It can
+compute arbitrary two-input Boolean gates and send selected wires to
+an unrestricted decoder. Within a prescribed error tolerance, a
+pair of states is in conflict if it cannot be assigned a common
+answer. We give a two-way reduction of this separation problem
+that determines the entire minimum-width curve from a smaller task.
+A counting argument charges signals made constant by the reverse
+map against gates and outputs jointly. The maximum number of gates
+accounted for by such reductions is additive under any certified
+first reduction. Maximal residual tasks simulate each other for free.
+A stochastic example admits arbitrarily many optimal one-bit
+savings even though no positive reduction of this type exists.
+\end{abstract}
+
+\section{From predictions to separation}
+
+Let $X$ be a finite nonempty state space. We wish to report real
+targets $h_\alpha(x)$, all using the same message, with absolute
+error at most $\varepsilon$ for every target and state. One example
+uses a Markov matrix $P$ and targets $P^jv_i$ for all $j\ge0$ and
+a finite list of columns $v_i$. Define a symmetric conflict relation
+\[
+ E(x,x')\quad\Longleftrightarrow\quad
+  \exists\alpha\quad |h_\alpha(x)-h_\alpha(x')|>2\varepsilon .
+\]
+A deterministic message suffices exactly when it separates every
+conflicting pair. Necessity follows by the triangle inequality.
+For sufficiency, take the midpoint of the smallest and largest value
+of each target among states with that message. This decoder works
+even for infinitely many columns, since the state set is finite.
+We assume a specified conflict relation below. Deciding the entire
+relation from infinite sequences is a separate problem.
+
+The graph formulation is related to zero-error source coding
+\cite{wits}. We charge for the encoder using a gate model, and
+use restriction arguments in the tradition of gate elimination
+\cite{gates}. The charged quantity combines gates and output wires.
+The theorems concern a specific reduction for this model. They do
+not establish general circuit lower bounds or assert that all
+efficient encoders have this form.
+
+A task $\mathcal X=(X,E,B)$ includes a finite list $B$ of Boolean
+signals on $X$ separating all edges of $E$. Signals may be redundant
+or repeated. A sublist is \emph{separating} if some signal on it
+distinguishes the endpoints of each edge. A circuit appends gates
+in sequence, each computing any Boolean function of two available
+wires. Old wires remain available, with unrestricted fan-out.
+Constants and unary transformations are free, as they can be absorbed
+by later truth tables and the decoder. Each sent wire costs one
+bit. We count neither the design search nor signal acquisition.
+Define
+\[
+ W_{\mathcal X}(g)=\min\{\text{output bits separating }E
+    \text{ using at most } g\text{ gates}\},\qquad
+ K_{\mathcal X}=W_{\mathcal X}(0).
+\]
+Thus $K_{\mathcal X}$ is the minimum number of raw signals in a
+fixed separating list. The decoder may reconstruct the last gate
+from its two inputs. Removing that gate either leaves the output
+unchanged or costs at most one more bit, after deleting duplicates.
+Consequently
+\begin{equation}\label{eq:rewind}
+ W_{\mathcal X}(g+1)\le W_{\mathcal X}(g)\le W_{\mathcal X}(g+1)+1 .
+\end{equation}
+
+\section{Charging signals made constant}
+
+A map $T:X\to Y$ preserves edges if $E(x,x')$ implies
+$F(Tx,Tx')$ in the destination task $\mathcal Y=(Y,F,D)$. Its cost
+is the fewest source gates needed to make all of $D\circ T$
+jointly available, with unary transformations free. We do not
+require the state $Tx$ itself to be computed. For any map $U:Z\to X$
+with nonempty domain define
+\[
+ \tau_{\mathcal X}(U)=
+ \min_{S\subseteq B\ \text{separating}}
+ \#\{b\in S:b\circ U\ \text{is constant}\}.
+\]
+Count positions in the list. One must minimize over all separating
+lists. For example, if the sets of wires differing on the two edges
+are $\{a,b\}$ and $\{a,c\}$, the shortest list $\{a\}$ is avoidable
+by the longer list $\{b,c\}$. Equivalently, give the receiver all
+nonconstant wires and minimize the number of constant-on-image
+wires covering the remaining edges. The equivalence follows by
+adjoining every nonconstant wire to any candidate list.
+
+\begin{lemma}[Restriction]\label{lem:restrict}
+Append $g$ gates to $B$ and let $\mathcal X'$ have the enlarged
+wire list. Given $B\circ U$ for free, all enlarged wires composed
+with $U$ can be produced jointly by $i\le g$ gates such that
+\[
+ \tau_{\mathcal X'}(U)\ge \tau_{\mathcal X}(U)+i-g .
+\]
+\end{lemma}
+\begin{proof}
+Let $c(w)$ indicate constancy of $w\circ U$. For one gate
+$w=f(u,v)$ pay $j=0$ if either input or the output is constant
+on the image, and $j=1$ otherwise. This realizes the gate on the
+image, using unary functions when an input becomes constant. Then
+\[
+ c(u)+c(v)-c(w)\le1-j .
+\]
+In particular two constant inputs give a constant output, so they
+cannot both be charged as savings. In any separating list using the
+new wire, replace it by both parent wires. The list remains
+separating and the constant count increases by at most $1-j$.
+Duplicate parents may be omitted. Lists avoiding the wire need no
+change. Iterate the resulting inequality and sum the costs.
+\end{proof}
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+If $T:X\to Y$ preserves edges and is free on the list $B$, then
+\[
+ \tau_{\mathcal Y}(TU)\ge
+ \tau_{\mathcal Y}(T)+\tau_{\mathcal X}(U).
+\]
+Here and below juxtaposition denotes composition, applied from right
+to left.
+\end{lemma}
+\begin{proof}
+Take a separating list from $D$ and discard the wires constant on
+$T(X)$. For each remaining wire choose a representative among $B$
+up to complementation after composition with $T$. These representatives
+separate $E$ by edge preservation. At least $\tau_{\mathcal X}(U)$
+of their positions become constant after composing with $U$.
+Their positions are disjoint from the discarded ones.
+\end{proof}
+
+\section{The entire width curve}
+
+A \emph{matched reduction of size $r$} consists of two edge-preserving
+maps $T:X\to Y$ and $J:Y\to X$, with $T$ computable in at most
+$r$ gates, $J$ free and $\tau_{\mathcal X}(J)\ge r$. They need
+not be inverses. Define $a_+=\max\{0,a\}$.
+
+\begin{theorem}\label{th:width}
+For any matched reduction of size $r$ and integer $g\ge0$,
+\[
+ \boxed{ W_{\mathcal X}(g)=(r-g)_+
+              + W_{\mathcal Y}((g-r)_+). }
+\]
+In particular $K_{\mathcal X}=r+K_{\mathcal Y}$.
+\end{theorem}
+\begin{proof}
+Compute $T$ before applying an optimal destination encoder.
+For $g<r$ use the zero-gate destination list and remove up to
+$r-g$ gates by \eqref{eq:rewind}. This gives the upper bound.
+
+Conversely take a source encoder with $g$ gates and $w$ outputs,
+padding by unused gates if needed. Empty input lists have no edges
+and the result is immediate in that case. Restrict along $J$ by
+Lemma~\ref{lem:restrict}, using $i\le g$ gates. Of the outputs at
+least $r+i-g$ become constant when that quantity is positive.
+Discard all constant outputs. The $j$ remaining bits separate $F$
+since $J$ preserves edges, and
+\[
+ j\le w,\qquad i+j\le g+w-r.
+\]
+For $g<r$ remove all $i$ gates, giving
+$W_{\mathcal Y}(0)\le i+j\le w-(r-g)$. For $g\ge r$, if $i>g-r$
+remove the excess gates, yielding at most $j+i-(g-r)\le w$
+bits. Otherwise the restricted encoder already fits.
+\end{proof}
+
+\section{Why any certified first reduction is safe}
+
+Write $M(\mathcal X)$ for the largest matched size to any
+destination. The identity works at size zero. The maximum exists by
+Theorem~\ref{th:width}, which bounds the size by $K_{\mathcal X}$.
+
+\begin{lemma}\label{lem:self}
+A size $r$ is attainable exactly when an edge-preserving self-map
+$H:X\to X$ costs at most $r$ and $\tau_{\mathcal X}(H)\ge r$.
+More generally every such self-map computable with $g$ gates
+satisfies $\tau_{\mathcal X}(H)\le g$.
+\end{lemma}
+\begin{proof}
+Take $H=JT$. Since $H(X)\subseteq J(Y)$, at least as many wires
+are constant on the smaller image. In reverse take the induced task
+on $H(X)$ with all signals restricted, $T=H$ viewed as a map into
+its image and $J$ the inclusion. For the last assertion, compose a
+shortest separating list with $H$ and remove constants. Its remaining
+length is at most $K_{\mathcal X}-\tau_{\mathcal X}(H)$, while
+\eqref{eq:rewind} bounds this length below by $K_{\mathcal X}-g$.
+\end{proof}
+
+\begin{theorem}\label{th:add}
+For every matched reduction $(T,J)$ of size $r$,
+\[
+ M(\mathcal X)=r+M(\mathcal Y).
+\]
+\end{theorem}
+\begin{proof}
+Let $L$ be a matched self-map on $Y$ of size $g$. Then $JLT$ on
+$X$ costs at most $r+g$. By transfer along $J$,
+\[
+ \tau_{\mathcal X}(JLT)\ge \tau_{\mathcal X}(J)
+            +\tau_{\mathcal Y}(LT)\ge r+g ,
+\]
+using $LT(X)\subseteq L(Y)$. This proves one direction.
+
+Conversely take a matched self-map $H$ on $X$ of size $g$. Restrict
+its circuit along $J$, using $i\le g$ gates. On the enlarged source
+list containing the gates for $H$, restriction gives a lower bound
+$r+i-g$ for the constant count along $J$. On this enlarged list
+$H$ is free as a map to the original task. Transfer gives
+$\tau_{\mathcal X}(HJ)\ge g+(r+i-g)$. Also $HJ(Y)\subseteq H(X)$,
+so
+\[
+ \tau_{\mathcal X}(HJ)\ge\max\{g,r+i\}.
+\]
+Now restrict the $r$ gates for $T$ along $HJ$ using $j\le r$ gates.
+The raw wires composed with $HJ$ have already been produced for
+cost $i$. On the enlarged list containing the gates for $T$, the
+constant count along $HJ$ is at least $\max\{g,r+i\}+j-r$.
+Transfer along $T$ from that enlarged list implies
+\[
+ \tau_{\mathcal Y}(THJ)\ge\max\{g,r+i\}+j-r\ge i+j .
+\]
+The map $THJ$ costs at most $i+j$, hence is matched. The last
+part of Lemma~\ref{lem:self} implies $g+j-r\le i+j$ and therefore
+$g\le r+i\le r+M(\mathcal Y)$. Maximize over $g$.
+\end{proof}
+
+\begin{corollary}\label{cor:free}
+Two reductions of maximum size have residual tasks which admit
+free edge-preserving maps in both directions.
+\end{corollary}
+\begin{proof}
+Write the maps as $(T_a,J_a)$ with destinations $\mathcal Y_a$
+for $a=1,2$ and common size $r$. Restricting $T_2$ along $J_1$
+and transferring gives a realization of $U=T_2J_1$ using $i$
+gates with $\tau_{\mathcal Y_2}(U)\ge r+i-r=i$. Likewise
+$V=T_1J_2$ uses $j$ gates with $\tau_{\mathcal Y_1}(V)\ge j$.
+Restrict $V$ along $U$, paying $k\le j$ additional gates.
+Transfer from its enlarged list yields
+$\tau_{\mathcal Y_1}(VU)\ge j+(i+k-j)=i+k$.
+This self-map is matched at size $i+k$. By
+Theorem~\ref{th:add}, $M(\mathcal Y_1)=0$, whence $i=0$.
+Interchanging the indices gives $j=0$.
+\end{proof}
+
+Each positive reduction decreases $K$ by its size. Repeated
+reduction therefore terminates, and if no positive reduction
+remains, the sizes sum to the maximum irrespective of order.
+For finite tasks Lemma~\ref{lem:self} gives a terminating test.
+Enumerate self-maps, circuits of at most $K$ gates, and subsets
+of the raw list. Test edge preservation, signal realization and
+the constant count directly. The self-map search alone can include
+$|X|^{|X|}$ candidates. We claim no polynomial time algorithm.
+
+\section{An arbitrarily long gap}
+
+The matching test can miss even consecutive savings of one bit
+per gate. Fix $m\ge1$ and use all bits of $x=(z,a,b)$ as raw
+signals, where $z$ is one bit and $a,b$ are $m$-bit words. Every
+step retains the state with probability $3/4$ and clears all bits
+otherwise. Define the vector of scalar targets
+\[
+ h(z,a,b)=
+ \begin{cases}
+  (0,a),&z=0,\ b=0^m,\\
+  (1,b),&z=1,\ a=0^m,\\
+  (1/2,\ldots,1/2),&\text{otherwise}.
+ \end{cases}
+\]
+Call the first two cases active. Forecast every coordinate of
+$P^jh$ for every $j\ge1$. Since zero is absorbing with zero target,
+$P^jh=(3/4)^jh$, so every pair's maximum gap occurs at the first
+step.
+
+\begin{theorem}
+For $3/16\le\varepsilon<3/8$ the induced task satisfies
+\[
+ M(\mathcal X)=0,\qquad
+ W_{\mathcal X}(g)=\max\{m+1,2m+1-g\}.
+\]
+With a fixed allowance of $m+1$ output bits the optimal worst
+error is $3/8$ for $g<m$ and $3/16$ for $g\ge m$.
+\end{theorem}
+\begin{proof}
+Different active states have first-step distance $3/4$ in maximum
+norm. Active and inactive states have distance $3/8$, and all
+inactive states agree in every target. Thus the graph in the stated
+band is a clique on $2^{m+1}$ active states plus isolated vertices.
+Every edge-preserving self-map permutes the active clique, since its
+images must all be distinct and incident to edges. Each raw bit takes
+both values there. Hence every such map has constant count zero.
+
+Every bit is individually necessary at zero gates. Flip one bit of
+$a$ in the first active class, one bit of $b$ in the second, or $z$
+at $a=b=0^m$. Each flip gives an edge. Thus $K=2m+1$, and the
+clique and \eqref{eq:rewind} give both lower bounds on $W$.
+For each of $\min\{g,m\}$ pairs send $a_i\lor b_i$, transmitting
+the unpaired bits and $z$ unmodified. On active states this recovers
+the selected word and separates all edges.
+
+At smaller tolerance than $3/16$ an inactive state requires an
+additional message beyond the clique, exceeding the output budget.
+In the intermediate band $m+1$ bits suffice exactly when $g\ge m$.
+At $3/8$ a constant answer, the midpoint in each column, suffices.
+These thresholds include equality because conflict requires a
+strict excess over twice the tolerance.
+\end{proof}
+
+Thus additivity describes how much of the budget curve can be
+explained by this reduction, even when the rest of the curve
+contains a long stretch of optimal savings. The result relies on
+binary gates, unrestricted decoding and separate scalar error
+constraints. It does not address normalization constraints on a
+joint probability output, adaptive input acquisition or expected
+communication lengths.
+
+\begin{thebibliography}{9}
+\bibitem{wits} H. S. Witsenhausen. The zero-error side information
+problem and chromatic numbers. \emph{IEEE Transactions on Information
+Theory} 22 (1976), 592--593.
+\bibitem{gates} A. Golovnev, E. A. Hirsch, A. Knop and S. I. Kulikov.
+On the limits of gate elimination. \emph{Journal of Computer and
+System Sciences} (2018).
+\href{https://doi.org/10.1016/j.jcss.2018.04.005}{doi:10.1016/j.jcss.2018.04.005}.
+\end{thebibliography}
+\end{document}

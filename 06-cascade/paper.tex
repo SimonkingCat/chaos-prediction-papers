@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,pdfauthor={SimonkingCat}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\raggedbottom
+\begin{document}
+\title{Exact Prediction Radii for Cooperative Networks\\[3pt]\large Transient overshoot, autonomous memory and certified all-time bounds}
+\maketitle
+\begin{abstract}
+We study group means of a discrete cooperative network with odd-power dissipation, one noisy initial measurement, a fixed unknown bias and a shared time-varying disturbance. One vector iteration gives the exact minimax radius for every component at every date. Its transient maximum can exceed both the initial error and the limiting radius. We realize the optimal prediction with one continuous real coordinate per group and show this dimension is necessary if time zero is included. Directed rounding at a fixed precision gives arbitrarily tight bounds for the all-time error without imposing a time cutoff in advance.
+\end{abstract}
+
+\section{One measurement and two kinds of uncertainty}
+Order preservation underlies the comparison of perturbed trajectories in monotone systems \cite{as}. Here the objective is to match a comparison bound by two admissible trajectories and to identify the continuous memory needed to attain it. All inequalities between vectors are componentwise unless explicitly stated.
+
+Partition $n$ microscopic coordinates into $m$ nonempty groups $C_i$. Write $z_i$ for the arithmetic mean over group $i$. Let
+\[
+ D_i(z)=k_i z_i^{d_i},\qquad T(z)=(I+H)z-D(z)
+\]
+where $d_i\ge3$ is odd, $a_i,k_i>0$, and the off-diagonal entries of $H$ are nonnegative. A coordinate $j\in C_i$ evolves by
+\begin{equation}
+ x_j^+=T_i(z)+\rho_i(x_j-z_i)
+ +\frac{a_i}{2}\left[p\left(1-\frac{(x_j-z_i)^2}{4}\right)+w_t\right].
+ \label{eq:micro}
+\end{equation}
+The initial state is arbitrary in $[-1,1]^n$. We see $y=x(0)+v$ once. Assume $\|v\|_\infty\le\epsilon$, $|p|,|w_t|\le\epsilon$, $0<\epsilon\le\epsilon_0<1$. The bias $p$ is constant along each trajectory. At a given date the disturbance is common to all groups. We require
+\begin{equation}
+ 0\le\rho_i<1,\qquad
+ 1+H_{ii}-d_i k_i2^{d_i-1}\ge\rho_i,\qquad
+ \sum_jH_{ij}+\epsilon_0a_i<k_i .
+ \label{eq:hyp}
+\end{equation}
+The unforced microscopic update is monotone on the box. Within a group its cross derivative is $(\partial_i T_i-\rho_i)/|C_i|$, with an extra $\rho_i$ on the diagonal. The forcing magnitude is at most $b_i=\epsilon a_i$. Evaluating at the two opposite corners proves invariance of the box. Thus
+\[
+ |z^+-T(z)|\le b .
+\]
+Synchrony within each group is preserved. Taking $p=w_t=\epsilon$ or $p=w_t=-\epsilon$ realizes simultaneous extreme forcing of the same sign on that invariant subspace.
+
+If the equations are supplied as rational polynomials, the pure powers of highest degree in a row identify exactly the coordinates of its group because the forcing is at most quadratic in the state. Check that the recovered sets form a partition. Averaging the equations identifies $H,k,d,a$ by their linear, highest-degree and forcing coefficients. The unforced difference of two rows of a group identifies $\rho_i$, set to zero for a singleton. Finally check every polynomial coefficient and \eqref{eq:hyp}. This test concerns the specified normal form only.
+
+\section{Sharp radii and a transient maximum}
+Write $\mathbf1$ for the all-ones vector. Define
+\[
+ R(r)=T(r)+b,\quad r_0=\epsilon\mathbf1,\quad r_{t+1}=R(r_t),\qquad
+ M_r(s)=\tfrac12\{T(s+r)+T(s-r)\}.
+\]
+\begin{theorem}\label{radii}
+At date $t$ the least worst absolute error for $z_i$ is exactly $r_{t,i}$. The same predictor achieves all these guarantees. Initialize $s_0$ by clipping each group's mean reading to $[-1,1]$. Iterate $s_{t+1}=M_{r_t}(s_t)$ and report $s_t$. The optimal uniform error on any prescribed set of dates is the supremum of $\|r_t\|_\infty$ over that set.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:hyp} the map $T$ is monotone on $[-2,2]^m$, $R$ maps the positive unit box to itself and $M_r$ is odd and monotone on the unit box for $0\le r\le\mathbf1$. Its maximum is at most $T(\mathbf1)<\mathbf1$ by the binomial expansion. If $|z-s|\le r$ then $T(s-r)-b\le z^+\le T(s+r)+b$. The center is $M_r(s)$ and the half-width is at most $R(r)$ since
+\[
+ \frac{(s_i+r_i)^{d_i}-(s_i-r_i)^{d_i}}2
+ =\sum_{\ell\ {\rm odd}}\binom{d_i}\ell s_i^{d_i-\ell}r_i^\ell\ge r_i^{d_i}.
+\]
+Clipping the initial means does not increase error. Induction proves sufficiency. For necessity take all microscopic coordinates initially $+\epsilon$ or all $-\epsilon$ with the same respective signs for the extreme bias and disturbances. Both can give $y=0$. Their means are exactly $\pm r_t$ at every time, so half the separation is necessary.
+\end{proof}
+
+A limit computation alone can miss the uniform guarantee. Consider two singleton groups with $\epsilon=\epsilon_0=1/4$ and
+\[
+ x_1^+=x_1/2-x_1^3/64+(p+w_t)/256,\qquad
+ x_2^+=x_1/4+3x_2/4-x_2^3/32+(p+w_t)/64.
+\]
+These coefficients satisfy \eqref{eq:hyp}. The first two steps of the radius iteration are
+\[
+ \begin{gathered} r_1=(519/4096,527/2048),\\
+ r_2=(287086139561/4398046511104,\ 63758052561/274877906944).\end{gathered}
+\]
+Both components of $r_2$ are below those of $r_1$ and below $1/4$. Monotonicity bounds all subsequent terms by $r_2$. The unique worst date is one and the excess over the initial error is $15/2048$.
+
+\section{An autonomous predictor with minimal continuous dimension}
+\begin{theorem}
+A compact state space in $\R^m$ with Lipschitz initialization, autonomous update and readout attains Theorem~\ref{radii} without an external clock. Any continuous initialization into fewer than $m$ real coordinates incurs worst error at least one if the target includes all group means at time zero.
+\end{theorem}
+\begin{proof}
+Define $\beta=\min_i b_i>0$, $q=1-\beta\in(0,1)$ and
+\[
+ A(r)=I+H-\operatorname{diag}(d_i k_i r_i^{d_i-1}).
+\]
+On the two boxes above, $0\le DM_r(s)\le A(r)$ entrywise. For the upper bound average the even powers of $s_i\pm r_i$. Their average is at least $r_i^{d_i-1}$. Integrating on the segment from zero gives $|M_r(s)|\le A(r)|s|$. Also
+\[
+ A(r_t)r_t=r_{t+1}-b-\big((d_i-1)D_i(r_t)\big)_i\le q r_{t+1}.
+\]
+It follows that $|s_t|\le q^t r_t/\epsilon$.
+
+Let $e_1$ be the first basis vector and $\lambda=\epsilon\beta/4$. Form the state space
+\[
+ \{0\}\ \cup\ \bigcup_{t\ge0}S_t,\qquad
+ S_t=\{q^t e_1+\lambda s:\ |s|\le\mathbf1,\ |s|\le q^t r_t/\epsilon\}.
+\]
+Each layer is in a closed maximum-norm ball of radius $\beta q^t/4$ about $q^t e_1$. Later layers are at least $\beta q^t/2$ away from it. These compact layers accumulate only at zero. Initialize at $e_1+\lambda s_0$. The layer determines $t$ and hence $r_t$. On layer $t$ recover $s$ by the inverse affine formula, return it, and update to $q^{t+1}e_1+\lambda M_{r_t}(s)$. The center estimates prove membership in the next layer. At zero return zero and stay there.
+
+Within a layer the Lipschitz constants are bounded by $1/\lambda$ for readout and $\|I+H\|_\infty$ for update. Between layers $t<j$ the output gap is at most $2q^t/\epsilon$ and the next-state gap at most $2(1+\beta/4)q^{t+1}$. Divide by the separation bound. The comparison with zero has the same uniform control.
+
+For necessity, restrict to synchronized groups, zero measurement error and group values on the boundary of the $m$-cube. By Borsuk--Ulam applied through the odd radial homeomorphism from the sphere, any continuous map to $\R^{m-1}$ identifies opposite points. At least one coordinate has gap two. A common report there costs at least one. In contrast $\sup_t\|r_t\|_\infty\le\max(\epsilon,\|R(\mathbf1)\|_\infty)<1$.
+\end{proof}
+The state dimension counts real coordinates. Extracting a layer and recomputing $r_t$ can require growing precision and work. The construction does not provide a fixed-size floating-point implementation.
+\section{Certifying the infinite horizon}
+Let $w_0=\mathbf1$ and $w_{t+1}=R(w_t)$, reusing $w$ here for a vector upper sequence. It decreases, and $r_j\le w_N$ for all $j\ge N$. Each row of $R$ is concave on the positive box. The tangent bound and the earlier relative estimate imply
+\[
+ 0\le w_{t+1}-r_{t+1}\le A(r_t)(w_t-r_t),\qquad
+ w_N-r_N\le (\epsilon^{-1}-1)q^N r_N .
+\]
+Thus $r_t$ converges to the same fixed point as $w_t$. If $r_N\le r_{N-1}$, the maximum has already been attained in the finite prefix.
+
+\begin{theorem}
+For rational data and any rational tolerance $\tau>0$, fixed-precision outward rounding of the radius iteration gives terminating enclosures of every $E_i=\sup_t r_{t,i}$ with widths below $\tau$.
+\end{theorem}
+\begin{proof}
+Let $\alpha=\min(1/4,\tau/4)$ and choose a dyadic mesh $h\le\alpha\beta$. Starting at the exact initial values, iterate $R$ with downward and upward rounding for $r_t$, obtaining $l_t,u_t$, and upward rounding for $w_t$, obtaining $v_t$. Evaluate at rational endpoints before rounding. The mesh includes zero and one. For any exact iterate $x$ suppose $(1-\alpha)x\le l\le x\le u\le(1+\alpha)x$. Then
+\[
+ R(l)\ge(1-\alpha)R(x)+\alpha b,\qquad
+ R(u)\le R(x)+\alpha A(x)x\le(1+\alpha)R(x)-\alpha b.
+\]
+The first bound uses concavity and $R(0)=b$. The second uses the supporting tangent at $x$ and $A(x)\ge0$. The mesh fits the margins, giving the same relative bounds after rounding at every step. With componentwise maxima define
+\[
+ L_N=\max_{t\le N}l_t,\qquad U_N=\max\left(v_N,\max_{t\le N}u_t\right).
+\]
+Then $L_N\le E\le U_N$ and
+$\|U_N-L_N\|_\infty\le2\alpha+(\epsilon^{-1}-1)q^N$.
+Since $q<1$ this is eventually below $\tau$.
+\end{proof}
+
+The fixed precision applies to the radius enclosure alone. The bound can be slow for a small forcing floor. The accompanying exact script checks the transient example and encloses its all-time maximum with an outward mesh. The assumptions on the sign structure, shared extremal inputs and initial box are used in the proof. For a restricted initial set the lower pair need not be admissible.
+
+\begin{thebibliography}{9}
+\bibitem{as} D. Angeli and E. D. Sontag, Monotone control systems, IEEE Trans. Automat. Control 48 (2003), 1684--1698.
+\bibitem{bu} K. Borsuk, Drei S\"atze \"uber die $n$-dimensionale euklidische Sph\"are, Fund. Math. 20 (1933), 177--190.
+\end{thebibliography}
+\end{document}

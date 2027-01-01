@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{How the Requested Time Changes the Exact Communication Cost of a Ring Mean}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two monotone ternary cellular automata we determine the number of messages required to predict a prescribed future mean to a specified precision. The formula holds for a family of ring sizes and errors and exhibits a sequence of exact changes with the prediction horizon. We also obtain the exact joint cost of the first mean and the eventual mean. At size $10^8$ and absolute error $0.01$, the first mean requires 100 messages and the eventual mean 26. Joint transmission takes 425 messages. The proof combines an extinction bound with explicit separated trajectories, keeping the integer endpoint effects of an inclusive error tolerance.
+\end{abstract}
+
+\section{Problem and results}
+A periodic word $x$ of length $N$ has symbols in $\{0,1,2\}$. At each synchronous update the sum of the two neighbors and the center indexes the seven outputs $0000122$, starting at index zero. We call this rule 2025. Complementing every symbol by $x_i\mapsto2-x_i$ conjugates it to rule 2169, with outputs $0012222$. Write $S_t$ for the sum at time $t$. A sender observes the complete initial word, sends a single fixed-length table address and the receiver estimates $S_t/N$ at the requested positive time or times. Targets are specified before transmission. The maximum absolute error at each requested time is at most $\varepsilon$ on every word, with equality allowed.
+
+\begin{theorem}
+Let $m\ge1$ be an integer and $H\ge8m+8$ an even integer. Take $N=2mH$ and $\varepsilon=1/(4m)$. For either rule the mean is constant from time $N$ onward. For one public time $t\ge1$ the least number of messages is
+\[
+ M(t)=m+1+\min\left\{3m-1,
+              \left\lfloor\frac{2\max(N-t,0)}{H+1}\right\rfloor\right\}.
+\]
+For the first and eventual means together the least number is
+\[
+ M(1,N)=4m+\frac{m(m+1)}2.
+\]
+\end{theorem}
+
+The cost in bits is the ceiling of the base-two logarithm. A row may contain any real numbers. As in the usual covering and separation inequalities for metric entropy \cite{entropy}, a target family fits in one row exactly when each coordinate has diameter at most twice the tolerance. Indeed the triangle inequality is necessary and the midpoint in each column suffices. In integer sums this means diameter at most $2N\varepsilon=H$. This manuscript gives a common parameterization of the one-time and two-time project calculations \cite{project}. The stated arithmetic assumptions simplify the construction and are sufficient conditions.
+
+\section{Extinction and persistent configurations}
+Work with rule 2025. Its table is nondecreasing, so coordinatewise order is preserved. A pair of adjacent zeros remains zero. A lone zero surrounded by twos becomes a one, an exception important for timing.
+
+\begin{lemma}
+For each $t\ge1$, with $U=2\max(N-t,0)$, every initial state is in one of two classes:
+\begin{enumerate}
+\item $S_t\le U$ at all positive times, reaching zero by $N$.
+\item $3N/2\le S_1\le S_t\le 2N$ at all positive times, with $S_t=S_N$ for $t\ge N$.
+\end{enumerate}
+A word is in the first case exactly when it contains one of the patterns $0,111,1121,1211$.
+\end{lemma}
+\begin{proof}
+Start with one zero and otherwise twos. The three cells around the zero become $111$, then $101$, then $000$, with other cells still twos. A run of $b\ge4$ twos between permanent zeros becomes $1\,2^{b-2}1$ and then $0\,2^{b-2}0$. A run of length three evolves as $222\to121\to010\to000$, length two as $22\to11\to00$, and length one vanishes immediately. Thus the single-zero trajectory satisfies the low bound, with equality for $2\le t\le N-2$ and a positive sum at $N-1$.
+
+An initial zero is covered by comparison with this maximal word. A triple $111$ is dominated by its first frame after a rotation. A word without zero or $111$ containing $1121$ must have a preceding 2, so three consecutive outputs are 1. Reflection handles $1211$. Its first frame is thus dominated by the first frame of the single-zero trajectory.
+
+In every remaining word each pair $11$ has at least two twos on either side. Each such pair persists and its adjacent twos stay twos. The other ones are isolated. Outside the pairs, a one at the next step occurs exactly at the middle of $121$, since an isolated one between twos becomes a two. Hence a maximal alternating chain of $v$ isolated ones separated by single twos yields $v-1$ isolated ones in the succeeding frame. Different chains cannot merge, because at a gap of two or more twos both chains recede. The same reasoning applies across the cyclic seam. The exceptional strictly alternating ring flips and has constant sum. Thus the number of ones never increases and has stabilized by $N$. Assigning at least one following two per isolated one and at least two per pair proves the lower bound $3N/2$.
+\end{proof}
+
+This also shows the uniform stabilization time $N$ is sharp, even if only the sum is requested.
+
+\section{A single announced time}
+Put $k=\min(3m-1,\lfloor U/(H+1)\rfloor)$. For $k=3m-1$, partition all $2N+1$ integer sums into groups of $H+1$ consecutive integers. At most $4m$ groups suffice. For $k<3m-1$, group $[0,U]$ separately in $k+1$ groups and $[3N/2,2N]$ in $m$ groups since the latter has $mH+1$ integers. Midpoints divided by $N$ realize the upper bound in both cases.
+
+For separation, use $m$ stationary words with sums $2N-j(H+2)$, $0\le j<m$. Each consists of $j(H+2)/2$ copies of $1122$ padded with twos. The required length $2(m-1)(H+2)$ is at most $N$. The pattern is fixed by the update table.
+
+In the low class start with zero and seek $v=j(H+1)$ for $1\le j\le k$. When $U-v\ge5$, take $b=t+\lfloor v/2\rfloor$. For even $v$ use $b$ consecutive twos and fill the rest with zeros. For odd $v$ put a single one immediately before the run and fill the rest with zeros. In both cases at least two zeros remain adjacent. The pure run evolution in the lemma gives sum $2(b-t)$ at the requested time. In the odd case $1\,2^b$ becomes $0\,2^{b-1}1$ within its original interval, and reflection repeats this step from the opposite end. Hence its sum is $2(b-t)+1$. The runs remain long enough throughout because $\lfloor v/2\rfloor\ge 2$.
+
+If $0\le U-v<5$, the index must be $k$. Use the single-zero word instead, whose sum is $U$ since $H+1\le U\le(3m-1)(H+1)+4$ forces $2\le t\le N-2$. This replacement can only increase separation from the previous point. The gap between the two lists is at least
+\[
+ 2N-(m-1)(H+2)-(3m-1)(H+1)-4=2H-5m-1>H .
+\]
+We have $m+k+1$ separated targets, proving the first formula.
+
+\section{Two requested times in one address}
+Use deficit coordinates $(x,y)=(2N-S_N,2N-S_1)$. In the low class $x=2N$, and $4m$ groups suffice for $y$. In the persistent class $0\le x\le y\le mH$. Divide each axis into the same $m$ consecutive groups of $H+1$ integers, truncating the last. Only the upper triangular pairs of groups are needed. This proves the upper bound.
+
+Set $d=H+2$. We realize all of the following pairs:
+\[
+ (2N,8+di)\quad(0\le i<4m),\qquad
+ (di,dj)\quad(0\le i\le j<m).
+\]
+For the first list take $r=3+di/2$ consecutive zeros and otherwise twos. Since $H\ge8m+8$, there are at least two twos. The zero run persists, and the two boundary twos become ones. This gives $y=2r+2$ and eventual extinction.
+
+For the second list put $a=di/2$ and $u=d(j-i)$. Concatenate $a$ copies of $1122$, then $u+1$ copies of $12$, then one extra 2, and pad the ring with twos. Length $4a+2u+3=2dj+3$ fits. The permanent pairs of ones contribute $2a$ to both deficits, while the alternating chain contributes $u$ at the first frame and vanishes later. Within either list distinct points differ by at least $d$ in some coordinate. Between lists the difference in $x$ exceeds $H$. This proves the joint formula. Complementing the initial state and replacing each decoded mean $c$ by $2-c$ proves both claims for rule 2169.
+
+\section{Example, scope and verification}
+At $m=25$ and $H=2\,000\,000$ the ring has $10^8$ cells. For $1\le j\le74$, the final time with at least $26+j$ messages is $N-\lceil j(H+1)/2\rceil$. The exact bit transitions are
+\[
+\begin{array}{c|c|c}
+\text{public time}&\text{message range}&\text{bits}\\\hline
+1\text{ to }60\,999\,980 &65\text{--}100&7\\
+60\,999\,981\text{ to }92\,999\,996 &33\text{--}64&6\\
+92\,999\,997\text{ onward}&26\text{--}32&5
+\end{array}
+\]
+Independent fixed-length reports of the first and eventual means require $7+5=12$ bits, whereas 425 jointly designed rows take nine. The joint lower bound also applies to a report of every positive time. The matching upper bound is specific to the two requested times. The coding model measures communication only and assumes the sender can determine the requested sums.
+
+Run \texttt{python3 -B check.py} for exhaustive small-ring dynamics, run tests, explicit joint constructions on smaller instances and integer transition checks. These tests supplement the proof, which holds for the full parameter family without an exhaustive large-ring simulation.
+\begin{thebibliography}{9}
+\bibitem{entropy} A. N. Kolmogorov and V. M. Tikhomirov.
+$\varepsilon$-entropy and $\varepsilon$-capacity of sets in function spaces.
+\emph{Uspekhi Matematicheskikh Nauk} 14(2), 1959, 3--86.
+\bibitem{project} SimonkingCat. \emph{Chaos exit risk}, December 2026. Project records on alternating segments and a prescribed time in round 30, and joint coding in \texttt{FUSION.md}.
+\end{thebibliography}
+\end{document}

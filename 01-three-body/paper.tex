@@ -1,0 +1,494 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,titlesec}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{ink}{HTML}{142F43}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={How many observations predict Newtonian three-body distances?},
+pdfauthor={SimonkingCat}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}SimonkingCat\hspace{6pt}/\hspace{6pt} Three-body distances}
+\fancyhead[R]{\small\sffamily\color{sea}RESEARCH MANUSCRIPT \quad 1 JAN 2027}
+\fancyfoot[L]{\footnotesize\sffamily\color{sea}SHORT-TIME PREDICTION \quad / \quad VERSION 1}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{sea}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.7ex}{.7ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\D}{\Delta}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\thinrule}{\par\noindent{\color{sea}\rule{\linewidth}{.65pt}}\par}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\small\color{sea}\noindent CELESTIAL MECHANICS\hfill RESEARCH MANUSCRIPT \quad / \quad V1}
+\thinrule
+\vspace{2.5mm}
+{\noindent\fontsize{24}{27}\selectfont\sffamily\bfseries\color{ink}
+How many observations predict\\Newtonian three-body distances?\par}
+\vspace{1.5mm}
+{\noindent\large\sffamily\color{sea}Sharp short-time bounds and a tidal measurement\par}
+\vspace{4mm}
+\noindent\textbf{SimonkingCat}\hfill 1 January 2027\par
+\vspace{2mm}
+\noindent\textbf{Abstract.}
+We ask how much of the past of a Newtonian triple is needed to predict its future mutual distances. Masses are known. We work uniformly on a compact set separated from initial collision, including equilateral and collinear triangles. The sharp order of the distance jet is three in a plane and five in space. A short history of four or six simultaneous range measurements, respectively, attains the minimax order of continuous monitoring under bounded errors. We give matching lower bounds for the closest distance over the forecast interval. Three predetermined dates in the plane can fail even at zero noise. In space, five can fail for labelled paths if two masses coincide. We also isolate the missing skew component of the position--velocity Gram data using a scalar formed from two spatial derivatives of the external potential. With this extra observation, three spatial range frames are necessary and sufficient, even allowing deterministic adaptive dates. Finally, retaining an exact forecast of one specified edge by continuously encoding the full state requires seven real numbers in the plane and nine in space.
+
+\section{What can a range history tell us?}
+At a single instant the lengths of a triangle give its shape and scale. Their first derivatives describe how those lengths are changing. The second derivatives already determine the inner products of the relative velocities. Why might a forecast still fail? One signed cross term remains. At an equilateral configuration even the next derivative may fail to reveal it. We track the effect of that term on the forecast and construct trajectories that attain the resulting bounds.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Setting & Highest derivative & Sufficient frames & Matching frame lower bound\\
+\midrule
+Plane, ranges alone & 3 & 4 & Fixed dates, either target\\
+Space, ranges alone & 5 & 6 & Fixed dates, equal pair, paths\\
+Space, added scalar & 2 plus scalar & 3 & Adaptive dates, either target\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent A frame contains all three labelled lengths. The derivative column includes order zero. Counts refer to exact short-window prediction. The extra scalar requires separate field measurements. The dimension of a continuous representation of a fully known state is a different quantity, treated in Section~\ref{sec:memory}.
+
+\medskip
+\noindent{\small\color{ink}\textbf{Status.} Project manuscript with AI-assisted derivation, writing and verification. No external peer review is implied. Section~\ref{sec:scope} specifies which finite identities are machine checked.}
+\newpage
+\section{Model, loss and classical reduction}\label{sec:model}
+Let $q_i(t)\in\R^d$, $d=2,3$, satisfy
+\[
+ \ddot q_i=G\sum_{j\ne i}m_j\frac{q_j-q_i}{|q_j-q_i|^3},\qquad G,m_1,m_2,m_3>0 .
+\]
+Masses, units and $G$ are fixed. We remove common translations and boosts. Write $x=q_2-q_1$, $y=q_3-q_1$, $a=\dot x$, $b=\dot y$. Let $\K_d$ consist of all relative states with three initial lengths in $[1/2,3]$ and three relative speeds at most 10. Neither energy nor angular momentum is prescribed. Compactness and smooth dependence give a common tube for $|t|\le t_0\le1$ with lengths bounded away from zero and all fixed-order derivatives bounded. We may decrease $t_0$ finitely many times.
+
+\subsection{Two forecast targets}
+Write $d_e=|q_i-q_j|$, $s_e=d_e^2$ for edges $e=12,13,23$. We forecast the three labelled paths on $[0,T]$ in uniform norm, or the scalar
+\[
+ F_T=\min_{0\le t\le T,\,e}d_e(t).
+\]
+A record gives the lengths at dates in $[-h,0]$ up to individual errors of absolute value at most $\varepsilon\in[0,1]$. Throughout, $0<h\le T\le t_0$ unless stated otherwise. No distribution or independence is assumed. Risk is the infimum over deterministic estimators of the largest loss over initial states and admissible errors. A pair with componentwise observation gaps at most twice the respective error bounds shares a midpoint record. Half its target gap lower-bounds the risk. Conversely, any compatible prediction incurs at most the diameter of the compatible outputs. Squaring and taking square roots are uniformly Lipschitz here. Taking the minimum has Lipschitz constant one. All comparison constants may depend on the fixed physical parameters and class.
+
+\subsection{The unresolved coordinate}
+Put $X=[x,y]$, $V=[a,b]$, $Y=[X,V]$, and
+\[
+ K=Y\T Y=\begin{pmatrix}S&B\\B\T&C\end{pmatrix},\quad
+ P=S',\quad Q=P/2,\quad B=Q+\beta J,\quad
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Thus $\beta=(y\cdot a-x\cdot b)/2$. The three squared lengths are $S_{11},S_{22},S_{11}+S_{22}-2S_{12}$. With $(p,q,r)=G(s_{12}^{-3/2},s_{13}^{-3/2},s_{23}^{-3/2})$, subtracting the equations gives
+\begin{equation}
+ X''=XA(S),\qquad A=
+ \begin{pmatrix}-(m_1+m_2)p-m_3r&m_2(r-p)\\
+ m_3(r-q)&-(m_1+m_3)q-m_2r\end{pmatrix}.
+ \label{eq:A}
+\end{equation}
+Consequently $K'=M\T K+KM$ with $M=\left(\begin{smallmatrix}0&A\\I&0\end{smallmatrix}\right)$ and
+\begin{equation}
+ S''=2C+A\T S+SA,\qquad B'=C+SA,\qquad C'=A\T B+B\T A .
+ \label{eq:blocks}
+\end{equation}
+These are versions of the classical inner-product reduction \cite{albouy,mm,kol}. They show why $S,P,S''$ leave only $\beta$ undetermined. On compact tubes, differences of $K(0)$ control every fixed-order output derivative difference by the smooth closed system.
+\newpage
+\section{Uniform closure through the equilateral locus}\label{sec:jet}
+Let $S_i=S^{(i)}$ at the time under consideration and $Z_k=(S_0,\ldots,S_k)$. Write $\D$ for a difference of two solutions. Set $g(D)=2(D\T J-JD)$. Its value at $A$ has diagonal $4m_3(r-q),-4m_2(r-p)$. For $0\le j\le3$,
+\begin{equation}
+ S_{j+3}=f_j(Z_{j+2})+\beta\,g(A^{(j)}).
+ \label{eq:skew}
+\end{equation}
+Here $f_j$ is smooth wherever the squared lengths are positive. Indeed, differentiate the first equation of \eqref{eq:blocks} once, substitute $C'$, then differentiate $j$ more times. Only the undifferentiated $B$ retains its unknown skew part. Every positive derivative of $B$ is obtained from $C+SA$, with $C$ expressed using $S''$.
+
+\begin{theorem}[Sharp jet orders]\label{th:jet}
+Set $k=3$ in a plane and $k=5$ in space. Uniformly for pairs of states in the tube,
+\begin{equation}
+ \norm{\D S_{k+1}}\le C_*\norm{\D Z_k}.
+ \label{eq:lip}
+\end{equation}
+Consequently $Z_k$ determines the future ranges up to the first collision. For each dimension $Z_{k-1}$ can correspond to different future closest distances.
+\end{theorem}
+\begin{proof}
+In a plane with $S>0$, $X$ is invertible, so $C=B\T S^{-1}B$. Put $c=\tr(S^{-1}P)/2$, $E=P-cS$ and $\sym U=(U+U\T)/2$. The identity
+\begin{equation}
+ \boxed{\ \beta E=-\sym\big((C-QS^{-1}Q)JS\big)\ }
+ \label{eq:plane}
+\end{equation}
+follows by expanding in $\beta$. The quadratic term before right multiplication is $\beta^2 S/\det S$, and $SJS=(\det S)J$. For the linear term use $JUJ=U\T-\tr(U)I$. Since $A$ is homogeneous of degree $-3/2$ in $S$,
+\[
+ \beta g(A')=-\tfrac32 c\,\beta g(A)+g\big(DA(S)[\beta E]\big).
+\]
+Equations \eqref{eq:skew} and \eqref{eq:plane} now give $S_4$ smoothly from $Z_3$, even at the equilateral locus. Near a collinear triangle, some diagonal entry of $g(A)$ is nonzero. Solve for $\beta$ using that entry of $S_3-f_0$. These local smooth formulas imply the uniform bound on the compact jet image by a finite cover for nearby pairs and boundedness for separated pairs.
+
+In space, \eqref{eq:skew} gives $|\D\beta|\norm{g(A^{(j)})}\lesssim\norm{\D Z_5}$ for $j=0,1,2$ on either trajectory, by subtraction and boundedness of $\beta$. We claim
+\begin{equation}
+ \norm{g(A''')}\lesssim\sum_{j=0}^2\norm{g(A^{(j)})}.
+ \label{eq:project}
+\end{equation}
+Use the three vectors of derivatives of $(p,q,r)$ of orders zero through two as smooth coordinates for $Z_2$. The inverse follows by differentiating $s=(G/p)^{2/3}$ and its analogues. Project each vector onto its componentwise mean while keeping $\beta$ fixed. The displacement is controlled by the right side of \eqref{eq:project} via the diagonal entries of $g$. Along the segment the zeroth coordinates stay positive. Use \eqref{eq:skew} to compute $S_3$ and hence $g(A''')$ smoothly there.
+\newpage
+At the projection $S_0,S_1,S_2$ are multiples of $H=\left(\begin{smallmatrix}1&1/2\\1/2&1\end{smallmatrix}\right)$, and $A,A'$ are scalar matrices. By \eqref{eq:blocks}, $C,C'$ and $S_3$ are multiples of $H$. Hence $A'''$ is scalar and $g(A''')=0$. The mean value estimate on these compact segments proves \eqref{eq:project}. Applying \eqref{eq:skew} with $j=3$ gives \eqref{eq:lip} without division by a small side difference.
+
+Gronwall's inequality applied to $Z_k$ gives uniqueness of the future ranges. Continuing on successive compact collision-free intervals proves the stated continuation. The two sharpness examples are rows 3 and 5 in Section~\ref{sec:pairs}.
+\end{proof}
+
+\section{What bounded noise costs}\label{sec:rate}
+Let $\mathcal R_n$ use $n$ equally spaced frames including both endpoints of the history, and $\mathcal R_\infty$ the entire history. Define
+\begin{equation}
+ B_k(h,T,\varepsilon)=\max_{0\le j\le k}T^j\min(1,\varepsilon/h^j).
+ \label{eq:B}
+\end{equation}
+\begin{theorem}[Short histories]\label{th:rates}
+For either forecast target, on $\K_d$ and with $k$ from Theorem~\ref{th:jet},
+\[
+ \mathcal R_{k+1}\asymp\mathcal R_\infty\asymp B_k(h,T,\varepsilon).
+\]
+In particular the frames suffice exactly for noiseless observations. For $\varepsilon\le h^k$ the common scale is $\varepsilon(T/h)^k$.
+\end{theorem}
+\begin{proof}[Upper bound]
+Take two compatible trajectories, $y=\D s$ and $U=\max_{j\le k}h^j\norm{y^{(j)}(0)}/j!$. Equation \eqref{eq:lip}, the linear equivalence of $s,S$ and Gronwall give
+\[
+ \sup_{[-h,T]}\norm{y^{(k+1)}}\lesssim \norm{\D Z_k(0)}\lesssim h^{-k}U .
+\]
+Taylor expansion at zero to order $k$ thus has remainder at most $ChU$ on the history. At the nodes $-ih/k$ the differences have norm $O(\varepsilon)$. Inverting the fixed Vandermonde matrix on $-i/k$ gives $U\le C_1\varepsilon+C_2 h U$. Choose $t_0$ so $C_2t_0\le1/2$. Combining with uniform bounds gives
+\[
+ \norm{\D S_j(0)}\lesssim\min(1,\varepsilon/h^j),\quad 0\le j\le k.
+\]
+On the future interval the same Taylor remainder is at most $CT^{k+1}\min(1,\varepsilon/h^k)$, controlled by \eqref{eq:B}. The compatible output diameter gives the upper bound for either target. The proof uses only the stated nodes, so the upper bound applies to continuous monitoring as well.
+\end{proof}
+
+\noindent\textbf{How to use the scale.}
+For a tolerated error $\delta$, the relevant test is a bound on each $T^j\min(1,\varepsilon/h^j)$. In high precision a factor of two in $T/h$ multiplies the leading scale by eight in the plane and by 32 in space. These are factors for the rate, with unspecified comparison constants. A certified numerical forecast deadline for a particular triple would require those constants or a separate validated integration.
+\newpage
+\subsection{Matching trajectories for continuous monitoring}\label{sec:pairs}
+We give a lower bound for the scalar target. It also lower-bounds the path risk because taking the minimum of any path estimate cannot increase its error. For each row choose two genuine initial states by setting the signed variable $\alpha=+u,-u$, where $0<u\le1/8$. Take body 1 at the origin at rest at time zero. Rows 0--3 start with the other two positions $e_1,(4/3)e_2$, scaled as indicated. For each scaled position $w$ use the velocity in the table. Write $\D$ for the plus solution minus the minus solution.
+
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$j$ & Scale & Velocity & Coefficient of $ut^j$ in $\D d_{12}(t)$\\
+\midrule
+0 & $1+\alpha$ & $-w$ & $2$\\
+1 & $1$ & $(-1+\alpha)w$ & $2$\\
+2 & $1$ & $-w+(1+\alpha)Jw$ & $2$\\
+3 & $1$ & $-w+\alpha Jw$ & $-183Gm_3/1000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All lower orders agree on every edge. In row 2 the radial derivatives agree while the squared rotation rates differ by $4u$. In row 3 the two states have identical $S,P,C$, with $\D\beta=8u/3$. Inserting $q=27G/64$, $r=27G/125$ in \eqref{eq:skew} and dividing by $2\cdot3!$ gives the displayed coefficient. Edge 12 remains strictly shortest and decreasing for short times.
+
+For space add two rows. Use $(1,0,0)$ and $(1/2,\sqrt3/2,0)$ as positions, and the following velocities for the point $(w,z,0)$.
+\begin{center}
+\small
+\begin{tabular}{@{}clc@{}}
+\toprule
+$j$ & Velocity & Coefficient of $ut^j$ in $\D d_{13}(t)$\\
+\midrule
+4 & $(-2w-z-\alpha z,-w-2z+\alpha w,(1+\alpha)w+(1-\alpha)z)$ & $3Gm_2/8$\\
+5 & $(-w-\alpha z,-z+\alpha w,w-z/(3\sqrt3))$ & $-\sqrt3Gm_2/36$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both rows $P,C$ agree between the branches, $\D\beta=\sqrt3 u$, and $A$ is initially scalar. In row 4 the squared-length derivatives are $(-4,-4-\sqrt3,-4+\sqrt3)$. Thus $r'-p'=-3\sqrt3G/2$ and \eqref{eq:skew} first separates the pair at order four. In row 5 the first derivatives are all $-2$. The second derivatives are
+\[
+ 2(1+u^2-G\textstyle\sum_i m_i)(1,1,1)+2(1,1/9,4/9).
+\]
+Here $A'$ is scalar and $r''-p''=5G/3$. Equation \eqref{eq:skew} with $j=2$ gives the fifth-order coefficient. In both rows edge 13 decreases and becomes strictly shortest at every small positive time. These leading comparisons are uniform in $u$.
+
+\begin{proof}[Lower bound for Theorem~\ref{th:rates}]
+Smooth dependence gives an $O(u|t|^{j+1})$ remainder after the first nonzero term of each difference, by differentiating also in the signed parameter. Hence every row has history gap at most $C_juh^j$ and scalar target gap at least $c_juT^j$. Take $u$ a small fixed multiple of $\min(1,\varepsilon/h^j)$. The midpoint record is valid even for a continuous history. Maximizing the resulting lower bounds over $j$ proves the assertion. For zero noise the rate vanishes.
+\end{proof}
+\newpage
+\section{How much is lost by omitting one frame?}\label{sec:dates}
+Agreement of derivatives need not yield equality at prescribed dates. To prove that fewer observations can fail we solve the finite sampling equations themselves.
+
+\begin{theorem}[One frame short]\label{th:fixed}
+Take $k=3$ for either planar target. Alternatively, take $k=5$ for the spatial labelled paths with at least two masses equal. For any distinct predetermined $a_i\in[-h,0]$, $1\le i\le k$, the exact-data minimax error satisfies
+\begin{equation}
+ \mathcal R(a_1,\dots,a_k;T,0)\asymp \prod_{i=1}^k(T-a_i).
+ \label{eq:prod}
+\end{equation}
+The constants are independent of spacing. With errors bounded by $\varepsilon$, the optimal risk over at most $k$ predetermined dates is comparable to $\max(B_k,T^k)$.
+\end{theorem}
+For the noiseless upper bound interpolate each distance at these $k$ dates. The $k$th derivatives are uniformly bounded, and the interpolation product is largest at $T$. For the noisy upper bound choose $k$ equally spaced dates. Taylor expansion through degree $k-1$ now has remainder $O(h^k)$. Inversion at the normalized nodes and compactness give for compatible pairs
+\[
+ \norm{\D s^{(j)}(0)}\lesssim\min(1,\varepsilon/h^j)+h^{k-j},\qquad 0\le j<k.
+\]
+Use $h\le T$ and expand forward to obtain the bound. The noisy lower bound follows from \eqref{eq:prod} and continuous monitoring. It remains to construct the exact pairs.
+
+For a smooth difference $Y$ use successive divided differences $Y[a_1],Y[a_1,a_2],\dots$. These extend smoothly to coincident dates, with limit $Y^{(j)}(0)/j!$ for $j+1$ zero nodes. This follows by integrating the derivative over the interpolation simplex, or by taking divided differences of the convergent local power series. Vanishing of the successive differences for distinct nodes is equivalent to vanishing of the observations there.
+
+\subsection{Three arbitrary dates in a plane}
+Let $X_*=\diag(1,4/3)$, $S_*=X_*\T X_*$ and fix $0<b_*<1/8$. Use nine variables, namely symmetric matrices $U,D$ and scalars $l,n,z$. Set
+\[
+ S_\pm=S_*\pm U/2,\quad P_\pm=-2S_*+2W\pm D/2,\quad
+ W=\begin{pmatrix}l&n\\n&-16l/9\end{pmatrix},\quad \beta_\pm=z\pm b_* .
+\]
+Choose upper triangular $X_\pm$ with positive diagonal and $X_\pm\T X_\pm=S_\pm$, then $V_\pm=X_\pm^{-\mathsf T}(P_\pm/2+\beta_\pm J)$. At the origin these are the two row 3 states with rotation rates $\pm3b_*/4$. The successive differences of $Y=S_+-S_-$ for three zero dates are $U,D,\D S''/2$. Restricted to $U=D=0$, direct multiplication gives
+\[
+ \D S''/2=\D C=2b_*\begin{pmatrix}9(n+z)/8&-2l\\-2l&2(z-n)\end{pmatrix}.
+\]
+This last linear map is invertible, so the full nine-variable Jacobian is nonsingular. The implicit function theorem supplies solutions for every triple of sufficiently small dates. The pair stays in the interior of $\K_2$ with edge 12 shortest and decreasing. Its squared-length difference has third derivative bounded away from zero.
+\newpage
+Interpolation at the three zeros gives $|\D s_{12}(T)|\ge c\prod_i(T-a_i)$. Dividing by the sum of the lengths proves the required closest-distance lower bound, and hence the path lower bound.
+
+\subsection{Five arbitrary dates in space}
+Relabel so $m_2=m_3=m$. Swapping these bodies preserves the equations and swaps only the labels 12 and 13. We seek one solution with $f=s_{12}-s_{13}$ zero at all five dates but nonzero just afterwards. At the central state let the in-plane position and velocity matrices be $R$ and $-R+\omega JR$, respectively, with
+\[
+ R=\begin{pmatrix}1&1/2\\0&\sqrt3/2\end{pmatrix}.
+\]
+The normal positions are zero and the normal velocities are $(v,v)$ for fixed small $\omega,v>0$. Thus $S=H$, $P=-2H$, $\beta=\sqrt3\omega/2$ and
+\[
+ C=(1+\omega^2)H+v^2\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+Whenever $f,\ldots,f^{(j+2)}$ vanish at the initial time, the jets through that order agree with the swapped solution. Swapping negates $\beta$. Taking the first diagonal component of the difference in \eqref{eq:skew} gives
+\begin{equation}
+ f^{(j+3)}=8m\beta\big(r^{(j)}-p^{(j)}\big),\qquad j=0,1,2 .
+ \label{eq:swap}
+\end{equation}
+At the central state $s_{12}''=s_{13}''=s_{23}''+2v^2$, so $r''-p''=3Gv^2$. The first two applications of \eqref{eq:swap} give zero. The third gives
+\[
+ f^{(i)}(0)=0\ (0\le i\le4),\qquad f^{(5)}(0)=24Gm\beta v^2\ne0 .
+\]
+Keep the traces of $S,P$ and $\beta$ fixed. Allow the five coordinates
+\[
+ S_{11}-S_{22},\quad P_{11}-P_{22},\quad\zeta,\quad S_{12},\quad P_{12}
+\]
+to vary. Use the same triangular factor construction as in the plane and take normal velocities $(v+\zeta/2,v-\zeta/2)$. The first two coordinates are $f,f'$. The derivative of $f''$ in $\zeta$ is $4v$. On the manifold $f=f'=f''=0$, formula \eqref{eq:swap} gives $f'''=8m\beta(r-p)$, with derivative $24Gm\beta$ in $S_{12}$ and zero in $P_{12}$ at the center. Imposing $f'''=0$ fixes $S_{12}=1/2$. The last derivative of $f^{(4)}=8m\beta(r'-p')$ in $P_{12}$ is again $24Gm\beta$ since $s_{23}'=\tr P-2P_{12}$. All five pivots are nonzero.
+
+Replacing derivatives by successive divided differences divides the limiting rows by factorials. The implicit function theorem therefore places five zeros at any prescribed close dates. The fifth derivative stays bounded away from zero. Interpolation gives the product lower bound at $T$, proving Theorem~\ref{th:fixed}. Fewer distinct dates can be padded. Swapping preserves $F_T$, so this proof gives no six-frame lower bound for that scalar. The all-distinct-mass and adaptive spatial range-only questions remain open here.
+\newpage
+\section{A scalar from the external gravitational field}\label{sec:tide}
+\subsection{Two possible Gram completions}
+Why add an observation? With $S,P,C$ fixed, set $K(\beta)$ as in Section~\ref{sec:model}. Its derivative $D$ has zero diagonal blocks and upper right block $J$, lower left $-J$. Thus $D^2=I$. Feasible matrices are positive semidefinite and singular in space. If two distinct values $\beta_-<\beta_+$ are feasible, their kernels intersect trivially since $D$ is invertible. Any strict convex combination is positive definite. There can be at most two feasible values, and for a nonzero kernel vector $n$ the sign of
+\[
+ n\T Dn=2(n_2n_3-n_1n_4)
+\]
+is positive at the lower endpoint and negative at the upper one, by testing the other matrix. A bit supplied by an observer of the full state suffices to select a branch. This argument does not explain how to acquire the bit from a physical measurement.
+
+\subsection{A frozen projection}
+Motivated by the projected potential derivatives in Section 2 of \cite{tidal}, we design an observable for the single missing cross term. Work in axes translating with body 1 without rotation, use the positive external potential, and put $\mu_i=Gm_i$. In this section write $\sigma=|x(0)|^2$, $\rho=|y(0)|$, $c=x(0)\cdot y(0)$, $u=x(0)\cdot a(0)$ and $w=y(0)\cdot b(0)$. Keep the direction vector and weights frozen at time zero. Define
+\begin{align}
+ D_i(t)&=\left.\partial_z^i\left(
+ \frac{\mu_2}{|x(t)-zx(0)|}+\frac{\mu_3}{|y(t)-zx(0)|}\right)\right|_{z=0},\quad i=2,3,\nonumber\\
+ L(t)&=\frac{15c}{2\rho^2}D_2(t)-D_3(t).
+ \label{eq:sensor}
+\end{align}
+\begin{lemma}[Nonvanishing gain]\label{lem:sensor}
+For every state in $\K_d$, including collinear states,
+\begin{align}
+ L'(0)&=\Gamma(P_{12}/2-\beta)+R_0,\qquad
+ \Gamma=\frac{9\mu_3\sigma}{\rho^5}\ge\frac{\mu_3}{108},\label{eq:gain}\\
+ R_0&=\frac{\mu_2}{|x(0)|^3}\left(24-\frac{45c}{\rho^2}\right)u
+ -\frac{15\mu_3 c}{2\rho^7}\left(3\sigma+\frac{c^2}{\rho^2}\right)w .\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+For a source $U(t)$ with $d=|U|$ and $k=x(0)\cdot U$, the individual derivatives per unit $\mu$ are $3k^2/d^5-\sigma/d^3$ and $15k^3/d^7-9\sigma k/d^5$. The first source contributes time derivatives $-6u/|x(0)|^3$ and $-24u/|x(0)|^3$. For the second, the coefficients of $x(0)\cdot b(0)$ are $6c/\rho^5$ and $45c^2/\rho^7-9\sigma/\rho^5$. The weight in \eqref{eq:sensor} cancels the quadratic contribution. The remaining radial terms yield $R_0$. Use $x\cdot b=P_{12}/2-\beta$ and the length bounds.
+\end{proof}
+\newpage
+\subsection{Calibration, a test case and the observation model}
+Given exact $S,P,C$ with two completions, an error bound $\eta$ on $L'(0)$ permits certain branch selection precisely when
+\[
+ 2\eta<\Gamma(\beta_+-\beta_-).
+\]
+This is the disjointness condition for two closed intervals. Take $\mu_i=1$, $x=e_1$, $y=2e_2$, $a=\pm e_2/2$, $b=\mp e_1$. The two states share $S,P,C$ and have $\beta=\pm1$. Both have $D_2'=0$, yet $L'(0)=\mp9/32$ and $s_{12}'''$ differs. Thus $\eta<9/32$ is sharp for this particular pair. If the two derivative inputs have errors $\eta_2,\eta_3$ and calibration is exact, then $\eta=15|c|\eta_2/(2\rho^2)+\eta_3$ is safe.
+
+Consider a receiver supplied with exactly one extra scalar, either $L'(0)$ ($\ell=0$) or $L(-h)$ ($\ell=1$), with absolute error at most $\eta\ge0$. The second option requires an archive of the two field tensors in a common orientation for later projection. The receiver does not see the raw tensors or the axis. In both models the scalar error includes calibration errors. This is a count of downstream observations. We make no assertion about the number of physical samples needed to produce them.
+
+\begin{theorem}[Two noise levels in space]\label{th:mixed}
+With six equally spaced frames or continuous range history and one of the above scalars, the minimax risk for either target is comparable to
+\begin{equation}
+ \boxed{\quad \max\left\{B_2,\ \max_{3\le j\le5}T^j
+ \min(1,\varepsilon/h^j,\eta/h^\ell)\right\}.\quad}
+ \label{eq:mixed}
+\end{equation}
+For $\eta=\varepsilon$, three frames at $-h,-h/2,0$ attain this rate, which is then $B_2$. With an exact scalar and exact ranges the minimum number of frames is three even for deterministic adaptive timing.
+\end{theorem}
+\begin{proof}[Upper estimates]
+For two states compatible with the record let
+\[
+ E=\max\big(\norm{\D S_0},\norm{\D S_1},\norm{\D S_2},|\D\beta|\big).
+\]
+This is comparable to $\norm{\D K(0)}$ by \eqref{eq:blocks}. Differences of fixed derivatives of $S$ and $L$ are $O(E)$ uniformly on the tube. Indeed $W(t)=x(0)\T X(t)$ satisfies $W''=WA$, with initial data the first rows of $S,B$. This supplies the necessary cross-time products in a smooth system. Quadratic interpolation at the three stated dates, or $-h,-2h/5,0$ on the six-frame grid, gives
+\begin{equation}
+ h^j\norm{\D S_j(0)}\lesssim\varepsilon+h^3 E,\qquad 0\le j\le2.
+ \label{eq:three}
+\end{equation}
+For $\ell=0$ the derivative gap is at most $2\eta$. For $\ell=1$, $L(0)$ is smooth in $S(0)$ alone. Expanding $L(-h)$ gives $|\D L'(0)|\lesssim(\eta+\varepsilon)/h+hE$. Using \eqref{eq:gain} and \eqref{eq:three} and absorbing $O(hE)$ yields
+\[
+ E\lesssim\min(1,\varepsilon/h^2+\eta/h^\ell).
+\]
+\newpage
+If $\eta=\varepsilon$, substituting back into \eqref{eq:three} bounds the right side by $C\varepsilon$. A forward quadratic expansion with remainder $O(T^3E)$ gives the three-frame assertion. At zero errors $E=0$. With six frames the separate estimate in Theorem~\ref{th:rates} bounds the first three terms by $CB_2$. For $3\le j\le5$ use the smaller of $O(E)$ and $O(\min(1,\varepsilon/h^j))$. The $\varepsilon/h^2$ contribution after capping at one is covered by $B_2$. The sixth derivative difference is $O(\min(E,1,\varepsilon/h^5))$ by \eqref{eq:lip}, so its remainder is covered as well.
+\end{proof}
+
+\subsection{Sharpness with a perfect auxiliary channel}
+\begin{proof}[Lower estimates for \eqref{eq:mixed}]
+For $j=3,4,5$ use the pairs of Section~\ref{sec:pairs}. They have common initial positions and $L(0)$. The scalar gap is $O(uh^\ell)$ by smooth dependence. Choosing $u$ a small multiple of $\min(1,\varepsilon/h^j,\eta/h^\ell)$ gives all three high-order terms. A zero term requires no example.
+
+For the first three terms we need pairs that can keep the scalar exactly fixed. Set $x_*=e_1$, $y_*=(4/3)e_2$, and evaluate $\Gamma_*$ at those positions. The two choices are $\alpha=\pm u$ with $u$ small and $\lambda=1+\alpha$.
+\begin{center}\small
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$j$ & $x$ & $y$ & $a$ & $b$\\
+\midrule
+0 & $\lambda x_*$ & $\lambda y_*$ & $-\lambda^2 x_*$ & $-\lambda^2 y_*$\\
+1 & $x_*$ & $y_*$ & $(-1+\alpha)e_1$ & $-y_*-(24\mu_2/\Gamma_*)\alpha e_1$\\
+2 & $x_*$ & $y_*$ & $-x_*+(1+\alpha)e_3$ & $-y_*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row $L'(0)=-24\mu_2$ by \eqref{eq:gain}. The history gap is $O(uh^j)$, and the closest-distance difference is $2uT^j+O(uT^{j+1})$ because edge 12 remains shortest and inward. For row 2 its squared-speed gap is $4u$.
+
+To keep the archived reading exactly fixed, replace $y$ by $y+\delta e_1$ separately on each branch. Denote $L(-h)$ by $f(\delta,\alpha,h)$ with this change. At the common center the explicit spatial derivatives in Lemma~\ref{lem:sensor} give
+\[
+ \partial_\delta f(0,0,0)=15\mu_2/\rho^2+3\mu_3/(2\rho^5)>0,\qquad \rho=4/3 .
+\]
+The implicit function theorem gives a correction with $f(\delta,\alpha,h)=f(0,0,h)$ and $|\delta|\lesssim |f(0,\alpha,h)-f(0,0,h)|$. It is $O(u)$ in row 0 and $O(uh^2)$ in rows 1 and 2 since there both $L(0)$ and $L'(0)$ are independent of $\alpha$. These changes preserve the history bounds. They leave $x,a$ fixed, so the change of each target is $O(|\delta|T^2)$, smaller than the leading separation for sufficiently small windows. Taking $u$ a small multiple of $\min(1,\varepsilon/h^j)$ and using a common midpoint history proves the $B_2$ lower bound, even for $\eta=0$.
+\end{proof}
+\newpage
+\subsection{Why two frames fail even with adaptive dates}
+\begin{proof}[Minimality in Theorem~\ref{th:mixed}]
+Fix $0<u<1/8$ and start from the two uncorrected row 2 states in the table of Section~\ref{sec:tide}. Both have $S_*=\diag(1,16/9)$, $P_*=-2S_*$ and $\beta=0$. Their squared-length difference on edge 12 has second derivative $8u$. Keep the minus state fixed. On the plus state vary the seven coordinates $S,P,\beta$, realizing the planar components by the triangular construction of Section~\ref{sec:dates} and fixing the normal velocities at $(1+u,0)$.
+
+Given two dates $t_i=-\alpha_i h$, $0\le\alpha_i\le1$, replace the frames by $S(t_1),S[t_1,t_2]$. At $h=0$ these extend smoothly to $S,P$. For $\ell=0$ take the seventh observation to be $L'(0)$. For $\ell=1$ write $F(S)=L(0)$ and replace the scalar by
+\[
+ \frac{L(-h)-F(\widehat S)}{h},\qquad
+ \widehat S=S(t_1)-t_1 S[t_1,t_2].
+\]
+The numerator vanishes at $h=0$. Because $\widehat S=S(0)+O(h^2)$, the quotient extends smoothly to $-L'(0)$. For distinct dates and $h>0$ this change of observations is invertible. At $h=0$ both branches agree. The Jacobian on the plus branch has identity first block of size six and last diagonal entry $-\Gamma$ or $+\Gamma$ by \eqref{eq:gain}. By the implicit function theorem we can perturb the plus state to match the minus data exactly. Compactness of the square of normalized dates, including the diagonal via the extension, gives a uniform small window.
+
+The two solutions remain inward with edge 12 strictly shortest. Its squared-length difference $Y$ has $Y''\ge4u$ throughout the short tube, so
+\[
+ Y(T)\ge2u(T-t_1)(T-t_2)>0.
+\]
+For a deterministic adaptive protocol, run it first on the fixed minus state. Fill out to two distinct dates if necessary. Choose a plus state matching precisely these dates and its chosen scalar. The identical replies force the identical transcript. Thus even the closest distance cannot always be recovered from two frames, completing the theorem.
+\end{proof}
+
+\subsection{Where the borrowed method stops}
+The rectilinear subproblem of \cite{tidal} motivates the spatial projections. Our first time derivative uses only the instantaneous velocities. For a general frozen observation $\Phi(X(t))$ a second time derivative includes $D\Phi(X)[XA]$ in addition to the straight-line term. For example, let $\mu_i=1$, $x=e_1$, $y=(4/3)e_2$ and $a=b=0$. Static lines give $L''(0)=0$. Newtonian acceleration gives $x\cdot x''=-2-27/125$ and $x\cdot y''=27/125-1$. Substituting accelerations for velocities in \eqref{eq:gain} at rest yields
+\[
+ L''(0)=24(-2-27/125)+(2187/1024)(27/125-1)=-3510939/64000.
+\]
+This is why the archived-channel estimate uses the true flow. It also illustrates the need to specify which part of a source-recovery argument transfers to a moving triple.
+\newpage
+\section{How much memory does one edge need?}\label{sec:memory}
+An encoder now sees the full initial state once. It emits $k$ real coordinates continuously, and an arbitrary decoder must return the exact future path of edge 12. This is a representation problem. It gives no direct count of noisy sensors.
+
+\begin{theorem}[Continuous memory]\label{th:mem}
+For a nonempty time interval $[0,T]$, $0<T\le t_0$, on $\K_d$ the least possible number of real coordinates is $n=2d+3$. It is the same for all three paths. For $N$ distinct dates in this interval the least dimension for one edge is $\min(N,n)$.
+\end{theorem}
+\begin{proof}
+In space, store the nine independent entries of the traceless symmetric matrix
+\[
+ K^\circ=K-\tfrac14\tr(K)I_4.
+\]
+Since $K\ge0$ has rank at most three, $K=K^\circ-\lambda_{\min}(K^\circ)I_4$. This is Lipschitz without an eigenvalue gap by the variational formula. Use \eqref{eq:blocks} for prediction. In the plane store $|x|^2$ and the dot product and oriented determinant of $x$ with each of $y,a,b$. With $x$ placed on the positive first axis this reconstructs the state up to a rotation. For fewer target dates the $N$ lengths themselves also work.
+
+\medskip\noindent\textbf{One-edge rank.}
+Consider the first $n$ Taylor coefficients of $s_{12}$ at time zero, starting at order zero. Use the $n$ variables
+\[
+ x=(x_1,0,\ldots),\quad y=(y_1,y_2,0,\ldots),\quad
+ (x_1,y_1,y_2,a_1,\dots,a_d,b_1,\dots,b_d).
+\]
+Fix a velocity scale $L>0$ and physical initial velocities $La,Lb$. In time $\tau=Lt$ gravity has factor $\gamma=G/L^2$. The finite Taylor coefficients are polynomial in $\gamma$ by the differential recurrence. At zero gravity the first three are $|x|^2,2x\cdot a,|a|^2$ and all others vanish. The leading possible determinant term thus uses these first three gradients followed by the gradients of the first variations of orders $3,\ldots,n-1$.
+
+With $F(z)=z/|z|^3$, the variation of the relative position of body 2 satisfies $\xi(0)=\xi'(0)=0$ and
+\begin{align*}
+ \xi''(\tau)={}&-(m_1+m_2)F(x+\tau a)\\
+ &+m_3\big(F(y-x+\tau(b-a))-F(y+\tau b)\big).
+\end{align*}
+The output variation is $2(x+\tau a)\cdot\xi(\tau)$. The first line contributes coefficients depending only on $|x|^2,x\cdot a,|a|^2$, as follows by integrating against $\tau-v$ and taking the dot product with $x+\tau a$. Its gradients contribute nothing to the determinant. Denote by $C_d$ the determinant using just the expression in parentheses in the second line, with the first three gradients unchanged. The determinant of the full jet Jacobian is
+\[
+ C_d(m_3\gamma)^{n-3}+O(\gamma^{n-2}).
+\]
+\newpage
+\noindent\textbf{A reproducible rational minor.}
+Evaluate at $(x_1,y_1,y_2)=(3,0,4)$, $a=(1,1,2)$, $b=(2,-1,3)$, dropping last velocity entries in the plane. The following finite formula specifies every entry for independent verification. Write $A_0=z\cdot z$, $B_0=2z\cdot w$, $C_0=w\cdot w$ and
+\[
+ U_i(z,w)=\sum_{l=\lceil i/2\rceil}^i
+ \binom{-3/2}{l}\binom{l}{i-l}
+ B_0^{2l-i} C_0^{i-l} A_0^{-3/2-l},\qquad U_{-1}=0 .
+\]
+Set $H_i(z,w)=z U_i+w U_{i-1}$ and $W_i=H_i(y-x,b-a)-H_i(y,b)$. For $3\le j<n$ the row indexed from zero is the gradient of
+\[
+ \frac{2x\cdot W_{j-2}}{j(j-1)}+
+ \frac{2a\cdot W_{j-3}}{(j-1)(j-2)} .
+\]
+Differentiate before evaluating, using the positive square roots $5$ and $4$ for the two source distances. Direct rational elimination yields
+\[
+ \begin{array}{c|cc}
+ d & 2&3\\ \hline
+ C_d\bmod 101 &21&76
+ \end{array}
+\]
+with denominators prime to 101. The supplement reconstructs the same rational determinants by differentiated Taylor recurrence and by the finite formula. This proves nonvanishing for sufficiently large $L$ at each fixed choice of positive masses.
+
+Changing back to physical velocities and time scales rows and columns by nonzero factors. The corresponding coordinate minor is real analytic on the connected domain of collision-free initial positions and arbitrary velocities. This domain is connected for $d\ge2$ since the collision sets have codimension at least two. Hence the minor cannot vanish throughout the interior of $\K_d$, even though the evaluation above used larger lengths and velocities. Freeze the other coordinates at a regular interior point. By the inverse function theorem distinct states on a small open $n$-dimensional patch have different one-edge paths. A continuous encoder must be injective there. Invariance of domain, after padding by zeros if needed, excludes dimensions below $n$.
+
+For completeness consider $N\le n$ fixed distinct dates $t_i$. The first $N$ jet rows have rank $N$ at a regular interior point. Evaluation at $\delta t_i$ has rank $N$ for small $\delta>0$ by Taylor expansion of the corresponding minor, whose leading coefficient is the jet minor times the nonzero Vandermonde determinant. To transfer to the original dates, apply the Newtonian scaling $q(t)\mapsto \lambda q(t/\lambda^{3/2})$ with $\lambda=\delta^{-2/3}$. Along this scaling from $1$ to large $\lambda$ the solution exists at all dates. Some $N$-row minor for those dates is therefore analytic and nonzero somewhere on this curve. It is nonzero arbitrarily close to $1$, still inside $\K_d$. Apply the same injection argument. For $N>n$ take any $n$ dates.
+\end{proof}
+\newpage
+\subsection{Finite messages for one edge}
+Let $b(T,\delta)$ be the minimum fixed message length in bits for uniform absolute error at most $\delta$ on the single path. Arbitrary encoders are now allowed. Define $[x]_+=\max(x,0)$.
+\begin{corollary}[Short-time covering cost]
+Uniformly for $0<T\le t_0$, $0<\delta\le1$, with $n=2d+3$,
+\begin{equation}
+ b(T,\delta)=\sum_{j=0}^{n-1}[\log_2(T^j/\delta)]_+ + O(1).
+ \label{eq:entropy}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Work with the squared distance. Changing the tolerance by a fixed factor changes the expression by a bounded amount. For the lower bound, Theorem~\ref{th:mem} supplies a closed box of jet coordinates $z=(z_0,\dots,z_{n-1})$, the Taylor coefficients, with a smooth local inverse on a neighborhood. For states from this box write $D=\max_j T^j|\D z_j|$. The order-$n$ remainder in their path difference is bounded by $CT^n\norm{\D z}\le C'T D$ by smooth dependence. At $n$ equally spaced dates on $[0,T]$ the polynomial part has uniform norm at least $cD$ by Vandermonde inversion. After decreasing $t_0$ the actual separation is at least $cD/2$. A Cartesian grid of spacings $C''\delta/T^j$ in the box thus gives a packing with pairwise gaps greater than $2\delta$ in the original distance, of size at least
+\[
+ c_1\prod_{j=0}^{n-1}\max(1,T^j/\delta).
+\]
+
+For an upper bound use the bounded $n$-coordinate representations from the proof of Theorem~\ref{th:mem}. Their inverse to Gram data is Lipschitz. The Taylor coefficients and the derivatives of the output along the common tube are Lipschitz in these coordinates. Cover the representation by cubes of side $c_2\rho$, where $\rho=\min(1,\delta/T^{n-1})$. Inside each cube, bin the first $n-1$ coefficients separately in widths $c_3\delta/T^j$ for $0\le j<n-1$. Differences of the remainders of degree $n-2$ are $O(c_2\rho T^{n-1})$. Choose $c_2,c_3$ sufficiently small. A representative from any occupied cell supplies a valid reconstruction. The number of messages is at most
+\[
+ C\rho^{-n}\prod_{j=0}^{n-2}\max(1,\rho T^j/\delta)
+ \le C'\prod_{j=0}^{n-1}\max(1,T^j/\delta),
+\]
+as is seen separately for $\rho=1$ and $\rho<1$. Taking logarithms and rounding proves \eqref{eq:entropy}.
+\end{proof}
+
+\noindent\textbf{Interpretation.}
+For fixed $T>0$ the slope in $\log_2(1/\delta)$ is ultimately seven or nine. At short horizons, coefficients with $T^j\le\delta$ need no separate asymptotic budget. An encoder can perform an arbitrarily expensive precomputation here. The bit count is independent of the cost of obtaining the initial state. It does not bound the complexity of the inverse map from a noisy single-edge record.
+\newpage
+\section{Scope, sources and reproducibility}\label{sec:scope}
+\subsection{What is being compared}
+Inner-product reduction, its dimension count and the ordinary non-equilateral recovery mechanism have classical antecedents \cite{albouy,mm,kol}. Reconstruction from shape curves with fixed invariants has also been studied \cite{hs}. We allow energy and angular momentum to vary. Our questions concern the worst order through exceptional shapes, the diameter of the set of compatible forecasts, and the information needed for a specified output. In particular, the dimension count for the reduced state alone cannot prove the single-edge lower bound.
+
+The return maps and scattering constructions in \cite{scat} address a different output. The projection method of \cite{tidal} motivated \eqref{eq:sensor}. We derive the two-source cancellation and its stability directly. No conclusion about long-term steering, universal initial-state reconstruction, or an optimal intervention cost follows from the present estimates. We have not independently verified the full arguments of those manuscripts. This comparison is not a priority claim.
+
+\subsection{Evidence and open questions}
+The accompanying code runs two rational calculations for the single-edge minor, a Cartesian Taylor recurrence for the separating families and the exchange example, and a bivariate potential expansion for the sensor. The Lean files check three components of \eqref{eq:plane} after clearing denominators and five algebraic or discrete statements used to check the sensor calculation. The analytic inequalities, implicit-function arguments, topological lower bounds and real-valued minimax statements are written proofs. The checks do not certify an end-to-end numerical predictor.
+
+Five spatial frames for three distinct masses, five for the scalar minimum, and adaptive lower bounds with ranges alone remain unresolved by our constructions. A second practical question is the conditioning of tensor measurements obtained from a finite array. In particular, a small value of $\mu_3$ can make the gain in \eqref{eq:gain} small. A uniform performance guarantee over vanishing masses would require a different statement.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{albouy} A. Albouy, \href{https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf}{Mutual distances in celestial mechanics}, pp. 3--5, especially equation (5).
+\bibitem{mm} R. Moeckel and R. Montgomery, \href{https://doi.org/10.2140/pjm.2013.262.129}{Symmetric regularization, reduction and blow-up of the planar three-body problem}, Pacific J. Math. 262 (2013), 129--189.
+\bibitem{kol} B. Kol, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10184114/}{Natural dynamical reduction of the three-body problem} (2023), equation (2.64).
+\bibitem{hs} W. Y. Hsiang and E. Straume, \href{https://arxiv.org/abs/1803.06866}{The planar 3-body problem II, reduction to pure shape and spherical geometry}, arXiv:1803.06866, Theorems A and B.
+\bibitem{scat} OpenAI mathematical manuscript collection, \href{https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/Symplectic-approximation-and-scattering-in-the-Newtonian-three-body-problem-December-29-2026/paper.pdf}{Symplectic approximation and scattering in the Newtonian three-body problem}, December 2026, Theorems 1.1--1.2.
+\bibitem{tidal} OpenAI mathematical manuscript collection, \href{https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/paper.pdf}{Tidal observation and steering in the Newtonian N-body problem}, December 2026, Section 2.
+\end{thebibliography}
+\endgroup
+\end{document}

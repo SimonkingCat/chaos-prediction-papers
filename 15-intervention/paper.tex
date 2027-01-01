@@ -1,0 +1,219 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{SimonkingCat}
+\date{1 January 2027\\[4pt]\small AI-assisted research manuscript}
+\setlength{\emergencystretch}{2em}
+\title{Optimal Recovery and Observation in Weighted Threshold Networks\\[3pt]
+\large A two-length cost formula and the limits of aggregation}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a synchronous threshold network with a common weighted input we compute
+the first date at which recovery becomes impossible and the least cost of
+avoiding it. Only two candidate schedule lengths need be evaluated, even
+when waiting and negative progress are allowed. We count the exact number
+of states required by a predictive controller and the fixed sensors needed
+to infer its initial state after passive evolution. In a separate family
+with strictly positive interactions the compressed state count rises from
+$n$ to $2^n-n$ when arbitrary future actions must be supported.
+\end{abstract}
+
+\section{Model and questions}
+A population consists of binary sites. At each tick each site tests
+whether active weight $z=\sum_i w_i x_i$ meets its threshold, producing
+one if so and zero otherwise. The resulting vector can be modified by
+setting at most $k$ chosen sites to one, paying their additive prices.
+Waiting means applying no modification. All weights and prices are positive
+integers. There is no further shock. We ask for three quantities at time zero:
+the eventual uncontrolled all-on outcome (yes or no), the first uncontrolled
+date at which no admissible recovery can ever reach all-on, and minimum total
+payment $V$ for eventual all-on. Impossible costs and missing dates equal
+$\infty$. Time zero precedes the first update.
+
+Dynamic programming \cite{bellman} would solve a finite instance on its
+full state graph. Here a shared input makes aggregation exact. We use an
+integer convexity argument in the spirit of majorization \cite{marshall}
+to optimize the duration as well as the action sequence. Separately we
+ask what observations are required to acquire that aggregate.
+
+Take a nonempty base of arbitrary positive weights summing to $A$, and
+$T$ additional sites of weight one. Put
+\[
+ 1\le\ell< k\le T,\qquad N=A+T,\qquad m=A+\ell .
+\]
+The $k$ heaviest weights sum to less than $m$. Base thresholds equal $m$
+and base prices are arbitrary. Additional site $j=1,\ldots,T$ has
+\[
+ \theta_j=\min(N,N+\ell+1-j),\qquad c_j=2j-1.
+\]
+Every row of the interaction matrix is the same weight vector.
+This hypothesis, including the use of self-input, will matter.
+
+\begin{proposition}\label{loss}
+Weights below $m$ are unrecoverable, and $N$ is absorbing. For $m\le z<N$
+the natural outcome is all-off and the first unrecoverable date is
+\[
+ \tau(z)=1+\left\lfloor (z-m)/\ell\right\rfloor .
+\]
+The next update gives all-off. The low class $z<m$ together with individual
+values $m,\ldots,N$ supports exact updates under every specified action.
+\end{proposition}
+\begin{proof}
+The free next weight is $0$ below $m$, $N$ at $N$, and $z-\ell$ in
+between, since exactly $z-m$ additional sites turn on there. From below
+$m$ even the heaviest permissible action stays below $m$. In the middle
+the first $N-z+\ell$ additional sites turn off. Restoring $\ell+1$
+of them gives net progress one and can be repeated. Thus the loss date
+is precisely the first crossing below $m$. The full free vector depends
+only on the advertised class, so its modification does too.
+\end{proof}
+
+\section{A free-duration optimum}
+Put $D=N-z$ and $K=k-\ell$. For an integer duration $h$ set
+$b=\lfloor D/h\rfloor$, $r=D-hb$, and
+\[
+ C_h=(h-r)(\ell+b)^2+r(\ell+b+1)^2,\qquad
+ g=\max\{\lceil D/K\rceil,\lceil D/\ell\rceil\}.
+\]
+\begin{theorem}\label{opt}
+For $m\le z<N$ the minimum cost is the smaller of $C_g$ and $C_{g-1}$,
+omitting the second if $(g-1)K<D$. For the selected duration take $h-r$
+net gains $b$ and $r$ gains $b+1$ in any order. A step of gain $q$
+protects sites $1,\ldots,\ell+q$ of the additional population.
+\end{theorem}
+\begin{proof}
+A successful trajectory stopped at first arrival must remain in the
+middle until that arrival. After redundant modifications are removed each
+step restores $u$ additional sites. The cheapest such step takes the
+first $u$ sites at price $u^2$. Consequently every successful path obeys
+\[
+ -\ell\le q_i=u_i-\ell\le K,\qquad \sum_i q_i=D,\qquad
+ \text{payment}\ge\sum_i(\ell+q_i)^2.
+\]
+Conversely positive gains summing to $D$ and bounded by $K$ are feasible,
+since remaining deficit before each step is at least that step's gain.
+For either proposed feasible duration, $h\le D$ and $hK\ge D$, so
+balanced gains satisfy these conditions.
+
+For every integer $q$ and every integer $b$,
+\[
+ (\ell+q)^2\ge (2(\ell+b)+1)q+\ell^2-b(b+1).
+\]
+The slack is $(q-b)(q-b-1)$, nonnegative even for backward steps.
+Summation gives a lower bound affine in duration with slope
+$\ell^2-b(b+1)$. It is exact on balanced gains of the corresponding
+duration. At $h=g$ we have $b\le\ell$. If $b<\ell$ the slope is positive,
+excluding any improvement at larger durations. If $b=\ell$ then $D=g\ell$
+and the universal bound $4\ell D$ is attained, by summing
+$(\ell+q)^2-4\ell q=(q-\ell)^2$.
+When $g-1$ is feasible, $g=\lceil D/\ell\rceil$, so its $b\ge\ell$ and
+the slope is negative. No shorter plan can improve its cost. When infeasible,
+all shorter lengths violate the gain cap.
+\end{proof}
+
+\begin{corollary}
+Exactly $N-m+2$ labels are necessary and sufficient to answer the three
+questions, even if arbitrary subsequent interventions must be supported.
+For budget $P$ and a middle starting state, the latest permitted wait is
+the largest $0\le t<\tau(z)$ with $V(z-t\ell)\le P$, found by binary
+search. If there is no such $t$, recovery within budget is impossible.
+\end{corollary}
+\begin{proof}
+For $D\ge1$ decrease one gain of an optimal positive sequence by one,
+discarding the step if it reaches zero. This gives a strictly cheaper
+plan for deficit $D-1$, including the empty plan for zero. All weights
+$m,\ldots,N$ occur by activating the base and varying the additional sites.
+Costs distinguish them and the low class. Proposition~\ref{loss} supplies
+sufficiency. Strict cost growth along passive middle states proves the
+deadline claim.
+\end{proof}
+
+\section{Reading the initial label}
+At date zero one-bit observations can require all sites, even adaptively.
+On the all-one response path an unexamined bit could be zero, changing
+the natural outcome. After one free update each bit instead compares
+the original weight against its threshold. Every threshold from $m$ to
+$N$ occurs. Binary search therefore requires exactly
+$\lceil\log_2(N-m+2)\rceil$ adaptive readings in the worst case, by
+the binary leaf bound. The result refers to the original label, even if
+waiting has already destroyed recoverability.
+
+\begin{theorem}
+Suppose fixed stations are installed in advance and each reads one given
+site at dates $1,\dots,H$ without intervention. Write $R=N-m$ and split
+$m,\ldots,N-1$ by residues modulo $\ell$, with lengths $L_1,\ldots,L_\ell$
+including empty chains. The minimum station count to determine the initial
+label is
+\[
+ B+\mathbf1\{BH=R\},\qquad B=\sum_{j=1}^{\ell}\lceil L_j/H\rceil .
+\]
+\end{theorem}
+\begin{proof}
+A site of threshold $a$ at date $t\ge1$ compares the initial weight to
+$\min(N,a+(t-1)\ell)$ by the passive recursion. Each boundary $m,\ldots,N$
+is necessary to separate adjacent labels. Each station covers at most $H$
+consecutive chain elements before saturation at $N$. This requires at least
+$B$ stations. Start at each chain's first element and install at every
+$H$th element thereafter. An incomplete last block supplies $N$ by saturation.
+If all blocks are full, the $BH=R$ comparisons leave no room for $N$,
+and one additional site with threshold $N$ suffices.
+\end{proof}
+
+\paragraph{A million sites.}
+Use 200000 base sites of weight one and 200000 of weight three,
+$T=600000$, $\ell=100$, $k=250$, $z=1300000$.
+Then $N=1400000$, $m=800100$ and $\tau=5000$.
+With $D=100000$ the optimal plan uses 200 protections per step for
+1000 steps, costing 40000000. Each passive step adds 40000 to the
+optimum up to date 4999, so budget 80000000 permits exactly 1000 waits.
+There are 599902 labels or 20 fixed-length bits. At $H=1,2,100,5999,6000$
+the fixed station counts are $599901,300000,6000,101,100$ respectively.
+The formulas count arithmetic operations independently of integer word
+length. They do not perform the acquisition or the actions for free.
+
+\section{When a scalar answer cannot be updated}
+\begin{theorem}
+There exists a strictly positive threshold matrix on $n\ge2$ sites with
+$n$ answer classes under passive evolution but exactly $2^n-n$ classes
+for exact propagation of those answers under arbitrary single-site actions.
+\end{theorem}
+\begin{proof}
+In row $i$ take weight $j$ in column $j\ne i$ and both the self-weight
+and threshold equal to $\sum_{j\ne i}j$. The site turns on if already on
+or if all other sites are on. Each protection costs one.
+Let $S$ be the missing set. For $|S|\le1$ the next state is all-on.
+Otherwise the free state is unchanged. All states remain recoverable
+and $V=\max(0,|S|-1)$. This gives exactly $n$ passive classes, including
+their natural outcome.
+
+For two distinct sets of size at least two choose a pair contained in
+one but not fully contained in the other. Protect all sites outside that
+pair sequentially. The first retains both missing sites while the other
+has at most one missing. Costs now differ. Hence the sets cannot share
+a label that supports arbitrary specified actions. All $n+1$ sets of
+size at most one do merge, yielding $2^n-n$ classes.
+\end{proof}
+
+This obstruction concerns prescribed future controls. A strategy optimized
+for one fixed initial condition might use substantially less memory.
+The accompanying \texttt{check.py} compares 99000 integer optima with a
+positive-gain recursion, checks 2944 full states against reverse shortest
+paths, enumerates fixed observation coverage on those networks, and refines
+controlled partitions through $n=10$. The proofs above cover the general
+families independently of these finite tests.
+
+\begin{thebibliography}{9}
+\bibitem{bellman} R. Bellman. \emph{Dynamic Programming}. Princeton University Press, 1957.
+\bibitem{marshall} A. W. Marshall, I. Olkin and B. C. Arnold.
+\emph{Inequalities: Theory of Majorization and Its Applications}.
+Second edition, Springer, 2011.
+\end{thebibliography}
+\end{document}

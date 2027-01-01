@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,pdfauthor={SimonkingCat}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\raggedbottom
+\begin{document}
+\title{Sharp Small-Noise Constants for a Two-Exit Map\\[4pt]\large Exact Bayes risk from translated Cantor sets}
+\maketitle
+\begin{abstract}
+For an open base-four map with two exits, we determine the minimum misclassification probability after one independent uniform perturbation. The risk is a translated distance integral with a four-branch affine recursion. For rational noise widths the recursion closes in finitely many states. Its small-noise order is a square root, with an explicit interval of subsequential coefficients. The two endpoints persist under quantization finer than the noise scale, uniformly in the grid origin. We also exhibit a decrease of the optimal risk when one uniform noise law is replaced by a wider one.
+\end{abstract}
+
+\section{A decision problem with an exit boundary}
+Consider a uniform initial value $X\in[0,1)$. A first base-four digit 0 leads to exit A and a digit 3 to exit B. Otherwise erase the first digit and repeat. Use the terminating expansion at ambiguous points. After $n$ tests the surviving mass is $2^{-n}$. Non-termination is thus null, although points such as $1/3$ never leave. Set $Y=X+U$, with $U$ independent uniform on $[-\sigma,\sigma]$. We observe the full numerical value of $Y$, including values outside $[0,1]$. Let $R(\sigma)$ be the least possible probability of misclassifying the eventual exit.
+
+The uncertainty exponent of a fractal basin boundary is classically related to its dimension \cite{go}. Our question specifies the noise law, prior and decision loss. The dimension suggests a power. It does not on its own fix the optimal error coefficient or the possible oscillation of that coefficient.
+
+\begin{theorem}\label{thm:main}
+For $0<\sigma\le1/6$,
+\[
+ c_-\sqrt{\sigma}-\sigma/2\le R(\sigma)\le c_+\sqrt{\sigma}-\sigma/2,
+ \qquad c_-=\frac{2\cdot6^{1/4}7^{3/4}}{21},\quad c_+=\frac{29\sqrt2}{56}.
+\]
+Both equalities recur at arbitrarily small widths. The cluster set of $R(\sigma)/\sqrt{\sigma}$ at zero is $[c_-,c_+]$. If only the index of a cell of width $h=o(\sigma)$ is observed, with known arbitrary grid origin, the same cluster set holds.
+\end{theorem}
+We first compute the full-observation risk. We then prove the sharp constants and the grid assertion.
+
+\section{A primitive for the signed exit law}
+Write $f=1$ on exit A, $-1$ on B, and zero outside the interval and on non-terminating points. Let $C$ consist of expansions with every digit in $\{1,2\}$ and set $K=3C-1$. Then $K$ is the Cantor set with base-four digits in $\{0,3\}$. The signed primitive satisfies
+\begin{equation}
+ D(x)=\int_{-\infty}^x f(u)\,du=(1/3-\dist(x,C))_+ .
+ \label{eq:dist}
+\end{equation}
+Indeed reflection exchanges the exits almost everywhere. On the outer quarters the formula gives $x$ and $1-x$, using $\min C=1/3$ and $\max C=2/3$. On quarter $i=1,2$ the nearest point may be taken in $(i+C)/4$ because the gap between these copies is centered at $1/2$. Both sides therefore obey $D(x)=(1+D(4x-i))/4$. Their bounded difference has supremum norm at most one quarter of itself.
+
+Write $A(x)=\dist(x,K)$, $T(u)=\min(1,u)$, $x=3(y+\sigma)-1$ and $d=6\sigma$. The joint densities for A and B differ by
+\[
+ g(y)=\frac{D(y+\sigma)-D(y-\sigma)}{2\sigma}
+     =\frac{T(A(x-d))-T(A(x))}{d}.
+\]
+The optimal decision uses the sign of $g$. Integrating the smaller of the two joint densities gives $R=(1-\int|g|)/2$. For $0\le d\le1$ let
+\[
+ V(d)=\int_0^{1+d}|A(x-d)-A(x)|\,dx .
+\]
+Neither distance needs clipping there. On $[-1,0]$ the clipped difference is $\min(d,1+x)$ and the right tail contributes equally. Hence
+\begin{equation}
+ R(\sigma)=\frac{d+d^2-V(d)}{6d},\qquad 0<d\le1.
+ \label{eq:risk}
+\end{equation}
+For $d\ge1$ the sets are ordered and the decision changes at $y=1/2$. To integrate, note that $P(t)=\int_0^t A(x)\,dx$ satisfies $P(1)=2P(1)/16+1/16=1/14$ by the two scaled copies and the middle gap. Thus $\int_0^1 D=1/9+(1-P(1))/9=3/14$, using the two outer triangles. Integrating $g$ to $1/2$ now gives
+\[
+ R(\sigma)=\tfrac12-\frac{3/14-(1/2-\sigma)_+^2}{2\sigma},\qquad \sigma\ge1/6.
+\]
+For example $R(1/8)=11/56$ by the recursion below, whereas $R(1/6)=4/21$, a decrease of $1/168$. Increasing the half-width replaces the noise law. An observer who actually received the first reading could simulate any additional independent perturbation, which cannot improve the optimum.
+
+\section{The four branches}
+\begin{lemma}
+The following recurrence holds, with consistent one-sided endpoint values.
+\[
+ V(d)=\begin{cases}
+ (d-3d^2)/2+V(4d)/8&0\le d<1/4,\\
+ -d^2/2+d-9/112&1/4\le d\le1/2,\\
+ -d^2+2d-57/112+V(3-4d)/16&1/2<d<3/4,\\
+ 3d/2-39/56+V(4d-3)/16&3/4\le d\le1 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Put $f_d=A(\cdot-d)-A$. Reflection gives $f_d(1+d-x)=-f_d(x)$, $P(1-t)=1/14-P(t)$, and $P(t)=1/224+(t-1/4)^2/2$ for $1/4\le t\le1/2$.
+
+For $d<1/4$ the first-level pairs of copies contribute $V(4d)/16$ each. In the intervening gap of length $b=1/2-d$ the difference is a linear ramp of slope of magnitude two clipped to $[-d,d]$. Integrating its absolute value gives $bd-d^2/2$.
+
+For $1/4\le d\le1/2$, the four first-level hulls alternate in order. The only interior sign change on $[0,w]$, $w=(1+d)/2$, is at $z=(d+1/4)/2$. To see this, adjacent hulls with opposite labels switch at the midpoint of their facing endpoints, and within each hull its own label is at least as close as either exterior neighbor. With $I(t)=\int_0^t f_d$,
+\[
+ I(z)=dz-z^2/2-P(z),\qquad I(w)=d^2/2+2P(w-d)-1/14 .
+\]
+Substitute into $4I(z)-2I(w)$.
+
+For $d\ge1/2$ the middle hull $[\min(d,3/4),\max(1,d+1/4)]$ compares the right copy of $K$ with the left copy of $K+d$. It lies between their first-level switching points $1/2,d+1/2$. Scaling by four gives contribution $V(|4d-3|)/16$. On the left remainder $f_d=d-x-A(x)$. If $d<3/4$ its integral is $d^2/2-P(d)$ and the negative part has mass $(1/2-z)^2+(d-1/2)(3/4-d)$, from the two sides of the central tent. Add twice this mass and double by reflection. If $d\ge3/4$ the left remainder ends at $3/4\in K$, so $f_d\ge0$ there and both sides contribute $2(3d/4-9/32-P(3/4))$. Simplifying gives the stated polynomials.
+\end{proof}
+
+For rational $d$ of denominator $q$, each recursive argument stays on $\{0,1/q,\ldots,1\}$ until termination or repetition. A cycle composes to $v=a+bv$ with $b<1$, hence determines an exact rational answer. This state count can be large in terms of binary input length. For arbitrary input, truncation after $n$ steps has absolute error at most $2/8^n$ in $V$, since $V(d)\le d(1+d)$.
+\section{Sharp envelopes and exceptional phases}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Define
+\[
+ F(d)=\frac{R(d/6)+d/12}{\sqrt{d/6}}
+     =\frac{d+3d^2/2-V(d)}{\sqrt{6d^3}}.
+\]
+The first branch yields $F(d)=F(4d)$ for $0<d\le1/4$ by continuity. It suffices to optimize over $[1/4,1]$. We have $0\le V(u)\le u$ on $[0,1]$. Indeed $V(u)\le u(1+u)\le2$ by the Lipschitz bound. Substitution of 2 for the tail in the last two branches gives an upper bound below $u$ on both intervals, and the second branch is immediate. The first propagates the bound down each scale.
+
+Now $L\le d+3d^2/2-V(d)\le U$ with the following polynomials, since the remaining tail is between zero and $|4d-3|/16$.
+\[
+\begin{array}{ccc}
+\toprule
+ d & L & U\\ \midrule
+ {[1/4,1/2]} & 2d^2+9/112 & 2d^2+9/112\\
+ {[1/2,3/4]} & 5d^2/2-3d/4+9/28 & 5d^2/2-d+57/112\\
+ {[3/4,1]} & 3d^2/2-3d/4+99/112 & 3d^2/2-d/2+39/56\\
+\bottomrule
+\end{array}
+\]
+For $U=ad^2+bd+c$, the sign of the derivative of $U/\sqrt{6d^3}$ equals that of $ad^2-bd-3c$. With $a,c>0$ this changes only from negative to positive. The six endpoint checks give largest squared upper bound $841/1568$ attained at $d=3/4$ where the tail vanishes. The first row attains its minimum at $d_*=\sqrt{27/224}$, giving $c_-$. On each later row $L>0$ and $L^2-6d^3(13/20)^2$ is positive. In fact its degree-four Bernstein coefficients after mapping the interval linearly onto $[0,1]$ have respective minima $757/78400$ and $42249/313600$. These follow from $\sum_{j\le i}a_j\binom ij/\binom4j$ for ordinary power coefficients $a_j$. Thus both later rows exceed $13/20>c_-$.
+
+The continuous function $F$ has full image $[c_-,c_+]$ on this interval. Each value recurs along $\sigma=4^{-k}d/6$ and the correction $\sqrt{\sigma}/2$ tends to zero. This proves the cluster assertion for the complete reading.
+
+For the cell observation, the excess risk on a cell $I$ is
+$\min(\int_I g_+,\int_I g_-)$, with $g_-=\max(-g,0)$. A positive loss requires a zero of $g$. As $g$ is $1/\sigma$-Lipschitz, this loss is at most $h^2/(4\sigma)$. For $h\le1/3$ take the smallest $k$ with $4^{-k}\le3h$. In the $x$ coordinate both Cantor sets together have a cover by $M=2^{k+1}$ intervals of length $4^{-k}$. Each meets at most three cells. In every complementary gap the nearest point of the union comes from one of the two fixed ends, so at most one additional cell can have both strict signs. Exterior gaps do not contribute. Thus the total excess is at most $(4M+1)h^2/(4\sigma)\le3h^{3/2}/\sigma$. For $h=o(\sigma)$ this is uniformly $o(\sqrt{\sigma})$.
+\end{proof}
+
+\begin{corollary}
+For almost every fixed $0<\sigma<1/2$, let $N$ count the bounded complementary gaps of $K\cup(K+d)$ with ends in opposite sets. Then $N$ is finite, and the excess risk averaged over a known uniformly shifted grid is exactly $Nh^2/(24\sigma)$ for all sufficiently small $h$.
+\end{corollary}
+\begin{proof}
+The difference set $K-K$ has a level-$n$ cover by $3^n$ intervals of length $2\cdot4^{-n}$ from its signed digits. Off this null set the two compact sets have strictly positive separation. Mixed gaps have at least that length. Each has length less than two because $d<3$. Near its midpoint the two closest points are the endpoints, with neither distance clipped, hence in the reading coordinate $g(y)=\pm(y-z)/\sigma$ locally about the switch $z$. Small enough cells isolate the finitely many switches. The lost area is the squared distance to the nearest grid line divided by $2\sigma$. That squared distance has expectation $h^2/12$ for a uniform phase. Sum over switches.
+\end{proof}
+
+\section{Scope and reproducibility}
+The bounds describe one reading and the specified exit map. A different noise shape can change the recurrence. The companion script evaluates the recursion exactly at rational widths and checks all endpoint comparisons and the two polynomial certificates. These computations support the written analytic reductions. The grid upper bound is uniform in its phase. The corollary averages a phase known to the observer and excludes a specific exceptional difference set.
+
+\begin{thebibliography}{9}
+\bibitem{go} C. Grebogi, S. W. McDonald, E. Ott and J. A. Yorke, Final state sensitivity, Phys. Lett. A 99 (1983), 415--418.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\title{Majority Forecasts with Identical Proper Marginals\\and Different Memory Scales}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct strictly positive exchangeable binary Markov updates whose
+conditional laws on every proper subset of a population agree at
+every initial configuration. They also have the same cubic conditional
+mean. For any odd population size $N\ge513$, changing one parameter
+can change the number of initial ballots needed to predict majority
+probabilities from time $N$ onward from zero to $N$. An explicit
+two-mode formula yields constant, polynomial or exponential waiting
+times before all initial observations can be discarded. In the slow
+regime every deterministic policy omitting even one ballot has the
+same limiting risk as observing none. The matching concerns
+one-step spatial marginals, without a claim about observed paths.
+\end{abstract}
+
+\section{Two kinds of missing information}
+
+Consider $N=2m+1$ labelled signs in $\{-1,1\}^N$. For a configuration
+with $j$ positive signs define
+\[
+ X=\frac{2j-N}{N},\qquad H=\operatorname{sign}(X),\qquad
+ Z=(-1)^{j+1}.
+\]
+For odd $N$, $Z$ is the product of all signs. For a transition operator
+$P$, the majority probability after $t$ steps starting at $\omega$ is
+$(1+P^tH(\omega))/2$.
+
+There are two experiments. In the first, an analyst knows the
+conditional law of each collection of $N-1$ next signs at every
+current state. We ask whether a long-range forecast is identified.
+In the second, a forecaster knows the entire transition kernel,
+but can inspect only $k$ of the initial signs. We ask whether those
+inspections suffice for a uniform error guarantee. Distinguishing the
+experiments matters because even a fully specified mechanism may
+require every initial observation.
+
+The static obstruction is the top parity character of the Boolean
+cube \cite{od}. Majority under limited independence has been studied
+by Benjamini, Gurel-Gurevich and Peled \cite{bgp}. Here a transition
+kernel places the missing parity in a persistent mode which later
+majorities can reveal. The example does not require independence of
+the matching marginals. We give elementary proofs and make no claim
+of priority for the underlying parity construction.
+
+\subsection{A sharp static bound}
+
+\begin{lemma}\label{lem:static}
+For two laws on the cube agreeing after deletion of any one
+coordinate, the difference of their majority probabilities is at most
+$D_m=\binom{2m}{m}/4^m$ in absolute value. The bound is sharp.
+\end{lemma}
+\begin{proof}
+Write $p,q$ for the masses of individual labelled configurations.
+Along each cube edge, equality after deletion says the two
+differences $p-q$ sum to zero. Connectivity implies $p-q=aZ$
+for a scalar $a$. Summing over $Z=1$ gives $|a|\le2^{1-N}$.
+Pascal's identity cancels adjacent terms in the alternating tail,
+giving
+\[
+ \sum_{j=m+1}^{2m+1}(-1)^{j+1}\binom{2m+1}{j}
+ =(-1)^m\binom{2m}{m}.
+\]
+For $|\alpha|\le1$ define a law on individual configurations by
+$\mu_\alpha(\omega)=2^{-N}(1+\alpha Z(\omega))$. Deleting a sign
+leaves independent fair signs. Taking $\alpha=1,-1$ attains the
+bound, approached also by positive laws. In particular
+$\E_{\mu_\alpha}H=\alpha(-1)^mD_m$.
+\end{proof}
+
+Thus the worst error in the first experiment for one step is exactly
+$D_m/2$, by taking the midpoint of the attainable interval.
+The recurrence $D_{m+1}/D_m=(2m+1)/(2m+2)$ gives
+$D_m\le1/\sqrt{m+1}$ by induction. The next construction makes this
+vanishing ambiguity relevant at much longer times.
+
+\section{A family with a fixed conditional mean}
+
+Throughout the rest of the paper $N\ge513$ is odd. Fix one row of
+the following table and set $C=1/24$. We have $A+B+C=1$.
+\[
+\begin{array}{c|ccc}
+ b&B&A&\varepsilon_0\\ \hline
+ 2/3&7/10&31/120&1/10\\
+ 4/5&5/6&1/8&1/20
+\end{array}
+\]
+Let $F(x)=bx(3-x^2)/2$, $r=1/N$, $L=1-2r$ and
+$g=1/(1-r)$. Let $w$ be $r$ if $m$ is even and $3r$ otherwise,
+the smallest positive grid point of parity $+1$. Given a current
+state with $X=x$ and $Z=s$, form the next configuration by the
+following mixture with parameter $0\le\theta<1$. When a new mean is
+specified, distribute its positive signs uniformly over the labels.
+All transitions use fresh randomness.
+
+\begin{enumerate}
+\item With weight $B$ choose $X'=sr+(1-r)$ or $sr-(1-r)$,
+taking the upper value with probability
+$[1+g(F(x)/B-sr)]/2$.
+\item With weight $A$ choose $X'=sw$ with probability $L/(L+w)$,
+and $X'=-sL$ otherwise.
+\item With weight $C$ draw the full new vector from $\mu_{\theta s}$.
+\end{enumerate}
+
+\begin{proposition}
+These kernels are strictly positive, invariant under simultaneous
+permutations of the labels, and equivariant under global sign
+reversal. At every current state all proper next-step marginals are
+independent of $\theta$, and $\E[X'\mid \omega]=F(x)$.
+\end{proposition}
+\begin{proof}
+Since $b/B\le24/25<L$, the upper probability lies strictly between
+zero and one. In the first component both endpoints have parity $s$,
+with conditional mean $F(x)/B$. In the second component the same
+parity is preserved and the mean is zero. The third component has
+fair proper marginals and assigns each labelled configuration at
+least $(1-\theta)2^{-N}$ before weighting. The assertions follow
+from the mixture and the sign symmetries of the three rules.
+\end{proof}
+
+In particular each individual's conditional mean has the same
+smooth response under both mechanisms, by label symmetry. The
+kernel itself may oscillate with the parity of the count. The
+one-step majority probabilities for two parameter values differ
+by only $C|\theta-\theta'|D_m/2$.
+
+\section{A closed formula for all horizons}
+
+Use $F$ also for the function $F(X)$ on configurations. Define
+\begin{align*}
+ u &=g(b+F(L))/2,& d&=(L-w)/(L+w),\\
+ f&=(LF(w)-wF(L))/(L+w),& v&=A f+B((b-F(L))/2-ur),\\
+ \lambda&=1-C(1-\theta),& c&=A d-Bgr+C\theta(-1)^mD_m .
+\end{align*}
+\begin{lemma}\label{lem:mode}
+For $n\ge0$, writing $\delta=gv/(\lambda-u)$,
+\[
+ P^{n+1}H=g u^n F+e_n Z,\qquad
+ e_n=(c+\delta)\lambda^n-\delta u^n .
+\]
+\end{lemma}
+\begin{proof}
+The first component has conditional expectations of $H'$ and
+$F(X')$ respectively
+\[
+ g(F(x)/B-sr),\qquad
+ s(b-F(L))/2+u(F(x)/B-sr).
+\]
+The second gives $sd,sf$. The third gives $s\theta(-1)^mD_m$
+and zero. Indeed $F(X')$ is an odd polynomial of degree three and
+each monomial uses fewer than $N$ signs. The next parity in the
+third component has expectation $\theta s$. Hence
+\[
+ PZ=\lambda Z,\quad PF=uF+vZ,\quad PH=gF+cZ .
+\]
+The bounds below give $\lambda>u$. Iteration of the triangular
+system, summing the geometric progression, gives the formula.
+\end{proof}
+
+\begin{lemma}\label{lem:bounds}
+Let $a_*=A-1/50$ and $U_t=\max_\omega|P^t H(\omega)|$. Then
+\begin{align*}
+ 0<u\le0.81,\quad &\lambda\ge23/24,\qquad
+ a_*\lambda^n\le e_n\le U_{n+1}\le\lambda^n,\\
+ U_{n+1}&=(c+\delta)\lambda^n+(gb-\delta)u^n.
+\end{align*}
+\end{lemma}
+\begin{proof}
+We give details of the finite-size margins. We have $g\le1.01$,
+$u\le gb\le0.808$, and $\lambda-u\ge0.14$. As $F(x)/x$
+decreases on the positive half and $0\le F'\le1.2$,
+$0\le f\le3.6/N$ and $0\le(b-F(L))/2\le1.2/N$. Thus
+$-Bu/N\le v\le3/N$. Using $B\le5/6$ gives
+$-0.01\le\delta\le0.05$. Moreover,
+\[
+ A-c\le \frac{6A}{N-2}+\frac{1.01B}{N}+\frac{C}{16}<0.01,
+\]
+using Lemma~\ref{lem:static} and $m\ge256$. Rewrite
+$e_n=c u^n+(c+\delta)(\lambda^n-u^n)$ to get its lower bound.
+All positive signs maximize $F$ and $Z$ simultaneously. Reversal
+gives the opposite extreme. This proves the stated expression for
+$U_{n+1}$. Both coefficients are positive and sum to
+$U_1\le1$, proving the upper bound.
+\end{proof}
+
+\section{How many initial ballots are necessary?}
+
+Write $E(k,t)$ for the infimum, over deterministic policies reading
+at most $k$ individual initial signs and giving forecasts for every
+$j\ge t$, of the maximum absolute probability error over all states
+and horizons. A policy may choose each label using earlier replies.
+There is no message or decoding cost. The kernel is known.
+
+\begin{theorem}\label{th:risk}
+For every $0\le k<N$ and $n\ge0$,
+\[
+ \frac{a_*\lambda^n}{2}\le\frac{e_n}{2}\le E(k,n+1)
+ \le E(0,n+1)=\frac{U_{n+1}}{2}\le\frac{\lambda^n}{2}.
+\]
+At tolerance $\varepsilon_0$ and starting horizon $N$, zero
+inspections suffice for $\theta=0$. Every initial ballot is necessary
+for $\theta\ge1-1/N$.
+\end{theorem}
+\begin{proof}
+A Markov operator contracts the maximum norm, so forecasting $1/2$
+throughout has error $U_{n+1}/2$. The two extreme inputs in
+Lemma~\ref{lem:bounds} force this value for a constant forecast.
+Run any policy with all negative replies. Flip one uninspected
+sign to positive. By induction every answer, query and stopping
+decision is unchanged. The two probabilities at $n+1$ differ by
+\[
+ e_n+\tfrac12g u^n\big(F(-L)-F(-1)\big)\ge e_n .
+\]
+The common response incurs at least half this difference on one
+input. With all $N$ signs the initial count gives exact forecasts.
+
+For $\theta=0$, $\lambda^{N-1}\le1/(1+(N-1)/24)<0.1$.
+For $\theta\ge1-1/N$, Bernoulli's inequality gives
+$\lambda^{N-1}\ge23/24$. In either row $a_*(23/24)>2\varepsilon_0$.
+\end{proof}
+
+\begin{corollary}
+If $\theta_N\to1$ and $n_N(1-\theta_N)\to s\in(0,\infty)$,
+then, uniformly over $0\le k<N$,
+\[
+ E(k,n_N+1)\longrightarrow \tfrac12 A e^{-s/24}.
+\]
+At any horizon $n+1$ the improvement relative to zero inspections
+is at most $g b u^n/2$ for every such $k$.
+\end{corollary}
+\begin{proof}
+Subtract the bounds in Theorem~\ref{th:risk} using
+$U_{n+1}-e_n=gb u^n$. Now $c\to A$, $\delta\to0$,
+$\lambda^{n_N}\to e^{-s/24}$ and $u^{n_N}\to0$.
+\end{proof}
+
+The first experiment has a distinct consequence. Given the same
+all-positive initial vector, the majority probability at time $N$
+differs by a quantity tending to $A/2$ between $\theta=0$ and
+$\theta=1-2^{-N}$, by the formula for $U_N$. Thus knowing the
+initial state cannot resolve this difference from proper conditional
+marginals alone.
+
+\section{Waiting instead of reading}
+
+Let $T=\min\{t\ge1:E(0,t)\le\varepsilon\}$ for
+$0<\varepsilon\le\varepsilon_0$. Theorem~\ref{th:risk} gives
+\[
+ 1+\frac{\log(a_*/(2\varepsilon))}{-\log\lambda}
+ \le T\le
+ 1+\left\lceil\frac{\log(1/(2\varepsilon))}{-\log\lambda}\right\rceil .
+\]
+Since $a_*>2\varepsilon_0$ and $-\log\lambda$ is comparable
+to $1-\theta$, $T$ is of order
+$\log(1/\varepsilon)/(1-\theta)$ uniformly over the stated range.
+For fixed tolerance and $\theta_N\to1$ the corollary, applied on
+both sides of the unique crossing of the limiting curve, gives
+\[
+ (1-\theta_N)T\longrightarrow24\log(A/(2\varepsilon)).
+\]
+For example $\theta=0$, $1-N^{-\alpha}$ with fixed $\alpha>0$,
+and $1-2^{-N}$ give bounded, polynomial and exponential waiting
+times. For $N=513$ the first two choices with $\alpha=1$ give
+respectively $10$ and $3002$ steps in the first row, $16$ and
+$2070$ in the second. The accompanying script checks these
+crossings by rational inequalities.
+
+Strict positivity at each finite size supplies no uniform lower
+bound on mixing. The model deliberately retains parity and draws
+fresh random updates. Matching a collection of multi-time laws,
+requiring monotone transitions or allowing a direct parity sensor
+changes the problem. None of these extensions follows from the
+single-step matching argument.
+
+\begin{thebibliography}{9}
+\bibitem{od} R. O'Donnell. \emph{Analysis of Boolean Functions}.
+Cambridge University Press, 2014. Updated version,
+\href{https://arxiv.org/abs/2105.10386}{arXiv:2105.10386}.
+\bibitem{bgp} I. Benjamini, O. Gurel-Gurevich and R. Peled.
+On $k$-wise independent distributions and Boolean functions.
+\href{https://arxiv.org/abs/1201.3261}{arXiv:1201.3261}.
+\end{thebibliography}
+\end{document}

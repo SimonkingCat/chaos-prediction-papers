@@ -1,0 +1,44 @@
+Python 3.12.16 SymPy 1.14.0
+a97c8ace529e908fbcd7790acd825623a04a700add7ea0cf82f316d8f222fe42 core_check.py
+ba23b0d6f48b438f1b1accf3cb27b133c936f7395769eb3a2e924a554f99162f leading.py
+c198c27f5505ca377edd93fd7acd2c21c5f69124fe5447f538ca553656bc780a one_distance.py
+87882e3f8c22373cf40c1df628f33c7566089b5650ad85d58f100b0df1cf3962 rank_check.py
+161f2d3f535dd8fe9a18e97c1c9d912a391c6fd30392a74c6488cf1048f55661 tidal_check.py
+e834bc8fc499b155f90a2ee785519e56c681626d90cf32fd63c09d56834e0bdb verify.py
+1e4e221ec9497197f80d57e2c16a57ab59a7b84b6d3bfe39bb439e1d0bf99eab verify_lean.py
+
+-- rank_check --
+PASS dimension 2 determinant 3600909033089933387306583/6400000000000000000000000000000 residue mod 101 21
+PASS dimension 3 determinant -435042779555081884605470450666525306608569/256901120000000000000000000000000000000000000000000000 residue mod 101 76
+
+-- core_check --
+PASS Cartesian series in Q[sqrt(3),u,G,m1,m2,m3], distances split at orders 0..5
+PASS spatial exchange witness: f^(5)(0)=24 G m2 beta v^2, lower jets zero
+PASS planar Schur identity and full-rank three-date linearization
+PASS identical S,P,C and distinct kernel signs on the cubic pair
+PASS inverse Vandermonde row sums 3 1 20 54 36
+PASS inverse Vandermonde row sums 5 1 256/3 2000/3 5500/3 6250/3 2500/3
+
+-- tidal_check --
+PASS direct potential series, exact recoveries 540
+PASS quadrupole blind, mixed branch threshold 9/32
+PASS order-one and order-two lower-bound families
+PASS exact second derivative acceleration correction -3510939/64000
+
+-- verify_lean --
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+525809a2d2739155961b4bb57ad6c5887d751fe6479b2170ee08b7c5dc18a5df  Core.lean
+'ThreeBodyAudit.schur11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeBodyAudit.schur12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeBodyAudit.schur22' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+40e0fac24b4b5dd1f6285adda11495fba1961ecc37bdbaa813cd1a7840fd9cee  Tidal.lean
+'Tidal.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tidal.quadBlind' depends on axioms: [propext]
+'Tidal.gain' depends on axioms: [propext]
+'Tidal.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tidal.commonRead' depends on axioms: [propext, Quot.sound]
+PASS three-body new reports 8
+PASS three-body 2 Lean modules, 8 distinct axiom reports.
+PASS all finite checks. Scope is documented in the paper.

@@ -1,0 +1,2 @@
+PASS transient peak 527/2048
+PASS steps 8 lower (Fraction(1, 4), Fraction(527, 2048)) upper (Fraction(1, 4), Fraction(527, 2048))

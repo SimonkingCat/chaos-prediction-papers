@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,pdfauthor={SimonkingCat}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\raggedbottom
+\begin{document}
+\title{From Local Disagreement to Prediction Risk\\[3pt]\large Noisy observations and graph-directed exit systems}
+\maketitle
+\begin{abstract}
+We compare the optimum expected error for a single noisy observation to the averaged oscillation of a bounded measurable target. The constants are uniform over targets and therefore over forecast dates. The noise density can vanish on large sets. We treat random grid shifts and bi-Lipschitz recalibration. For a finite family of interval exit maps we derive a componentwise rule for the small-noise exponent and its logarithmic correction. The logarithmic power counts repeated contributions of equal growth order along the component graph.
+\end{abstract}
+
+\section{A local functional}
+Let $Q=[0,1]^n$. The initial state $X$ has density $c_0\le f\le c_1$ on $Q$ with $c_0>0$. Observe $Y=X+tZ$ once, with $Z$ independent and having a density $k$ supported on $[-1,1]^n$. No lower density bound on the noise is assumed. Let $G$ be measurable with bounded image in a separable metric space $(S,d)$. For $p\ge1$ define
+\begin{align*}
+ R_p(t)&=\inf_\psi\E\,d(G(X),\psi(Y))^p,\\
+ \Delta(v)&=\int_{Q\cap(Q-v)}d(G(x),G(x+v))^p\,dx,\qquad
+ A(t)=\frac1{(2t)^n}\int_{[-t,t]^n}\Delta(v)\,dv.
+\end{align*}
+The infimum ranges over measurable estimators. For distinct exit labels at unit distance, $\Delta(v)$ measures the volume on which shifting changes the eventual exit. This relates final-state sensitivity \cite{go} to an optimal decision with a specified prior. For a moving target $G_j$, a comparison uniform in $j$ is needed to compute a prediction window.
+
+\begin{theorem}\label{main}
+For $0<t\le1$, $R_p(t)\asymp A(t)$ with constants depending only on $n,p,c_0,c_1,k$.
+\end{theorem}
+\begin{proof}
+By convexity of $Q$ the $m$ equally spaced steps from $x$ to $x+mv$ stay inside $Q$. The triangle inequality, the power mean inequality and translations give $\Delta(mv)\le m^p\Delta(v)$ for positive integers $m$. Thus $A(mt)\le m^pA(t)$. Since the unnormalized integral is nondecreasing, for $0<a\le1$ and $m=\lceil1/a\rceil$ one has $A(t)\le (ma)^nm^pA(at)$. All fixed changes of scale cost only fixed factors.
+
+Clip $Y$ coordinatewise to a point $z\in Q$. Choose $x'$ uniformly in $Q\cap(z+[-t,t]^n)$ and predict $G(x')$. This box has volume at least $t^n$ and each $x'$ is within $2t$ of the true state in maximum norm. Integrating gives expected loss at most
+\[
+ c_1t^{-n}\int_{[-2t,2t]^n}\Delta(v)\,dv\le4^nc_1 2^p A(t).
+\]
+The random representative is obtained by affine interpolation in each coordinate of an independent uniform seed. Fixing a seed of no greater than average loss gives the deterministic upper bound.
+
+For the lower bound put $w_y(x)=f(x)t^{-n}k((y-x)/t)$, so $\int_Q w_y\le c_1$. Comparing two targets with the same proposed estimate gives
+\[
+ \iiint d(G(x),G(x'))^p w_y(x)w_y(x')\,dx\,dx'\,dy
+ \le 2^pc_1 \E\,d(G(X),\psi(Y))^p .
+\]
+In the left side bound $f$ below by $c_0$ and $k$ by $\ell=\min(k,1)$. The result is at least
+\[
+ c_0^2t^{-n}\int\Delta(v)B(v/t)\,dv,\qquad B(u)=\int\ell(z)\ell(z-u)\,dz .
+\]
+Translation continuity in $L^1$ and boundedness of $\ell$ make $B$ continuous, and $B(0)>0$. It exceeds a positive constant on a cube of radius $a\in(0,1]$. This yields a lower bound by a constant times $A(at)$ and the scale comparison finishes the proof.
+\end{proof}
+
+\section{Resolution, calibration and time}
+\begin{corollary}
+If the observer sees only the grid cell of $Y$ with side $h$ and an independent known uniform phase in each coordinate, the phase-averaged optimal risk is comparable to $A(t+h/2)$ when $0<t+h/2\le1$. The constants are uniform in the ratio of the two noise scales.
+\end{corollary}
+\begin{proof}
+The cell center determines both the phase modulo the grid and the cell. Conditional on $Y$ its error is uniform on $[-h/2,h/2]^n$. Thus the observation is equivalent to $Y+(h/2)W$ with independent uniform $W$ on the unit cube centered at zero of side two. A countable dense set of candidate predictions gives measurable arbitrarily near-optimal choices by taking the first candidate within the tolerance of the infimum of conditional losses. The representative argument applies with radius $t+h/2$. For the reverse bound reveal the smaller additive error, leaving the larger of the two noise scales. Apply Theorem~\ref{main} and the scale comparison.
+\end{proof}
+For a fixed aligned grid a two-color interface can fall exactly on a cell boundary, defeating this lower bound. Under bi-Lipschitz calibration $\phi:Q\to Q$ before adding noise, the result of Theorem~\ref{main} stays comparable to the original $A(t)$. Indeed the image and preimage of each measurable set have volume bounded above by fixed multiples of its volume, by cube coverings. Express $A$ as a double integral over pairs at maximum distance at most $t$, divided by $(2t)^n$. The two volume comparisons and the fixed change of radius suffice.
+
+For comparison, let arbitrary observations within maximum distance $t$ of the state be allowed. For an unconstrained prediction in $\R^m$ with maximum norm loss, the optimal worst error equals half the largest target separation for two inputs within $2t$. The midpoint observation proves necessity. Coordinatewise midpoints of the compatible output ranges suffice. A single sharp interface can therefore have nonvanishing worst error while its average risk tends to zero.
+
+For the circle doubling map $G_j(x)=2^jx\bmod1$ with circle distance,
+\[
+ \Delta_j(v)=(1-|v|)\dist(2^jv,\mathbb Z)^p,\qquad |v|\le1.
+\]
+When $t\le1/2$ the weight is between $1/2$ and one. Integrate a power for $2^jt\le1/2$, retain $[0,1/2]$ in the rescaled integral for $1/2<2^jt<1$, and use full periods for $2^jt\ge1$. The resulting uniform estimate is
+\[
+ R_{p,j}(t)\asymp\min\{1,(2^jt)^p\}.
+\]
+Thus vanishing error along a growing horizon is equivalent to $2^{j(t)}t\to0$.
+
+\section{A graph rule for exit labels}
+Each of finitely many states partitions the unit interval into finitely many intervals of positive length. A pure interval terminates with a fixed label. A continuing interval $e:i\to j$ of length $r_e$ maps affinely and increasingly onto the full interval of state $j$, possibly permuting final labels. Assume the outer intervals in each state are pure, continuing lengths sum to less than one in each row, and each state realizes at least two distinct labels on sets of positive measure. The infinite-survival set is null by geometric decay. We use unit loss for unequal labels.
+
+For this classification Theorem~\ref{main} allows us to choose a uniform prior and uniform noise on $[-1,1]$. Let $R_i(t)$ denote that optimal risk from state $i$. Count by $\ell_i$ the first-level interfaces with distinct immediate left and right colors, respecting permutations. Choose $t_0>0$ so the strips of width $2t_0$ on both sides of every internal interface are pure and disjoint except possibly at endpoints. This is possible because each continuation begins and ends with rescaled pure intervals. For $0<t\le t_0$,
+\begin{equation}
+ R_i(t)=\ell_i t/2+\sum_{e:i\to j}r_e R_j(t/r_e).
+ \label{rec}
+\end{equation}
+Indeed an observation within $t$ of an interface mixes only the two adjacent constant colors. With opposite colors the integrated smaller mass there is $\int_{-t}^t(t-|u|)/(2t)\,du=t/2$. Each single interval would have zero local loss on this strip in isolation. Elsewhere the interval is identified whenever a reading is possible. Rescaling its full isolated loss gives the stated weight. Exterior strips contribute no ambiguity.
+
+For any compact positive range of $t$, $R_i(t)$ has positive lower and finite upper bounds. For positivity, if $A(t)=0$ then almost every pair within distance $t$ has equal labels. A chain of overlapping intervals of length less than $t$ forces one label almost everywhere. For a compact range one may use monotonicity of the unnormalized integral at its left endpoint and the same kernel lower-bound argument as in Theorem~\ref{main}, which also applies for $t>1$.
+\begin{theorem}[Component rule]\label{graph}
+Process the strongly connected components in successor-first order. Assign each component $B$ a pair $(d_B,k_B)$. Gather the pairs of all its immediate successor components, and also $(0,0)$ if some $\ell_i>0$ in $B$. If there are candidates, let $(d,k)$ be their lexicographic maximum.
+
+For a singleton without a self-loop use $(d,k)$ directly. Otherwise let $\delta\in[0,1)$ be the solution of
+\[
+ \rho\left(\left[\sum_{e:i\to j}r_e^\delta\right]_{i,j\in B}\right)=1
+\]
+where $\rho$ is spectral radius. Assign $(\delta,0)$ for no candidates or $d<\delta$, $(\delta,k+1)$ for $d=\delta$, and $(d,k)$ for $d>\delta$. Then for every $i\in B$,
+\[
+ R_i(t)\asymp t^{1-d_B}(\log(1/t))^{k_B},\qquad t\downarrow0 .
+\]
+The order holds also for each prior and noise density satisfying Theorem~\ref{main}.
+\end{theorem}
+\begin{proof}
+A singleton without a self-loop and without successors must have an interface since it produces multiple colors. In a cyclic component the matrix is irreducible. Its Perron root starts at least at one by the row sums at exponent zero and ends strictly below one at exponent one. It decreases strictly and continuously by comparison on positive Perron vectors. This is the weighted graph mechanism of graph-directed constructions \cite{mw}. Here the quantities propagated are errors including the forcing from the interfaces.
+
+Set $a_e=\log(1/r_e)>0$, $x=\log(t_0/t)$ and $f_i(x)=R_i(t)/t$. Equation \eqref{rec} becomes
+\[
+ f_i(x)=\ell_i/2+\sum_{e:i\to j}f_j(x-a_e),\qquad x\ge0 .
+\]
+An acyclic singleton now follows by addition. In a cyclic component take its positive vector $v$ at exponent $\delta$. Normalize $F_i(x)=e^{-\delta x}f_i(x)/v_i$. Each internal edge has weight $r_e^\delta v_j/v_i$ and the weights out of each vertex inside the component sum to one. Denote the normalized interface and external terms together by $H_i(x)$. Expand the recurrence along a random internal walk with these weights, subtracting $a_e$ after each step until the argument first falls below zero. Then $F_i(x)$ is the expected sum of $H$ along the walk plus the terminal $F$. Step lengths lie between fixed $0<a\le A<\infty$ and the terminal value is bounded above and away from zero on $[-A,0]$.
+
+If there is no forcing the terminal term suffices. Otherwise induction bounds $H_i(u)$ above by a multiple of $e^{(d-\delta)u}(1+u)^k$ and some vertex has the matching lower bound for large $u$. For $d<\delta$ the sum is bounded by grouping visits in unit intervals starting from the end. For $d>\delta$ the exponential decreases geometrically from the initial argument and a bounded number of steps reaches a maximizing vertex with uniformly positive probability. For $d=\delta$ the upper bound is $O((1+x)^{k+1})$. Divide the first $\lfloor x/(2A)\rfloor$ steps into blocks longer than the number of vertices. Each has a uniformly positive chance to visit the chosen vertex, by strong connectivity, at an argument at least $x/2$. This gives the matching lower bound. Undoing the normalization proves the rule. The density transfer follows by comparing both models to the same $A(t)$ of Theorem~\ref{main}.
+\end{proof}
+
+\section{Examples and limits}
+For two continuing quarters, both returning to one state, with pure outside quarters carrying distinct colors, the internal root is $1/2$. The risk is of order $\sqrt t$. For a chain of $m$ states, give each two returning intervals of length $1/4$, a continuing interval of length $1/8$ to the next state except at the last, and split the remaining length between two pure outside intervals of different colors. The root in every component is $1/2$. The first state's risk is of order $\sqrt t(\log(1/t))^{m-1}$. This conclusion distinguishes chains that have the same leading power. It provides no automatic exact comparison oracle for arbitrary real edge lengths. Finite checks in the supplement use rational moments for the doubling example and the component rule for these chains. No general procedure for computing an arbitrary measurable target's translation integral is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{go} C. Grebogi, S. W. McDonald, E. Ott and J. A. Yorke, Final state sensitivity, Phys. Lett. A 99 (1983), 415--418.
+\bibitem{mw} R. D. Mauldin and S. C. Williams, Hausdorff dimension in graph directed constructions, Trans. Amer. Math. Soc. 309 (1988), 811--829.
+\end{thebibliography}
+\end{document}

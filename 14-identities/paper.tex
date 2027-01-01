@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\title{Whom to Observe After Counting Votes?\\Minimax Forecasting with Bilinear Feedback}
+\author{SimonkingCat}
+\date{1 January 2027\\[3pt]\small AI-assisted research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An observer knows a binary population's total vote and may inspect $k$
+individual ballots before predicting the expected fraction of positive
+votes at every future time. In a class of conditionally independent
+updates with bilinear feedback, we derive the exact minimax error by
+sorting scores affine in $k$. Even fully adaptive deterministic
+inspection cannot improve the guarantee. A single extra inspection
+can displace every previously optimal choice, yet the error paid for
+retaining the old list is at most the reciprocal of four times the
+size of a distinguished group. We give a criterion for a single
+inspection order to be optimal at every budget.
+\end{abstract}
+
+\section{The prediction problem}
+
+Why inspect particular ballots if the total is known? A population
+may use a rule in which the weight of one person's ballot depends on
+another group's vote. We study a worst-case version of that question.
+The unknown is the initial ballot vector. The update rule and group
+memberships are known. Each inspection is an exact reading of one
+labelled bit of that vector. The target is a sequence of conditional
+expectations, so uncertainty in a realized future sample is outside
+the loss function.
+
+Our model uses deterministic decision trees in the sense surveyed by
+Buhrman and de Wolf \cite{bw}. We use common random numbers, a standard
+coupling device \cite{lpw}, to control arbitrarily long forecast
+horizons. The particular issue here is when the diameter in each set
+of observationally identical inputs has an exact formula that can be
+optimized before seeing any ballots. No general priority claim is made.
+
+There are $g\ge1$ ordinary groups of sizes $n_i\ge1$ with a total of
+$N=\sum_i n_i$ ordinary voters, and a reference group of size $L$.
+Write $x_i,z$ for their respective positive counts. Given the current
+ballots, all $N+L$ voters independently redraw their bits with common
+success probability
+\begin{equation}\label{eq:f}
+ f(x,z)=\frac{C+a\cdot x+z\,b\cdot x}{D}.
+\end{equation}
+The same transition is used at every step. Put $A=a\cdot n$ and
+$M=b\cdot n$. Assume $a_i,b_i,C\ge0$, $D>0$ and
+\begin{equation}\label{eq:h}
+ C+A+LM\le D,\qquad A+2LM\le D,\qquad
+ L>N,\qquad a_i+(L-N)b_i>M\quad(1\le i\le g).
+\end{equation}
+The first inequality ensures valid probabilities. The others are
+sufficient structural assumptions whose roles will be separated.
+
+For a labelled initial ballot vector $v$, let $h_j(v)$ denote the
+expected fraction of ones after $j\ge1$ redraws. An observer receives
+the total $z+\sum_i x_i$ for free and may make up to $k\le N$
+inspections. A deterministic policy may choose the next voter from
+the total and previous replies. A fixed list is independent of all
+replies and of the total. Write $\widehat h_j(v)$ for the forecast
+based only on this information. The risk is
+\[
+ \max_v\sup_{j\ge1}|\widehat h_j(v)-h_j(v)|.
+\]
+The maximum includes every possible total. Let $E_k^*$ be the
+infimum over policies and forecasts. We allow arbitrary real
+answers with no computational budget.
+
+\begin{theorem}\label{th:main}
+Give each member of group $i$ the score
+$c_i(k)=a_i+(L-N+k)b_i$. Sort the $N$ ordinary scores as
+$d_1(k)\ge\cdots\ge d_N(k)$. Then
+\[
+ \boxed{ E_k^*=\frac1{2D}\sum_{j=k+1}^{N}d_j(k). }
+\]
+An optimal fixed list of size $k$ consists of any $k$ ordinary
+members of highest score. These are all optimal fixed lists of that
+size. Adaptation to the total and to individual replies does not
+improve the value.
+\end{theorem}
+
+\section{Why the first step controls every horizon}
+
+\begin{lemma}\label{lem:diam}
+For any two initial vectors $v,w$, $|h_j(v)-h_j(w)|\le
+|f(v)-f(w)|$ for every $j\ge1$, with equality at $j=1$.
+Consequently the optimal error for a fixed observation policy equals
+half the largest range of $f$ in one transcript.
+\end{lemma}
+\begin{proof}
+Identify $f(v)$ with \eqref{eq:f} at the counts of $v$. Define
+$U(v)=((a+Lb)\cdot x+Mz)/D$, a linear functional of the bits.
+For $v\le w$ coordinatewise,
+\[
+ 0\le f(w)-f(v)\le U(w)-U(v),\qquad U(\mathbf 1)\le1.
+\]
+Indeed, each change of an ordinary bit costs at most $(a_i+Lb_i)/D$
+and each reference bit at most $M/D$. Suppose $h_j$ satisfies this
+same ordered bound, true initially for $h_1=f$. For arbitrary $v,w$
+order them so that $p=f(v)\le q=f(w)$. Use the same independent
+uniform random variables, one per voter, to draw two new vectors
+$V_p\le V_q$. By conditioning on that first redraw,
+\[
+ 0\le h_{j+1}(w)-h_{j+1}(v)
+ \le \E[U(V_q)-U(V_p)]=(q-p)U(\mathbf 1)\le q-p.
+\]
+This also propagates the ordered bound. On each transcript the
+coordinatewise midpoint of the minimum and maximum attainable
+$h_j$ gives the upper bound. No common answer can fit two extreme
+first-step values with smaller maximum error.
+\end{proof}
+
+This argument does not replace later forecasts by iteration of the
+scalar mean. A concrete decoder can compute $h_{j+1}$ by averaging
+$h_j$ over the product of binomial count laws with parameter $f(v)$,
+then optimize over initial counts consistent with the transcript.
+
+\section{The extremal pair and an adaptive adversary}
+
+\begin{lemma}\label{lem:fixed}
+For an ordinary-only list let $u_i$ be the number of uninspected
+members in group $i$, $s=\sum_i u_i$ and $H=L-s$. The largest
+within-transcript difference of $Df$ is $(a+Hb)\cdot u$.
+\end{lemma}
+\begin{proof}
+Consider compatible inputs with counts $(x,z),(y,Z)$. Equal totals
+give $\sum_i(x_i-y_i)=Z-z$ and the common readings imply
+$|x_i-y_i|\le u_i$. Define
+\[
+ Q=b\cdot x,\quad R=b\cdot y,\quad W=b\cdot u,\quad
+ d=u-x+y,\quad B=a\cdot d,\quad t=\sum_i d_i=s+z-Z .
+\]
+We have $0\le d_i\le2u_i$, $Q,R\in[0,M]$, $0\le t\le2s$, and
+\begin{equation}\label{eq:bound}
+ B+H(W-Q+R)\ge Mt
+\end{equation}
+by the last assumption of \eqref{eq:h}. If $Q\ge R$, then
+$z-H\le t$ since $Z\le L$. Thus
+\[
+ zQ-ZR-H(Q-R)=(z-H)(Q-R)+(z-Z)R\le tQ\le Mt .
+\]
+Using \eqref{eq:bound} yields $zQ-ZR\le B+HW$. If $Q<R$,
+then $z-Z=t-s\le t/2$ and
+\[
+ zQ-ZR\le(z-Z)Q\le Mt/2\le B+HW,
+\]
+where the last step follows from \eqref{eq:bound}, $B\ge0$ and
+$W-Q+R=b\cdot d\le2W$. In both cases add $a\cdot(x-y)$ and
+reverse the roles to bound the absolute difference. Equality is
+attained by $(u,L-s)$ and $(0,L)$, both with total $L$ and all
+inspected ballots zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The lemma gives the score rule for ordinary-only lists by retaining
+the $s=N-k$ lowest scores among the uninspected members. A strict
+inversion raises the error.
+
+Run an arbitrary policy on the vector with ordinary ballots zero
+and reference ballots one. Among the unqueried voters choose $s$
+ordinary voters and $s$ reference voters, possible since
+$L-k\ge s$. Flip exactly those bits. The total remains $L$. Induction
+on the replies preserves every query and the stopping decision. If
+the flipped ordinary voters have group counts $v_i$, the difference of
+$Df$ equals $c(k)\cdot v$, at least the sum of the lowest $s$ scores.
+Lemma~\ref{lem:diam} proves the adaptive lower bound.
+
+If a fixed list of size $k$ includes a reference voter, at least
+$s+1$ ordinary voters and $L-k\ge s+1$ reference voters remain.
+Flip $s+1$ of each instead. The difference of $Df$ is now
+$c(k)\cdot v-b\cdot v$, strictly greater than the sum of the lowest
+$s$ scores, since each extra score exceeds $M\ge b\cdot v$. This
+excludes all such lists.
+\end{proof}
+
+Sorting groups costs $O(g\log(g+1))$ comparisons and arithmetic
+operations, using multiplicities. Feasibility at a given error is
+monotone in $k$ by retaining earlier observations. Binary search
+therefore finds the smallest sufficient budget with
+$O(\log(N+1))$ evaluations. This count excludes bit complexity and
+the separate computation of the forecast.
+
+\section{When the budget changes}
+
+\begin{proposition}\label{prop:cost}
+Fix an optimal list at $k<l\le N$. At budget $l$ let $H_+$ be the
+voters strictly above the cutoff score and $H_0$ those at the cutoff.
+If $p$ old members belong to $H_0$ and $o$ are below it, the fewest
+old members one must remove to reach a new optimum is
+\[
+ r=o+\max\{0,p-(l-|H_+|)\}.
+\]
+If $E_{\rm keep}$ denotes the best risk at $l$ subject to retaining
+all old members, then
+\[
+ 0\le E_{\rm keep}-E_l^*
+ \le\frac{(l-k)\min\{r(\max_i b_i-\min_i b_i),M\}}{2D}
+ \le\frac{l-k}{4L}.
+\]
+\end{proposition}
+\begin{proof}
+All voters above the cutoff are required. Fill the remaining slots
+from the tied voters, retaining old ones first. This proves the count.
+Take this optimum and use $l-k$ of its new voters to extend the
+original list. The extended list and the optimum differ by swapping
+two sets of $r$ voters. At $k$ the old set had at least as high a
+total score as the omitted set, by optimality of the old list.
+The gain of the omitted set at $l$ is at most $l-k$ times the
+difference of their slope sums. That difference is at most both
+$r(\max b_i-\min b_i)$ and $M$. Apply Lemma~\ref{lem:fixed} and
+$2LM\le D$.
+\end{proof}
+
+Complete replacement occurs at every scale. For $m\ge1$ use group
+sizes $(m,m+1,L)$ with $L=4m+2$ and
+\[
+ f(x,y,z)=\frac{(6m+3)x+2yz}{m(6m+3)+4(4m+2)(m+1)} .
+\]
+Here $D=A+2LM$, $C=0$, $M=2m+2$, and even the smaller score at
+zero budget exceeds $M$. The ordinary scores are $6m+3$ and
+$4m+2+2k$. At $k=m$ only the complete first group is optimal. At
+$k=m+1$ only the complete second group is optimal. For $m=8$ the
+risks at these two budgets are $450/3264$ and $408/3264$.
+Keeping the first eight and adding one from the second group
+gives $416/3264$, an excess of $1/408$. Adding a reference voter
+cannot do better, as flipping the nine still-unread ordinary voters
+and nine reference voters already gives a width of $450/D$.
+
+\section{One order for every budget}
+
+For an ordinary voter $i$ let $h_i(k)$ count ordinary voters scoring
+strictly higher and $w_i(k)$ those scoring at least as high. In this
+section indices may refer to individual voters. Put
+\[
+ R_i=1+\max\{k:0\le k\le N,\ k\le h_i(k)\},\qquad
+ D_i=\min\{k:0\le k\le N,\ k\ge w_i(k)\}.
+\]
+The defining sets contain $0$ and $N$, respectively.
+
+\begin{proposition}
+A single ordering has an optimal prefix for every budget if and
+only if each ordinary voter can be assigned a distinct integer
+position in $[R_i,D_i]$.
+\end{proposition}
+\begin{proof}
+A voter is forbidden when $k\le h_i(k)$ and compulsory when
+$k\ge w_i(k)$. This gives the necessary bounds. Conversely a
+permutation respecting them excludes every forbidden voter and
+includes every compulsory one, leaving only ties at the cutoff.
+For a constructive test fill positions from left to right with the
+available voter of earliest deadline $D_i$, failing if none is
+available or a deadline expires. In a feasible completion this
+chosen voter can exchange positions with the current occupant,
+whose release has passed and whose deadline is no earlier. Induction
+establishes the test.
+\end{proof}
+
+The result depends on worst-case totals and deterministic queries.
+A fixed external total can exclude our extremal pair. The analysis
+also leaves open expected risk under randomized inspection, and
+kernels where distinct voters use distinct success probabilities.
+The accompanying exact check enumerates labelled vectors and
+adaptive decision trees on small examples.
+
+\begin{thebibliography}{9}
+\bibitem{bw} H. Buhrman and R. de Wolf.
+Complexity measures and decision tree complexity: a survey.
+\emph{Theoretical Computer Science} 288 (2002), 21--43.
+\bibitem{lpw} D. A. Levin, Y. Peres and E. L. Wilmer.
+\emph{Markov Chains and Mixing Times}. American Mathematical Society,
+2009, Chapter 5.
+\end{thebibliography}
+\end{document}
